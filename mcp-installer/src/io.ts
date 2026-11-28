@@ -49,7 +49,9 @@ export function createNodeIo(): Io {
       return fs.readFile(path, "utf8");
     },
     async writeFile(path, content) {
-      await fs.writeFile(path, content, "utf8");
+      // A config is replaced by renaming a temp file onto it, so this mode
+      // becomes the config's; nothing written here needs to be wider.
+      await fs.writeFile(path, content, { encoding: "utf8", mode: 0o600 });
     },
     async rename(from, to) {
       await fs.rename(from, to);

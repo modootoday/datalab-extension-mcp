@@ -138,6 +138,13 @@ describe("the connected apps", () => {
     ask("approve", MINE, "Claude Desktop");
   });
 
+  it("answers a second approval from another surface without a refusal", () => {
+    expect(ask("approve", MINE, "Claude Desktop").status).toBe(200);
+    expect(readApprovedApps(home).map((app) => app.name)).toEqual([
+      "Claude Desktop",
+    ]);
+  });
+
   it("lists approved apps for the paired panel", () => {
     expect(ask("status", MINE).answer).toMatchObject({
       status: { paired: true, yours: true, apps: [{ name: "Claude Desktop" }] },

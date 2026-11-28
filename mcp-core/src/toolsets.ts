@@ -183,6 +183,7 @@ const EDITOR_DETAIL = [
   "editor_set_cover_image",
   "editor_set_image_link",
   "editor_set_image_caption",
+  "editor_set_image_meta",
   "editor_insert_place",
   "editor_insert_file",
   "editor_insert_video",

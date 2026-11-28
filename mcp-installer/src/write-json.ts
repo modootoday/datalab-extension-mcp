@@ -90,6 +90,33 @@ function serialize(doc: Record<string, unknown>): string {
   return `${JSON.stringify(doc, null, 2)}\n`;
 }
 
+/** Merges retried when the host rewrote its file between our read and write. */
+export const STALE_READ_RETRIES = 3;
+
+/**
+ * A running host (Claude Code's home config above all) may write while we
+ * merge; writing our copy then would drop its change, so the merge starts over.
+ */
+async function stillAsRead(
+  io: Io,
+  filePath: string,
+  state: JsonDocState,
+): Promise<boolean> {
+  if (!(await io.exists(filePath))) return !state.exists;
+  if (!state.exists) return false;
+  return (await io.readFile(filePath)) === state.raw;
+}
+
+async function withFreshRead(
+  attempt: () => Promise<WriteOutcome | null>,
+): Promise<WriteOutcome> {
+  for (let tries = 0; tries < STALE_READ_RETRIES; tries += 1) {
+    const outcome = await attempt();
+    if (outcome !== null) return outcome;
+  }
+  return { ok: false, changed: false, reason: "verify" };
+}
+
 export async function atomicWrite(
   io: Io,
   filePath: string,
@@ -205,6 +232,14 @@ export async function upsertServerKey(
   filePath: string,
   entry: FileServerEntry,
 ): Promise<WriteOutcome> {
+  return withFreshRead(() => upsertOnce(io, filePath, entry));
+}
+
+async function upsertOnce(
+  io: Io,
+  filePath: string,
+  entry: FileServerEntry,
+): Promise<WriteOutcome | null> {
   const state = await readDoc(io, filePath);
   if (state.parseError) {
     // Never write over a file we could not read, and never leave a backup
@@ -233,6 +268,8 @@ export async function upsertServerKey(
   doc["mcpServers"] = servers;
   for (const name of ourLegacyKeys(servers)) delete servers[name];
   servers[SERVER_NAME] = entry;
+
+  if (!(await stillAsRead(io, filePath, state))) return null;
 
   let backupPath: string | undefined;
   if (state.exists) {
@@ -272,6 +309,13 @@ export async function removeServerKey(
   io: Io,
   filePath: string,
 ): Promise<WriteOutcome> {
+  return withFreshRead(() => removeOnce(io, filePath));
+}
+
+async function removeOnce(
+  io: Io,
+  filePath: string,
+): Promise<WriteOutcome | null> {
   const state = await readDoc(io, filePath);
   if (!state.exists) {
     return { ok: true, changed: false, reason: "missing" };
@@ -290,6 +334,8 @@ export async function removeServerKey(
     return { ok: true, changed: false, reason: "missing" };
   }
   for (const name of gone) delete servers[name];
+
+  if (!(await stillAsRead(io, filePath, state))) return null;
 
   const backupPath = await writeBackup(io, filePath, state.raw);
   await atomicWrite(io, filePath, serialize(state.doc));

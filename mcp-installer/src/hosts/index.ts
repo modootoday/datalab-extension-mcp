@@ -33,6 +33,7 @@ export type {
 
 import { claudeCliHost, claudeInstallable, claudeSkills } from "./claude.js";
 import {
+  claudeDesktopCodeFileHost,
   claudeDesktopFileHost,
   claudeDesktopLinuxSkills,
   claudeDesktopLinuxSnippetHost,
@@ -87,6 +88,7 @@ export const INSTALLABLE_CLIS: InstallableCli[] = [
 
 export const FILE_HOSTS: FileHost[] = [
   claudeDesktopFileHost,
+  claudeDesktopCodeFileHost,
   cursorFileHost,
   windsurfFileHost,
   copilotCliFileHost,
@@ -148,6 +150,11 @@ export const SKILL_HOSTS: ReadonlyArray<HostDescriptor> = [
   {
     id: claudeDesktopFileHost.id,
     displayName: claudeDesktopFileHost.displayName,
+    skills: claudeDesktopSkills,
+  },
+  {
+    id: claudeDesktopCodeFileHost.id,
+    displayName: claudeDesktopCodeFileHost.displayName,
     skills: claudeDesktopSkills,
   },
   {

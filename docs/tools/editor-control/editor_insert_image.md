@@ -20,7 +20,7 @@ generated: true
 | `url` | 문자열 | X | 웹에 있는 사진의 주소. 로그인 없이 바로 열리는 주소여야 한다 |
 | `path` | 문자열 | X | 이 컴퓨터에 있는 사진의 전체 경로 (예: /Users/me/photo.jpg, D:\photos\cover.webp). 상대 경로는 받지 않는다. PNG·JPEG·GIF·WebP, 최대 10MB |
 | `ai` | 참/거짓 | X | true 면 업로드가 끝난 뒤 그 사진에 'AI 활용' 표시를 켠다. 결과의 ai 가 실제 표시이고, 켜지 못했으면 aiMarkError 에 이유가 있다. |
-| `target` | 객체 | X | 선택. 쓰기 전에 확인할 대상. editor_read_document 가 돌려준 editorSession 을 주면 다른 글쓰기 창이면 쓰지 않고 stale-target 으로 멈춘다. expectedRevision 을 주면 그 뒤로 글이 바뀌었을 때 멈춘다. |
+| `target` | 객체 | X | 선택. 쓰기 전에 확인할 대상. editorSession 이 다른 글쓰기 창이거나 expectedRevision 뒤로 글이 바뀌었으면 쓰지 않고 stale-target 으로 멈춘다. 쓰기 응답의 revision·editorSession 을 다시 읽지 않고 다음 target 으로 쓴다. |
 | `operationId` | 문자열 | X | 선택. 이 작업의 고유 ID. 같은 ID 로 다시 보내면 중복 실행하지 않고 처음 결과를 돌려준다. 응답이 끊기면 editor_operation_status 로 적용 여부를 확인한다. |
 
 ## 함께 쓰는 도구
@@ -30,4 +30,4 @@ generated: true
 - [글쓰기 창 열기](/tools/editor-control/editor_open_window/) `editor_open_window`
 - [편집기 창 정리 (하나만 남기고 닫기)](/tools/editor-control/editor_reduce_windows/) `editor_reduce_windows`
 
-이 페이지는 도구 정의에서 자동으로 만들어져요. 연결 프로그램 1.18.5 기준.
+이 페이지는 도구 정의에서 자동으로 만들어져요. 연결 프로그램 1.18.6 기준.

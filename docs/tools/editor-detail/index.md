@@ -25,6 +25,7 @@ generated: true
 - [표 구조 바꾸기](/tools/editor-detail/editor_edit_table/) `editor_edit_table` (매번 물어봄)
 - [이미지 링크 정하기](/tools/editor-detail/editor_set_image_link/) `editor_set_image_link` (매번 물어봄)
 - [이미지 캡션 쓰기](/tools/editor-detail/editor_set_image_caption/) `editor_set_image_caption` (매번 물어봄)
+- [이미지 링크·캡션 한 번에 쓰기](/tools/editor-detail/editor_set_image_meta/) `editor_set_image_meta` (매번 물어봄)
 - [장소 지도 넣기](/tools/editor-detail/editor_insert_place/) `editor_insert_place` (매번 물어봄)
 - [파일 붙이기](/tools/editor-detail/editor_insert_file/) `editor_insert_file` (매번 물어봄)
 - [영상 넣기](/tools/editor-detail/editor_insert_video/) `editor_insert_video` (매번 물어봄)

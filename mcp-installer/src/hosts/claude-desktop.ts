@@ -32,6 +32,23 @@ export const claudeDesktopFileHost: FileHost = {
   },
 };
 
+/**
+ * The desktop app's Code tab runs Claude Code, which reads its servers from
+ * the home config rather than from the desktop config.
+ */
+export const claudeDesktopCodeFileHost: FileHost = {
+  id: "claude-desktop-code",
+  tier: 2,
+  displayName: "Claude Desktop (Code)",
+  configKey: "mcpServers",
+  entryKind: "stdio",
+  companionOf: "claude-desktop",
+  supersededByCli: "claude",
+  configPath(io) {
+    return resolveHostPath(io, { kind: "home", segments: [".claude.json"] });
+  },
+};
+
 export const claudeDesktopLinuxSnippetHost: SnippetHost = {
   id: "claude-desktop-linux",
   tier: 3,

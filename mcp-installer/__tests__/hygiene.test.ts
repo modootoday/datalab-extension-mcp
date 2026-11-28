@@ -40,6 +40,33 @@ async function listDir(dir: string): Promise<string[]> {
 }
 
 describe("upsertServerKey", () => {
+  it("a tokenless reinstall drops the fixed token an older entry carried", async () => {
+    const { io } = createTempIo({ home });
+    const target = join(home, "config.json");
+    const old = {
+      command: "npx",
+      args: ["-y", "@modootoday/datalab-extension-mcp@1.18.3"],
+      env: {
+        DATALAB_MCP_TOKEN: VALID_TOKEN,
+        DATALAB_MCP_EXTENSION_ID: VALID_EXTENSION_ID,
+      },
+    };
+    await fs.writeFile(
+      target,
+      JSON.stringify({ mcpServers: { [SERVER_NAME]: old } }),
+      "utf8",
+    );
+    const tokenless = buildFileEntry(
+      { version: "1.18.6", extensionId: VALID_EXTENSION_ID },
+      "win32",
+    );
+    expect((await upsertServerKey(io, target, tokenless)).ok).toBe(true);
+    const written = await fs.readFile(target, "utf8");
+    expect(written).not.toContain("DATALAB_MCP_TOKEN");
+    expect(written).not.toContain(VALID_TOKEN);
+    expect(written).toContain(VALID_EXTENSION_ID);
+  });
+
   it("adds only our key, preserves unknown keys, backs up, leaves no temp file", async () => {
     const { io } = createTempIo({ home });
     const dir = join(home, "cfg");

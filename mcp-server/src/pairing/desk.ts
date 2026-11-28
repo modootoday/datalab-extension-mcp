@@ -120,6 +120,13 @@ export function createPairingDesk(options: PairingDeskOptions): PairingDesk {
       }
 
       const name = normalizeAppName(app);
+      // The tab, the drawer and the tray can each answer the same request.
+      if (
+        action === "approve" &&
+        apps.approved().some((entry) => entry.name === name)
+      ) {
+        return { status: 200, answer: { ok: true, status: statusFor(true) } };
+      }
       if (!apps.pending().some((entry) => entry.name === name)) {
         return refuse("unknown_app");
       }

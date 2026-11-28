@@ -35,12 +35,12 @@ export const SUPPORTED_PROTOCOL_VERSIONS: readonly number[] = [1];
  * Below it the panel refuses the connector outright (`outdated_server`), so
  * this is a compatibility gate and not a nudge. It moves only by a deliberate
  * decision: a PROTOCOL drop, a credential change the older generation cannot
- * serve (1.9.0), or an operator decision to stop serving a generation (1.18.3,
- * from which the loopback routes answer only local clients). npm will not
+ * serve (1.9.0), or an operator decision to stop serving a generation (1.18.5,
+ * from which each Chrome profile pairs on its own key). npm will not
  * remove the versions below it, so this gate is the sole thing that moves
  * those installs forward.
  */
-export const MIN_SUPPORTED_SERVER_VERSION = "1.18.3";
+export const MIN_SUPPORTED_SERVER_VERSION = "1.18.5";
 
 /**
  * MCP tool-name grammar. The projection rejects anything outside it rather

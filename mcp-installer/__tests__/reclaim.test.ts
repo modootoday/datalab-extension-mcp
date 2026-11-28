@@ -236,19 +236,30 @@ describe("reclaimPort without a token", () => {
       sleep: async () => {},
     });
 
-  it("keeps a connector at the installed version and asks it nothing", async () => {
-    const d = daemon({ version: "1.18.2" });
-    const h = io(d.kill);
-    expect(await run(d, h)).toEqual({ kind: "not-needed" });
-    expect(d.seen).toEqual([]);
+  it("retires a connector at the installed version, which may hold a config token", async () => {
+    const d = daemon({
+      version: "1.18.2",
+      takeoverShutdown: 200,
+      diesAfter: "shutdown",
+    });
+    const h = io(d.kill, { takeover: SECRET });
+    expect(await run(d, h)).toEqual({ kind: "retired" });
+    expect(d.seen).toEqual(["POST http://127.0.0.1:8765/mcp/shutdown"]);
     expect(h.killPid).not.toHaveBeenCalled();
   });
 
-  it("keeps a connector whose version cannot be read", async () => {
+  it("ends a same-version connector proven ours when no secret is left", async () => {
+    const d = daemon({ version: "1.18.2", diesAfter: "kill" });
+    const h = io(d.kill);
+    expect(await run(d, h)).toEqual({ kind: "forced" });
+    expect(h.killPid).toHaveBeenCalledExactlyOnceWith(PID);
+  });
+
+  it("ends a connector whose version cannot be read once proven ours", async () => {
     const d = daemon({ version: "nightly", diesAfter: "kill" });
     const h = io(d.kill);
-    expect(await run(d, h)).toEqual({ kind: "not-needed" });
-    expect(h.killPid).not.toHaveBeenCalled();
+    expect(await run(d, h)).toEqual({ kind: "forced" });
+    expect(h.killPid).toHaveBeenCalledExactlyOnceWith(PID);
   });
 
   it("tries the takeover secret before any kill", async () => {

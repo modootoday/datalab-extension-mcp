@@ -40,6 +40,27 @@ export async function detectHosts(io: Io): Promise<DetectedHost[]> {
   }
 
   for (const host of FILE_HOSTS) {
+    if (host.companionOf !== undefined) continue;
+    const configPath = await presentConfigPath(io, host);
+    if (configPath === null) continue;
+    detected.push({
+      tier: 2,
+      id: host.id,
+      displayName: host.displayName,
+      file: host,
+      configPath,
+    });
+  }
+
+  for (const host of FILE_HOSTS) {
+    if (host.companionOf === undefined) continue;
+    if (!detected.some((d) => d.id === host.companionOf)) continue;
+    if (
+      host.supersededByCli !== undefined &&
+      cliDetected.has(host.supersededByCli)
+    ) {
+      continue;
+    }
     const configPath = await presentConfigPath(io, host);
     if (configPath === null) continue;
     detected.push({
@@ -69,7 +90,11 @@ export function filterByRequestedHosts(
   hosts: string[] | undefined,
 ): DetectedHost[] {
   if (hosts === undefined || hosts.length === 0) return detected;
-  return detected.filter((d) => hosts.includes(d.id));
+  return detected.filter(
+    (d) =>
+      hosts.includes(d.id) ||
+      (d.file?.companionOf !== undefined && hosts.includes(d.file.companionOf)),
+  );
 }
 
 async function cliResponds(io: Io, host: CliHost): Promise<boolean> {

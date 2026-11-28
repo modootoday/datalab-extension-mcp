@@ -173,8 +173,10 @@ export async function reclaimPort(
   if (probe.state === "foreign") return { kind: "foreign" };
 
   const older = olderThan(probe.version, deps.version);
+  // A running connector may hold a token from a config this install just
+  // rewrote without one, and would refuse every rotated browser key until it
+  // exits, so a tokenless install always retires it.
   if (token === undefined) {
-    if (!older) return { kind: "not-needed" };
     return retireWithoutToken(io, port, probe.pid, fetchImpl, sleep);
   }
 

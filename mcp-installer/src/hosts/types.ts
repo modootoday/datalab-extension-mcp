@@ -68,6 +68,10 @@ export interface FileHost {
    * leaves a backup, and is never read by the app.
    */
   resolveConfigPath?(io: Io): Promise<string | null>;
+  /** Written only beside this detected host, whatever else is on disk. */
+  companionOf?: string;
+  /** Skipped when this CLI responded, since it writes the same file itself. */
+  supersededByCli?: string;
 }
 
 export interface SnippetContext {

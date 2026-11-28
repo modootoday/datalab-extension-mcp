@@ -484,6 +484,7 @@ export const TOOL_TIERS: Readonly<Record<string, ToolTier>> = Object.freeze({
   editor_edit_table: "write",
   editor_set_image_link: "write",
   editor_set_image_caption: "write",
+  editor_set_image_meta: "write",
   editor_insert_place: "write",
   editor_insert_file: "write",
   editor_insert_video: "write",

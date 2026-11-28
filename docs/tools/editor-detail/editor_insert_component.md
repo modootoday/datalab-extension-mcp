@@ -23,7 +23,7 @@ generated: true
 | `latex` | 문자열 | X | kind 가 formula 일 때만 쓴다. 넣을 수식의 LaTeX. |
 | `design` | 문자열 | X | 디자인 값. 기본이자 공통 값은 default, quotation quotation_line·quotation_bubble·quotation_underline·quotation_postit·quotation_corner / horizontalLine line1·line2·line3·line4·line5·line6·line7 |
 | `text` | 문자열 | X | 인용구·소제목의 글. 인용구는 줄바꿈으로 여러 줄을 줄 수 있다. |
-| `target` | 객체 | X | 선택. 쓰기 전에 확인할 대상. editor_read_document 가 돌려준 editorSession 을 주면 다른 글쓰기 창이면 쓰지 않고 stale-target 으로 멈춘다. expectedRevision 을 주면 그 뒤로 글이 바뀌었을 때 멈춘다. |
+| `target` | 객체 | X | 선택. 쓰기 전에 확인할 대상. editorSession 이 다른 글쓰기 창이거나 expectedRevision 뒤로 글이 바뀌었으면 쓰지 않고 stale-target 으로 멈춘다. 쓰기 응답의 revision·editorSession 을 다시 읽지 않고 다음 target 으로 쓴다. |
 | `operationId` | 문자열 | X | 선택. 이 작업의 고유 ID. 같은 ID 로 다시 보내면 중복 실행하지 않고 처음 결과를 돌려준다. 응답이 끊기면 editor_operation_status 로 적용 여부를 확인한다. |
 
 ## 함께 쓰는 도구
@@ -33,4 +33,4 @@ generated: true
 - [문단 서식 적용](/tools/editor-detail/editor_set_paragraph_styles/) `editor_set_paragraph_styles`
 - [간격 맞추기](/tools/editor-detail/editor_apply_layout/) `editor_apply_layout`
 
-이 페이지는 도구 정의에서 자동으로 만들어져요. 연결 프로그램 1.18.5 기준.
+이 페이지는 도구 정의에서 자동으로 만들어져요. 연결 프로그램 1.18.6 기준.
