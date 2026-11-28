@@ -1,6 +1,6 @@
 {
   "name": "@modootoday/datalab-extension-mcp",
-  "version": "1.18.4",
+  "version": "1.18.5",
   "private": false,
   "type": "module",
   "main": "./dist/index.js",

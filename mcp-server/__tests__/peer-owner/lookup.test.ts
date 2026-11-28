@@ -4,6 +4,7 @@ import type { AddressInfo, Socket } from "node:net";
 import { afterEach, describe, expect, it } from "vitest";
 
 import {
+  PROC_READ_ATTEMPTS,
   WINDOWS_ACCOUNT_TTL_MS,
   createPeerOwnerCheck,
   type PeerOwnerDeps,
@@ -57,6 +58,43 @@ describe("peer owner verdict", () => {
   it("calls a peer whose row is gone unknown", async () => {
     const check = createPeerOwnerCheck(linuxDeps("", { count: 0 }));
     expect((await check(fakeSocket())).kind).toBe("unknown");
+  });
+
+  it("admits a peer whose row a torn read printed twice", async () => {
+    const row = PEER_ROW(1000);
+    const check = createPeerOwnerCheck(
+      linuxDeps(`${row}\n${row}`, { count: 0 }),
+    );
+    expect(await check(fakeSocket())).toEqual({ kind: "own" });
+  });
+
+  it("reads again when a torn read skipped the peer's row", async () => {
+    const reads = { count: 0 };
+    const tables = ["", PEER_ROW(1000)];
+    const deps: PeerOwnerDeps = {
+      ...linuxDeps(null, reads),
+      readFile: (path) => {
+        if (path.endsWith("tcp6")) return Promise.reject(new Error("ENOENT"));
+        reads.count += 1;
+        return Promise.resolve(tables[reads.count - 1] ?? "");
+      },
+    };
+    expect(await createPeerOwnerCheck(deps)(fakeSocket())).toEqual({
+      kind: "own",
+    });
+    expect(reads.count).toBe(2);
+  });
+
+  it("stays unknown when rows for one connection name two accounts", async () => {
+    const reads = { count: 0 };
+    const check = createPeerOwnerCheck(
+      linuxDeps(`${PEER_ROW(1000)}\n${PEER_ROW(1001)}`, reads),
+    );
+    expect(await check(fakeSocket())).toEqual({
+      kind: "unknown",
+      cause: "2 matching connections",
+    });
+    expect(reads.count).toBe(2 * PROC_READ_ATTEMPTS);
   });
 
   it("looks a socket up once however many requests it carries", async () => {

@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -13,12 +13,18 @@ import {
   readPairingRecord,
   type RootCredential,
 } from "../src/pairing/index.js";
-const packageJson = JSON.parse(
-  readFileSync(
-    new URL("../../extension-mcp/package.json", import.meta.url),
-    "utf8",
-  ),
-) as { version: string };
+// The connector package sits beside this one as extension-mcp here and as mcp in the public repository.
+const connectorPackage = [
+  "../../extension-mcp/package.json",
+  "../../mcp/package.json",
+]
+  .map((path) => new URL(path, import.meta.url))
+  .find((url) => existsSync(url));
+if (connectorPackage === undefined)
+  throw new Error("connector package.json not found");
+const packageJson = JSON.parse(readFileSync(connectorPackage, "utf8")) as {
+  version: string;
+};
 
 const EXT_ID = "abcdefghijklmnopabcdefghijklmnop";
 const ORIGIN = `chrome-extension://${EXT_ID}`;

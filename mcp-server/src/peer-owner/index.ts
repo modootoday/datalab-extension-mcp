@@ -1,5 +1,6 @@
 /** The OS account behind a loopback peer: only this user's programs are served. */
 export {
+  PROC_READ_ATTEMPTS,
   WINDOWS_ACCOUNT_TTL_MS,
   createPeerOwnerCheck,
   systemPeerOwnerDeps,

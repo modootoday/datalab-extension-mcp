@@ -92,20 +92,30 @@ function byUid(uids: readonly number[], selfUid: number | null): PeerVerdict {
   return uids[0] === selfUid ? { kind: "own" } : { kind: "other" };
 }
 
+export const PROC_READ_ATTEMPTS = 3;
+
 async function linuxVerdict(
   deps: PeerOwnerDeps,
   ends: PeerEnds,
 ): Promise<PeerVerdict> {
-  const tables: string[] = [];
-  for (const path of PROC_TABLES) {
-    try {
-      tables.push(await deps.readFile(path));
-    } catch {
-      // A kernel without IPv6 has no tcp6 table; the IPv4 table still answers.
+  let verdict: PeerVerdict = { kind: "unknown", cause: "proc unreadable" };
+  for (let attempt = 0; attempt < PROC_READ_ATTEMPTS; attempt += 1) {
+    const tables: string[] = [];
+    for (const path of PROC_TABLES) {
+      try {
+        tables.push(await deps.readFile(path));
+      } catch {
+        // A kernel without IPv6 has no tcp6 table; the IPv4 table still answers.
+      }
     }
+    if (tables.length === 0) return verdict;
+    // The kernel prints these tables a page at a time, so sockets opening and
+    // closing meanwhile can repeat or skip a row. One live connection owns a
+    // four-tuple, so repeats agree; a read that still disagrees is read again.
+    verdict = byUid([...new Set(procPeerUids(tables, ends))], deps.selfUid);
+    if (verdict.kind !== "unknown") return verdict;
   }
-  if (tables.length === 0) return { kind: "unknown", cause: "proc unreadable" };
-  return byUid(procPeerUids(tables, ends), deps.selfUid);
+  return verdict;
 }
 
 async function darwinVerdict(

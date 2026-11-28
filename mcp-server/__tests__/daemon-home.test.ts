@@ -1,8 +1,9 @@
 import { mkdir, mkdtemp, rm, readdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { homedir } from "node:os";
+import { createServer, type AddressInfo } from "node:net";
 import { join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { runDaemon } from "../src/daemon.js";
 import { logDir } from "../src/log-file.js";
@@ -16,11 +17,25 @@ import { REQUIRED_BROWSER_CAPABILITIES } from "@modootoday/datalab-extension-app
 const ENV = {
   DATALAB_MCP_TOKEN: "t".repeat(64),
   DATALAB_MCP_EXTENSION_ID: "a".repeat(32),
-  // A port of its own: the daemon takes it as a singleton lock, and losing that
-  // race to a sister run — or to the operator's real connector on the default —
-  // would read as the boot having failed.
-  DATALAB_MCP_PORT: String(40000 + (process.pid % 20000)),
+  DATALAB_MCP_PORT: "",
 };
+
+/**
+ * A port of its own per test: the daemon takes it as a singleton lock. A fixed
+ * number may already be held by any outgoing connection on a busy host; one
+ * the kernel just handed out is free.
+ */
+async function freePort(): Promise<string> {
+  const probe = createServer();
+  await new Promise<void>((resolve) => probe.listen(0, "127.0.0.1", resolve));
+  const { port } = probe.address() as AddressInfo;
+  await new Promise<void>((resolve) => probe.close(() => resolve()));
+  return String(port);
+}
+
+beforeEach(async () => {
+  ENV.DATALAB_MCP_PORT = await freePort();
+});
 let running: { http: { close: () => Promise<void> } } | null = null;
 let home = "";
 
@@ -106,10 +121,10 @@ describe("데몬이 자기 상태를 두는 곳", () => {
 describe("같은 키를 든 브라우저들이 각자 붙는가", () => {
   // A port of its own: the singleton lock is held for the life of a daemon, and
   // reusing the one above would make this read as a boot that failed.
-  const ATTACH_ENV = {
-    ...ENV,
-    DATALAB_MCP_PORT: String(Number(ENV.DATALAB_MCP_PORT) + 1),
-  };
+  const ATTACH_ENV = { ...ENV };
+  beforeEach(async () => {
+    ATTACH_ENV.DATALAB_MCP_PORT = await freePort();
+  });
 
   const hello = (browserId: string, browserLabel?: string): string =>
     JSON.stringify({

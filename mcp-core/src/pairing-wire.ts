@@ -61,9 +61,9 @@ export const PairingStatusSchema = z.object({
   paired: z.boolean(),
   /** The presented token is the paired one. False for another browser profile. */
   yours: z.boolean(),
-  /** A new profile may pair now; from 1.18.4 always true without a token in the environment. */
+  /** A new profile may pair now; from 1.18.5 always true without a token in the environment. */
   windowOpen: z.boolean(),
-  /** Epoch ms when pairing ends; from 1.18.4 always null. */
+  /** Epoch ms when pairing ends; from 1.18.5 always null. */
   windowEndsAt: z.number().int().nonnegative().nullable(),
   /** Empty unless the presented token is the paired one, or nothing is paired yet. */
   pending: z.array(PendingAppSchema),
