@@ -14,9 +14,9 @@ export const SERVER_PACKAGE = "@modootoday/datalab-extension-mcp";
 export const DEFAULT_PORT = "8765";
 
 /**
- * The published store extension id — a fixed, public value. Defaulted in the
- * interactive flow so a non-technical user only has to paste the token. A dev
- * build or another browser store has a different id and must pass it in.
+ * The published store extension id — a fixed, public value, defaulted so the
+ * command needs no argument. A dev build or another browser store has a
+ * different id and must pass it in.
  */
 export const DEFAULT_EXTENSION_ID = "ldoknfkedngbdfgdkeicojmhnojgpdcb";
 
@@ -32,8 +32,6 @@ export interface DirectLaunch {
 
 export interface ServerEntryOptions {
   version: string;
-  /** Absent means the connector pairs with the side panel instead. */
-  token?: string;
   extensionId: string;
   port?: string;
   launch?: DirectLaunch;
@@ -60,9 +58,6 @@ function isCustomPort(port: string | undefined): port is string {
 
 export function buildEnv(opts: ServerEntryOptions): Record<string, string> {
   const env: Record<string, string> = {};
-  if (opts.token !== undefined) {
-    env["DATALAB_MCP_TOKEN"] = opts.token;
-  }
   env["DATALAB_MCP_EXTENSION_ID"] = opts.extensionId;
   if (isCustomPort(opts.port)) {
     env["DATALAB_MCP_PORT"] = opts.port;

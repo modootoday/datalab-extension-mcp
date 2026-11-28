@@ -184,13 +184,11 @@ function credentialHeader(): Record<string, string> {
 }
 
 /**
- * The environment token, else the running daemon's takeover secret. Read on
- * every use, because a respawned daemon writes a new secret; a browser
- * profile's key is never the adapter's credential.
+ * The running daemon's takeover secret. Read on every use, because a respawned
+ * daemon writes a new secret; a browser profile's key is never the adapter's
+ * credential.
  */
 export function localRootToken(): string | undefined {
-  const configured = process.env["DATALAB_MCP_TOKEN"]?.trim();
-  if (configured) return configured;
   return readTakeoverSecret() ?? undefined;
 }
 
@@ -1053,7 +1051,6 @@ async function defaultRelink(version: string): Promise<void> {
   const env = process.env;
   const opts = {
     version,
-    token: env["DATALAB_MCP_TOKEN"]?.trim() ?? "",
     extensionId: env["DATALAB_MCP_EXTENSION_ID"]?.trim() ?? "",
     port: env["DATALAB_MCP_PORT"]?.trim() || undefined,
   };

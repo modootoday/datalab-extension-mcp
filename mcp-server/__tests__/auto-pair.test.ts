@@ -278,11 +278,17 @@ describe("configuration without a token", () => {
     const outcome = resolveConfig({});
     expect(outcome.ok).toBe(true);
     if (!outcome.ok) return;
-    expect(outcome.config.token).toBeNull();
+    expect(outcome.config.ignoredToken).toBe(false);
     expect(outcome.config.extensionIds).toEqual([PUBLISHED_EXTENSION_ID]);
   });
 
-  it("still refuses a token that is too short", () => {
-    expect(resolveConfig({ DATALAB_MCP_TOKEN: "short" }).ok).toBe(false);
+  it("resolves a leftover token of any length as ignored, never as a credential", () => {
+    for (const leftover of ["short", "t".repeat(64)]) {
+      const outcome = resolveConfig({ DATALAB_MCP_TOKEN: leftover });
+      expect(outcome.ok).toBe(true);
+      if (!outcome.ok) return;
+      expect(outcome.config.ignoredToken).toBe(true);
+      expect(outcome.config).not.toHaveProperty("token");
+    }
   });
 });

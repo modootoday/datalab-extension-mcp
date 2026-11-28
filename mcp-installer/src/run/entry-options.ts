@@ -1,7 +1,7 @@
 /**
- * What every config entry this run writes will say. No key is asked for: the
- * connector pairs with the side panel, and a key passed on the command line
- * still goes through for setups that run on a fixed token.
+ * What every config entry this run writes will say. No key is written: the
+ * connector pairs with the side panel, and a key on an older copied command
+ * is dropped unread.
  */
 import { DEFAULT_EXTENSION_ID, type ServerEntryOptions } from "../hosts.js";
 import type { RunOptions } from "../types.js";
@@ -12,10 +12,9 @@ export type EntryOptionsOutcome =
   | { ok: false; refusal: string };
 
 export function resolveEntryOptions(opts: RunOptions): EntryOptionsOutcome {
-  const token = opts.token === "" ? undefined : opts.token;
   const resolved: RunOptions = {
     ...opts,
-    token,
+    token: undefined,
     extensionId: opts.extensionId ?? DEFAULT_EXTENSION_ID,
   };
   // These values reach shell argv and config files, so each is checked first.
@@ -25,7 +24,6 @@ export function resolveEntryOptions(opts: RunOptions): EntryOptionsOutcome {
     version: resolved.version,
     extensionId: resolved.extensionId as string,
   };
-  if (token !== undefined) entry.token = token;
   if (resolved.port !== undefined) entry.port = resolved.port;
   return { ok: true, entry };
 }

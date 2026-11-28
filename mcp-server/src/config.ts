@@ -6,7 +6,6 @@
  * browser session never guesses.
  */
 import {
-  MIN_TOKEN_LENGTH,
   PUBLISHED_EXTENSION_ID,
   isLoopbackHost,
 } from "@modootoday/datalab-extension-app-mcp-core";
@@ -17,10 +16,10 @@ export interface McpConfig {
   /** Loopback host. Never a wildcard. */
   host: string;
   /**
-   * Pairing token the panel must present, when given in the environment.
-   * Null means each browser profile pairs on its first handshake.
+   * A host config written before pairing still carries a token. It no longer
+   * authorises anything, so it is reported once and otherwise ignored.
    */
-  token: string | null;
+  ignoredToken: boolean;
   /**
    * The extension ids allowed to connect.
    *
@@ -42,6 +41,7 @@ export const DEFAULT_HOST = "127.0.0.1";
 export interface ConfigEnv {
   DATALAB_MCP_PORT?: string;
   DATALAB_MCP_HOST?: string;
+  /** Read only to warn: a leftover from configs written before pairing. */
   DATALAB_MCP_TOKEN?: string;
   DATALAB_MCP_EXTENSION_ID?: string;
 }
@@ -51,18 +51,12 @@ export type ConfigOutcome =
   | { ok: false; message: string };
 
 /**
- * Resolve config from the environment. A token given here is the credential;
- * without one the connector pairs with the side panel, never with a token it
- * generated itself. The extension id defaults to the published extension.
+ * Resolve config from the environment. The connector always pairs with the
+ * side panel, so no credential is read from here. The extension id defaults to
+ * the published extension.
  */
 export function resolveConfig(env: ConfigEnv): ConfigOutcome {
-  const token = env.DATALAB_MCP_TOKEN?.trim() || null;
-  if (token !== null && token.length < MIN_TOKEN_LENGTH) {
-    return {
-      ok: false,
-      message: `DATALAB_MCP_TOKEN must be at least ${MIN_TOKEN_LENGTH} characters; got ${token.length}.`,
-    };
-  }
+  const ignoredToken = (env.DATALAB_MCP_TOKEN?.trim() ?? "") !== "";
 
   const extensionId =
     env.DATALAB_MCP_EXTENSION_ID?.trim() || PUBLISHED_EXTENSION_ID;
@@ -85,7 +79,7 @@ export function resolveConfig(env: ConfigEnv): ConfigOutcome {
 
   return {
     ok: true,
-    config: { port, host, token, extensionIds: [extensionId] },
+    config: { port, host, ignoredToken, extensionIds: [extensionId] },
   };
 }
 

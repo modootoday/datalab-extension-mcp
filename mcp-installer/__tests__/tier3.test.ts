@@ -204,7 +204,10 @@ describe("TOML host (Codex config without the CLI)", () => {
     expect(after).toContain("[profiles.default]");
     expect(after).toContain('approval = "never"');
     expect(after).toContain("[mcp_servers.datalab-extension-mcp]");
-    expect(after).toContain(`DATALAB_MCP_TOKEN = "${VALID_TOKEN}"`);
+    expect(after).toContain(
+      `DATALAB_MCP_EXTENSION_ID = "${VALID_EXTENSION_ID}"`,
+    );
+    expect(after).not.toContain("DATALAB_MCP_TOKEN");
     // The original bytes are recoverable, as with every other direct write.
     expect((await fs.readdir(codexDir)).some((n) => n.includes("backup"))).toBe(
       true,
@@ -233,7 +236,10 @@ describe("TOML host (Codex config without the CLI)", () => {
 
     const text = out.join("\n");
     expect(text).toContain("[mcp_servers.datalab-extension-mcp]");
-    expect(text).toContain(`DATALAB_MCP_TOKEN = "${VALID_TOKEN}"`);
+    expect(text).toContain(
+      `DATALAB_MCP_EXTENSION_ID = "${VALID_EXTENSION_ID}"`,
+    );
+    expect(text).not.toContain("DATALAB_MCP_TOKEN");
   });
 
   it("does not demote codex when the CLI is present", async () => {

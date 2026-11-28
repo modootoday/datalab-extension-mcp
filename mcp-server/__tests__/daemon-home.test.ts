@@ -15,7 +15,6 @@ import { REQUIRED_BROWSER_CAPABILITIES } from "@modootoday/datalab-extension-app
  * what it finds there depends on the machine it runs on.
  */
 const ENV = {
-  DATALAB_MCP_TOKEN: "t".repeat(64),
   DATALAB_MCP_EXTENSION_ID: "a".repeat(32),
   DATALAB_MCP_PORT: "",
 };
@@ -114,11 +113,11 @@ describe("데몬이 자기 상태를 두는 곳", () => {
 });
 
 /**
- * One key per machine, and each browser its own slot. This boots the real
- * daemon and asks the question the whole credential model turns on: do two
- * browsers holding the same pairing token get two sessions, not one shared.
+ * Each browser profile pairs with a key of its own. This boots the real daemon
+ * and asks what the credential model turns on: do two profiles get two
+ * sessions, and does a bound profile refuse a key that is not its own.
  */
-describe("같은 키를 든 브라우저들이 각자 붙는가", () => {
+describe("프로필마다 자기 키로 붙는가", () => {
   // A port of its own: the singleton lock is held for the life of a daemon, and
   // reusing the one above would make this read as a boot that failed.
   const ATTACH_ENV = { ...ENV };
@@ -126,12 +125,19 @@ describe("같은 키를 든 브라우저들이 각자 붙는가", () => {
     ATTACH_ENV.DATALAB_MCP_PORT = await freePort();
   });
 
-  const hello = (browserId: string, browserLabel?: string): string =>
+  const KEY_A = "t".repeat(64);
+  const KEY_B = "u".repeat(64);
+
+  const hello = (
+    key: string,
+    browserId: string,
+    browserLabel?: string,
+  ): string =>
     JSON.stringify({
       t: "hello",
       protocolVersions: [1],
       extensionVersion: "1.1.32",
-      token: ENV.DATALAB_MCP_TOKEN,
+      token: key,
       extensionId: ENV.DATALAB_MCP_EXTENSION_ID,
       browserId,
       ...(browserLabel === undefined ? {} : { browserLabel }),
@@ -139,13 +145,14 @@ describe("같은 키를 든 브라우저들이 각자 붙는가", () => {
     });
 
   const shake = async (
+    key: string,
     browserId: string,
     browserLabel?: string,
   ): Promise<{ t: string; sessionId?: string; reason?: string }> =>
     fetch(`http://127.0.0.1:${ATTACH_ENV.DATALAB_MCP_PORT}/bridge/hello`, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: hello(browserId, browserLabel),
+      body: hello(key, browserId, browserLabel),
     }).then(
       (res) =>
         res.json() as Promise<{
@@ -155,13 +162,16 @@ describe("같은 키를 든 브라우저들이 각자 붙는가", () => {
         }>,
     );
 
-  const openStream = async (sessionId: string): Promise<Response> =>
+  const openStream = async (
+    key: string,
+    sessionId: string,
+  ): Promise<Response> =>
     fetch(
       `http://127.0.0.1:${ATTACH_ENV.DATALAB_MCP_PORT}/bridge/events?session=${sessionId}`,
       {
         headers: {
           origin: `chrome-extension://${ENV.DATALAB_MCP_EXTENSION_ID}`,
-          authorization: `Bearer ${ENV.DATALAB_MCP_TOKEN}`,
+          authorization: `Bearer ${key}`,
         },
       },
     );
@@ -177,17 +187,17 @@ describe("같은 키를 든 브라우저들이 각자 붙는가", () => {
     });
   };
 
-  it("두 브라우저가 같은 키로 각자의 슬롯을 받는다", async () => {
+  it("두 프로필이 각자의 키로 각자의 슬롯을 받는다", async () => {
     await boot();
 
-    const a = await shake("brw-a", "업무용");
-    const b = await shake("brw-b", "미나고");
+    const a = await shake(KEY_A, "brw-a", "업무용");
+    const b = await shake(KEY_B, "brw-b", "미나고");
     expect(a.t).toBe("hello_ack");
     expect(b.t).toBe("hello_ack");
     expect(a.sessionId).not.toBe(b.sessionId);
 
-    const streamA = await openStream(a.sessionId!);
-    const streamB = await openStream(b.sessionId!);
+    const streamA = await openStream(KEY_A, a.sessionId!);
+    const streamB = await openStream(KEY_B, b.sessionId!);
     expect(streamA.status).toBe(200);
     expect(streamB.status).toBe(200);
 
@@ -206,8 +216,8 @@ describe("같은 키를 든 브라우저들이 각자 붙는가", () => {
     ).then((res) => res.json())) as {
       result: { content: Array<{ text: string }> };
     };
-    // Self-reported names, and nothing else: with one key per machine there is
-    // no registration row left to carry a label or a status.
+    // Self-reported names, and nothing else: there is no registration row to
+    // carry a label or a status.
     expect(JSON.parse(rpc.result.content[0]!.text)).toEqual({
       browsers: [
         {
@@ -233,25 +243,21 @@ describe("같은 키를 든 브라우저들이 각자 붙는가", () => {
     await streamB.body?.cancel();
   });
 
-  it("키가 틀리면 붙지 못한다", async () => {
+  it("이미 짝지은 프로필은 다른 키로 붙지 못한다", async () => {
     await boot();
-    const refused = await fetch(
-      `http://127.0.0.1:${ATTACH_ENV.DATALAB_MCP_PORT}/bridge/hello`,
-      {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          t: "hello",
-          protocolVersions: [1],
-          extensionVersion: "1.1.32",
-          token: "z".repeat(64),
-          extensionId: ENV.DATALAB_MCP_EXTENSION_ID,
-          browserId: "brw-c",
-          capabilities: [...REQUIRED_BROWSER_CAPABILITIES],
-        }),
-      },
-    ).then((res) => res.json());
-    expect(refused).toMatchObject({ t: "hello_nack", reason: "unauthorized" });
+    expect((await shake(KEY_A, "brw-c")).t).toBe("hello_ack");
+    expect(await shake("z".repeat(64), "brw-c")).toMatchObject({
+      t: "hello_nack",
+      reason: "paired_elsewhere",
+    });
+  });
+
+  it("너무 짧은 키는 짝짓지 않는다", async () => {
+    await boot();
+    expect(await shake("z".repeat(8), "brw-d")).toMatchObject({
+      t: "hello_nack",
+      reason: "unauthorized",
+    });
   });
 
   // A handshake that names nothing cannot be addressed by datalab_browsers, so
@@ -267,12 +273,55 @@ describe("같은 키를 든 브라우저들이 각자 붙는가", () => {
           t: "hello",
           protocolVersions: [1],
           extensionVersion: "1.1.32",
-          token: ENV.DATALAB_MCP_TOKEN,
+          token: KEY_A,
           extensionId: ENV.DATALAB_MCP_EXTENSION_ID,
           capabilities: [...REQUIRED_BROWSER_CAPABILITIES],
         }),
       },
     ).then((res) => res.json());
     expect(nameless).toMatchObject({ t: "hello_nack", reason: "unauthorized" });
+  });
+});
+
+describe("예전 설정에 남은 DATALAB_MCP_TOKEN", () => {
+  it("무시하고 한 번 알린 뒤 프로필 짝짓기로 뜬다", async () => {
+    home = await mkdtemp(join(tmpdir(), "daemon-leftover-"));
+    const lines: string[] = [];
+    let listening = (): void => {};
+    const ready = new Promise<void>((resolve) => {
+      listening = resolve;
+    });
+    const env = { ...ENV, DATALAB_MCP_TOKEN: "t".repeat(64) };
+    running = runDaemon(env, {
+      home,
+      log: (line) => {
+        lines.push(line);
+        if (line.startsWith("listening on")) listening();
+      },
+      exit: () => {},
+    });
+    await ready;
+
+    expect(lines.filter((l) => l.includes("DATALAB_MCP_TOKEN"))).toHaveLength(
+      1,
+    );
+    // A fixed token would refuse any other key; pairing admits a new profile's.
+    const ack = await fetch(
+      `http://127.0.0.1:${env.DATALAB_MCP_PORT}/bridge/hello`,
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          t: "hello",
+          protocolVersions: [1],
+          extensionVersion: "1.1.32",
+          token: "u".repeat(64),
+          extensionId: ENV.DATALAB_MCP_EXTENSION_ID,
+          browserId: "brw-new",
+          capabilities: [...REQUIRED_BROWSER_CAPABILITIES],
+        }),
+      },
+    ).then((res) => res.json());
+    expect(ack).toMatchObject({ t: "hello_ack" });
   });
 });

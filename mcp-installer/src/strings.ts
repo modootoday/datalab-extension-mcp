@@ -101,12 +101,12 @@ export function legacySkillsCleaned(count: number): readonly string[] {
 
 export const RECLAIM = {
   retired: ["예전 연결 프로그램을 정리했어요."],
-  foreign: [
-    "포트 8765를 다른 프로그램이 쓰고 있어요.",
+  foreign: (port: string): string[] => [
+    `포트 ${port}를 다른 프로그램이 쓰고 있어요.`,
     "그 프로그램을 끄고 다시 실행해 주세요.",
   ],
-  failed: [
-    "설치는 끝났어요. 예전 연결 프로그램이 아직 포트 8765를 쓰고 있어요.",
+  failed: (port: string): string[] => [
+    `설치는 끝났어요. 예전 연결 프로그램이 아직 포트 ${port}를 쓰고 있어요.`,
     "AI 앱을 모두 종료하고 5분쯤 기다린 뒤 다시 켜면 새 버전으로 연결돼요.",
     "그래도 연결되지 않으면 설치 명령을 한 번 더 실행해 주세요.",
   ],

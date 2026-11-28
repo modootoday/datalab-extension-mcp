@@ -16,11 +16,11 @@ import {
   type ServerEntryOptions,
 } from "../src/hosts.js";
 import { runInstall } from "../src/run.js";
+import { resolveEntryOptions } from "../src/run/entry-options.js";
 import { VALID_EXTENSION_ID, VALID_TOKEN, createMemIo } from "./helpers.js";
 
 const OPTS: ServerEntryOptions = {
   version: "1.2.3",
-  token: VALID_TOKEN,
   extensionId: VALID_EXTENSION_ID,
 };
 
@@ -40,8 +40,6 @@ describe("claude CLI args", () => {
       "datalab-extension-mcp",
       "--scope",
       "user",
-      "--env",
-      `DATALAB_MCP_TOKEN=${VALID_TOKEN}`,
       "--env",
       `DATALAB_MCP_EXTENSION_ID=${VALID_EXTENSION_ID}`,
       "--",
@@ -76,8 +74,6 @@ describe("gemini CLI args", () => {
       "add",
       "-s",
       "user",
-      "-e",
-      `DATALAB_MCP_TOKEN=${VALID_TOKEN}`,
       "-e",
       `DATALAB_MCP_EXTENSION_ID=${VALID_EXTENSION_ID}`,
       "datalab-extension-mcp",
@@ -175,7 +171,6 @@ describe("file entry", () => {
 
   it("omits the port env at the default port and includes it otherwise", () => {
     expect(buildEnv(OPTS)).toEqual({
-      DATALAB_MCP_TOKEN: VALID_TOKEN,
       DATALAB_MCP_EXTENSION_ID: VALID_EXTENSION_ID,
     });
     expect(buildEnv({ ...OPTS, port: "8765" })).not.toHaveProperty(
@@ -187,11 +182,14 @@ describe("file entry", () => {
     );
   });
 
-  it("leaves the token out of the env when none is given", () => {
-    const keyless = { version: OPTS.version, extensionId: OPTS.extensionId };
-    expect(buildEnv(keyless)).toEqual({
-      DATALAB_MCP_EXTENSION_ID: VALID_EXTENSION_ID,
-    });
+  it("drops a key from an older copied command instead of writing it", () => {
+    for (const token of [VALID_TOKEN, "not-hex!"]) {
+      const resolved = resolveEntryOptions({ ...OPTS, token });
+      expect(resolved.ok).toBe(true);
+      if (!resolved.ok) return;
+      expect(resolved.entry).not.toHaveProperty("token");
+      expect(buildEnv(resolved.entry)).not.toHaveProperty("DATALAB_MCP_TOKEN");
+    }
   });
 
   it("builds the package spec from the exact version", () => {
@@ -215,14 +213,6 @@ describe("input validation happens before any io", () => {
     expect(harness.writes).toHaveLength(0);
     expect(harness.out.join("\n")).toMatch(/올바르지 않아요/);
   }
-
-  it("refuses a malformed token", async () => {
-    await expectRefused({
-      version: "1.2.3",
-      token: "not-hex!",
-      extensionId: VALID_EXTENSION_ID,
-    });
-  });
 
   it("refuses a malformed extension id", async () => {
     await expectRefused({

@@ -102,6 +102,40 @@ describe("Tier 2 additions — auto-write strict JSON", () => {
     expect(code).toBe(0);
     expect(await datalabEntry(join(dir, "mcp.json"))).toBeDefined();
   });
+
+  it("writes Antigravity config under ~/.gemini/config, never a token", async () => {
+    const dir = join(home, ".gemini", "config");
+    await fs.mkdir(dir, { recursive: true });
+    const { io } = createTempIo({ home });
+
+    const code = await runInstall(OPTS, io);
+    expect(code).toBe(0);
+    const entry = (await datalabEntry(join(dir, "mcp_config.json"))) as {
+      env?: Record<string, string>;
+    };
+    expect(entry).toBeDefined();
+    expect(entry.env).not.toHaveProperty("DATALAB_MCP_TOKEN");
+  });
+
+  it("leaves the older Antigravity link in place, so it keeps reading the same file", async () => {
+    const dir = join(home, ".gemini", "config");
+    const legacyDir = join(home, ".gemini", "antigravity");
+    await fs.mkdir(dir, { recursive: true });
+    await fs.mkdir(legacyDir, { recursive: true });
+    await fs.writeFile(join(dir, "mcp_config.json"), '{"mcpServers":{}}\n');
+    await fs.symlink(
+      join(dir, "mcp_config.json"),
+      join(legacyDir, "mcp_config.json"),
+    );
+    const { io } = createTempIo({ home });
+
+    expect(await runInstall(OPTS, io)).toBe(0);
+    const link = await fs.lstat(join(legacyDir, "mcp_config.json"));
+    expect(link.isSymbolicLink()).toBe(true);
+    expect(
+      await datalabEntry(join(legacyDir, "mcp_config.json")),
+    ).toBeDefined();
+  });
 });
 
 describe("Tier 3 additions — detect + snippet, never write", () => {
@@ -427,6 +461,7 @@ describe("host path conventions (dotfile vs app-data)", () => {
     ["windsurf", ".codeium"],
     ["junie", ".junie"],
     ["kiro", ".kiro"],
+    ["antigravity", ".gemini"],
   ];
 
   it.each(DOTFILE)("%s stays under the home dotfile on every OS", (id, dot) => {

@@ -17,7 +17,10 @@ import {
   BRIDGE_USER_MESSAGES,
   REQUIRED_BROWSER_CAPABILITIES,
 } from "@modootoday/datalab-extension-app-mcp-core";
-import { runDaemon } from "@modootoday/datalab-extension-app-mcp-server";
+import {
+  readTakeoverSecret,
+  runDaemon,
+} from "@modootoday/datalab-extension-app-mcp-server";
 
 import {
   createAdapterServer,
@@ -67,6 +70,7 @@ interface Started {
   refs: () => number;
   exitCalls: number[];
   browserToken: string;
+  home: string;
 }
 
 const cleanups: Array<() => Promise<void>> = [];
@@ -89,7 +93,6 @@ async function start(idleMs?: number, version?: string): Promise<Started> {
   cleanups.push(() => rm(home, { recursive: true, force: true }));
   const running = runDaemon(
     {
-      DATALAB_MCP_TOKEN: TOKEN,
       DATALAB_MCP_EXTENSION_ID: EXT_ID,
       DATALAB_MCP_PORT: String(port),
       DATALAB_MCP_HOST: "127.0.0.1",
@@ -123,8 +126,9 @@ async function start(idleMs?: number, version?: string): Promise<Started> {
           base,
           refs: () => running.lifecycle.refs,
           exitCalls,
-          // One key per machine: a browser presents the pairing token itself.
+          // The panel's own key, which pairs on its first handshake.
           browserToken: TOKEN,
+          home,
         };
       }
     } catch {
@@ -470,7 +474,8 @@ describe("whole-stack mock e2e: hosts ↔ adapters ↔ one daemon ↔ fake panel
         attempts: 30,
         intervalMs: 20,
         selfVersion: "0.0.2",
-        token: TOKEN,
+        // What a real adapter reads: the secret the running daemon left.
+        token: readTakeoverSecret(daemon.home) ?? "",
       });
 
       // The real old daemon received the shutdown and exited.

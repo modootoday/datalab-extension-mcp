@@ -3,7 +3,11 @@
  * to each, and the cards the person acts on. One program failing never stops
  * the others; each gets its own verdict.
  */
-import { catalogCommand, type ServerEntryOptions } from "../hosts.js";
+import {
+  catalogCommand,
+  DEFAULT_PORT,
+  type ServerEntryOptions,
+} from "../hosts.js";
 import { installGlobally } from "../global-install.js";
 import { reclaimPort } from "../reclaim.js";
 import {
@@ -85,7 +89,7 @@ export async function runInstall(opts: RunOptions, io: Io): Promise<number> {
   printHostReports(ui, reports);
 
   ui.step(3, STEPS, INSTALL_STEPS.finish);
-  return finish(ui, reports, entryOpts.token === undefined);
+  return finish(ui, reports);
 }
 
 /** The detected programs, or the exit code when there are none to connect. */
@@ -177,12 +181,15 @@ async function connect(
 
   // A connector already running keeps the credential and version it started
   // with, which the configs just written may not share. Cleared here.
-  const reclaimed = await reclaimPort(io, entryOpts.token, {
-    version: entryOpts.version,
-    ...(entryOpts.port === undefined ? {} : { port: entryOpts.port }),
-  });
-  const reclaimNotice = RECLAIM_NOTICE[reclaimed.kind];
-  if (reclaimNotice !== undefined) notices.push(reclaimNotice);
+  const reclaimed = await reclaimPort(
+    io,
+    entryOpts.port === undefined ? {} : { port: entryOpts.port },
+  );
+  const reclaimNotice = reclaimNoticeFor(
+    reclaimed.kind,
+    entryOpts.port ?? DEFAULT_PORT,
+  );
+  if (reclaimNotice !== null) notices.push(reclaimNotice);
 
   if (withCatalog) {
     const legacy = await cleanupLegacySkills(
@@ -207,13 +214,16 @@ interface Notice {
   readonly lines: readonly string[];
 }
 
-const RECLAIM_NOTICE: Readonly<Partial<Record<string, Notice>>> = {
-  retired: { status: "정리", lines: RECLAIM.retired },
-  forced: { status: "정리", lines: RECLAIM.retired },
-  foreign: { status: "안내", lines: RECLAIM.foreign },
+function reclaimNoticeFor(kind: string, port: string): Notice | null {
+  if (kind === "retired" || kind === "forced") {
+    return { status: "정리", lines: RECLAIM.retired };
+  }
+  if (kind === "foreign")
+    return { status: "안내", lines: RECLAIM.foreign(port) };
   // The entries are written either way; only the moment the new version runs waits.
-  failed: { status: "안내", lines: RECLAIM.failed },
-};
+  if (kind === "failed") return { status: "안내", lines: RECLAIM.failed(port) };
+  return null;
+}
 
 function printSummary(ui: Ui, counts: Tally): void {
   if (counts.failed > 0) {
@@ -227,11 +237,7 @@ function printSummary(ui: Ui, counts: Tally): void {
   ui.summary("ok", summaryAllConnected(counts.connected));
 }
 
-function finish(
-  ui: Ui,
-  reports: readonly HostReport[],
-  pairs: boolean,
-): number {
+function finish(ui: Ui, reports: readonly HostReport[]): number {
   const counts = tally(reports);
   printSummary(ui, counts);
 
@@ -241,8 +247,7 @@ function finish(
         (row) => row.label === SURFACE.catalog && row.status === "완료",
       ),
     );
-    const groups = [RESTART_LINES];
-    if (pairs) groups.push(PAIRING_LINES);
+    const groups = [RESTART_LINES, PAIRING_LINES];
     if (catalogConnected) groups.push(CATALOG_LOGIN_LINES);
     ui.card("attention", MUST_DO_TITLE, numbered(groups));
   }

@@ -169,7 +169,7 @@ describe("install flow", () => {
     expect(harness.writes).toHaveLength(0);
   });
 
-  it("closes with the must-do card: restart, then the catalog sign-in", async () => {
+  it("closes with the must-do card: restart, allow, then the catalog sign-in", async () => {
     const harness = twoHostSetup();
     const code = await runInstall(
       { ...INSTALL_OPTS, yes: true, skills: true },
@@ -179,12 +179,14 @@ describe("install flow", () => {
     expect(code).toBe(0);
     // Pinned as literals: this is a frozen copy contract.
     const start = harness.out.indexOf("  ┃ 꼭 해 주세요");
-    expect(harness.out.slice(start, start + 6)).toEqual([
+    expect(harness.out.slice(start, start + 8)).toEqual([
       "  ┃ 꼭 해 주세요",
       "  ┃",
       "  ┃ 1. AI 프로그램을 완전히 종료했다가 다시 실행해 주세요.",
       "  ┃    Windows 는 작업 표시줄 트레이 아이콘에서 종료해요.",
-      "  ┃ 2. 스킬 카탈로그를 처음 쓸 때 modoo.today 로그인 창이",
+      "  ┃ 2. AI 프로그램에서 데이터랩툴즈를 처음 쓰면 크롬 확장 창이",
+      "  ┃    연결을 허용할지 물어요. [허용하기]를 눌러 주세요.",
+      "  ┃ 3. 스킬 카탈로그를 처음 쓸 때 modoo.today 로그인 창이",
       "  ┃    열려요. 한 번 로그인하면 그다음부터는 자동이에요.",
     ]);
   });
@@ -364,7 +366,7 @@ describe("install without a key (bare install)", () => {
     expect(harness.spawns.some((s) => s.args.includes("add"))).toBe(true);
   });
 
-  it("writes a passed key and says nothing about allowing the connection", async () => {
+  it("drops a key from an older copied command and still asks to allow the connection", async () => {
     const harness = createMemIo({
       platform: "linux",
       home: "/home/user",
@@ -382,7 +384,7 @@ describe("install without a key (bare install)", () => {
 
     expect(code).toBe(0);
     const add = harness.spawns.find((s) => s.args.includes("add"));
-    expect(add?.args.join(" ")).toContain(`DATALAB_MCP_TOKEN=${VALID_TOKEN}`);
-    expect(harness.out.some((l) => l.includes(PAIRING_LINE))).toBe(false);
+    expect(add?.args.join(" ")).not.toContain("DATALAB_MCP_TOKEN");
+    expect(harness.out.some((l) => l.includes(PAIRING_LINE))).toBe(true);
   });
 });

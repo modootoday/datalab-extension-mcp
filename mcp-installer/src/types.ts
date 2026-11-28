@@ -102,6 +102,7 @@ export interface Io {
 
 export interface RunOptions {
   version: string;
+  /** From an older copied command; checked for shape, never written. */
   token?: string;
   extensionId?: string;
   port?: string;

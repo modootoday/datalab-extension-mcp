@@ -11,8 +11,8 @@ const installer = vi.hoisted(() => ({
   relinkInstalledHosts: vi.fn(async () => [
     { hostId: "claude", status: "success" },
   ]),
-  validateInstallOptions: vi.fn((opts: { token: string }) =>
-    opts.token === "" ? "invalid" : null,
+  validateInstallOptions: vi.fn((opts: { extensionId: string }) =>
+    opts.extensionId === "" ? "invalid" : null,
   ),
 }));
 
@@ -65,7 +65,7 @@ describe("default install", () => {
 });
 
 describe("default relink", () => {
-  it("hands the installer the session's credentials and the installed launch", async () => {
+  it("relinks a keyless session and never hands a leftover token on", async () => {
     process.env["DATALAB_MCP_TOKEN"] = "a".repeat(32);
     process.env["DATALAB_MCP_EXTENSION_ID"] = "b".repeat(32);
     installer.resolveGlobalLaunch.mockResolvedValue({ ok: true, launch });
@@ -79,10 +79,12 @@ describe("default relink", () => {
       expect.anything(),
       expect.objectContaining({
         version: "1.12.0",
-        token: "a".repeat(32),
+        extensionId: "b".repeat(32),
         launch,
       }),
     );
+    const handed = installer.relinkInstalledHosts.mock.calls[0]?.[1] as object;
+    expect(handed).not.toHaveProperty("token");
   });
 
   it("touches no host when the credentials fail the installer's gate", async () => {

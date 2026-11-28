@@ -47,30 +47,8 @@ export type ReclaimOutcome =
 export interface ReclaimDeps {
   /** The host entry carries it as text, the way it is written into config. */
   port?: number | string;
-  /** What this run installs. An incumbent older than it is retired. */
-  version?: string;
   fetchImpl?: typeof fetch;
   sleep?: (ms: number) => Promise<void>;
-}
-
-/**
- * Three plain numbers on both sides, or false.
- *
- * Anything this cannot read is never grounds to end a process: the port is
- * shared with sessions a user is in the middle of.
- */
-function olderThan(incumbent: string | null, installed?: string): boolean {
-  const plain = /^\d+\.\d+\.\d+$/;
-  if (incumbent === null || installed === undefined) return false;
-  if (!plain.test(incumbent) || !plain.test(installed)) return false;
-  const a = incumbent.split(".").map(Number);
-  const b = installed.split(".").map(Number);
-  for (let i = 0; i < 3; i += 1) {
-    const x = a[i] ?? 0;
-    const y = b[i] ?? 0;
-    if (x !== y) return x < y;
-  }
-  return false;
 }
 
 function url(port: number, path: string): string {
@@ -147,16 +125,11 @@ export async function probePort(
 }
 
 /**
- * Make the port answer to `token`, ending the holder if it will not.
- *
- * Order is deliberate: a connector that accepts this token and is not older
- * than the one being installed is left running, since ending it would drop the
- * sessions it is serving for no gain. Without a token only the version decides,
- * and the takeover secret goes only to a listener proven to be ours.
+ * Retire whatever connector of ours holds the port, ending it if it will not
+ * stand down. The takeover secret goes only to a listener proven to be ours.
  */
 export async function reclaimPort(
   io: Io,
-  token: string | undefined,
   deps: ReclaimDeps = {},
 ): Promise<ReclaimOutcome> {
   const asked = typeof deps.port === "string" ? Number(deps.port) : deps.port;
@@ -172,29 +145,10 @@ export async function reclaimPort(
   if (probe.state === "free") return { kind: "not-needed" };
   if (probe.state === "foreign") return { kind: "foreign" };
 
-  const older = olderThan(probe.version, deps.version);
   // A running connector may hold a token from a config this install just
   // rewrote without one, and would refuse every rotated browser key until it
-  // exits, so a tokenless install always retires it.
-  if (token === undefined) {
-    return retireWithoutToken(io, port, probe.pid, fetchImpl, sleep);
-  }
-
-  const authorised = await post(fetchImpl, url(port, "/mcp/authority"), {
-    token,
-  });
-  // Accepting this token is not on its own a reason to keep it: install is how
-  // the version on a machine moves, and a connector that answers holds the one
-  // it was started with for the life of the session.
-  if (authorised?.status === 204 && !older) {
-    return { kind: "not-needed" };
-  }
-
-  const stood = await post(fetchImpl, url(port, "/mcp/shutdown"), { token });
-  if (stood?.status === 200 && (await released(fetchImpl, port, sleep))) {
-    return { kind: "retired" };
-  }
-  return endListener(io, port, probe.pid, fetchImpl, sleep);
+  // exits, so install always retires it.
+  return retireWithoutToken(io, port, probe.pid, fetchImpl, sleep);
 }
 
 /** Ask with the takeover secret, then end it, both only once it is proven ours. */

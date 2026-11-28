@@ -59,9 +59,9 @@ describe("profile-key-scope, the adapter side", () => {
     },
   );
 
-  it("prefers the environment token", () => {
+  it("never presents a leftover environment token", () => {
     vi.stubEnv("DATALAB_MCP_TOKEN", ENV_TOKEN);
     writeAt(takeoverPath(home), `${FIRST_SECRET}\n`);
-    expect(localRootToken()).toBe(ENV_TOKEN);
+    expect(localRootToken()).toBe(FIRST_SECRET);
   });
 });

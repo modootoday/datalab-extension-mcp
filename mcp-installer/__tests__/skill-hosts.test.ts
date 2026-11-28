@@ -55,11 +55,11 @@ describe("SKILL_HOSTS", () => {
   });
 
   /**
-   * Nine vendors share one directory. If that stops being true the write
+   * Ten vendors share one directory. If that stops being true the write
    * primitive's ownership marker becomes the only thing separating them, so the
    * count is asserted rather than assumed.
    */
-  it("아홉 벤더가 같은 디렉토리를 공유한다", () => {
+  it("열 벤더가 같은 디렉토리를 공유한다", () => {
     const io = createMemIo({ platform: "linux", home: "/home/u" }).io;
     const shared = SKILL_HOSTS.filter(
       (h) =>
@@ -67,6 +67,7 @@ describe("SKILL_HOSTS", () => {
         h.skills.skillsDir(io) === "/home/u/.agents/skills",
     );
     expect(shared.map((h) => h.id).sort()).toEqual([
+      "antigravity",
       "codex",
       "copilot-cli",
       "cursor",

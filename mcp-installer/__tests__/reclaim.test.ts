@@ -7,9 +7,17 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { probePort, reclaimPort } from "../src/reclaim.js";
+import { RECLAIM } from "../src/strings.js";
 import { createMemIo } from "./helpers.js";
 
-const TOKEN = "a".repeat(40);
+describe("port notices", () => {
+  it("name the port this run uses, not the default", () => {
+    expect(RECLAIM.failed("35289").join("\n")).toContain("포트 35289");
+    expect(RECLAIM.foreign("35289").join("\n")).toContain("포트 35289");
+    expect(RECLAIM.failed("35289").join("\n")).not.toContain("8765");
+  });
+});
+
 const SECRET = "b".repeat(64);
 const HEALTH = "http://127.0.0.1:8765/bridge/health";
 const PID = 4321;
@@ -101,89 +109,12 @@ function io(
 }
 
 describe("reclaimPort", () => {
-  it("leaves a connector that already accepts this token", async () => {
-    const d = daemon({ authority: 204 });
-    const h = io(d.kill);
-    const out = await reclaimPort(h.io, TOKEN, {
-      fetchImpl: d.fetchImpl,
-      sleep: async () => {},
-    });
-    expect(out).toEqual({ kind: "not-needed" });
-    expect(h.killPid).not.toHaveBeenCalled();
-  });
-
-  /**
-   * The case a user reaches by running install to move their version: the old
-   * connector still holds the token, so authority alone would keep it, and the
-   * machine would answer on the version it started with.
-   */
-  it("retires an authorised connector older than the one being installed", async () => {
-    const d = daemon({
-      authority: 204,
-      shutdown: 200,
-      diesAfter: "shutdown",
-      version: "1.8.17",
-    });
-    const h = io(d.kill);
-    const out = await reclaimPort(h.io, TOKEN, {
-      version: "1.8.20",
-      fetchImpl: d.fetchImpl,
-      sleep: async () => {},
-    });
-    expect(out).toEqual({ kind: "retired" });
-  });
-
-  it("keeps an authorised connector already at the installed version", async () => {
-    const d = daemon({ authority: 204, version: "1.8.20" });
-    const h = io(d.kill);
-    const out = await reclaimPort(h.io, TOKEN, {
-      version: "1.8.20",
-      fetchImpl: d.fetchImpl,
-      sleep: async () => {},
-    });
-    expect(out).toEqual({ kind: "not-needed" });
-    expect(h.killPid).not.toHaveBeenCalled();
-  });
-
-  it("keeps an authorised connector whose version cannot be read", async () => {
-    const d = daemon({ authority: 204, version: "nightly" });
-    const h = io(d.kill);
-    const out = await reclaimPort(h.io, TOKEN, {
-      version: "1.8.20",
-      fetchImpl: d.fetchImpl,
-      sleep: async () => {},
-    });
-    expect(out).toEqual({ kind: "not-needed" });
-  });
-
-  it("asks before ending it, and stops there when asking works", async () => {
-    const d = daemon({ shutdown: 200, diesAfter: "shutdown" });
-    const h = io(d.kill);
-    const out = await reclaimPort(h.io, TOKEN, {
-      fetchImpl: d.fetchImpl,
-      sleep: async () => {},
-    });
-    expect(out).toEqual({ kind: "retired" });
-    expect(h.killPid).not.toHaveBeenCalled();
-  });
-
-  it("ends a refusing connector proven to be ours", async () => {
-    const d = daemon({ shutdown: 403, diesAfter: "kill" });
-    const h = io(d.kill);
-    const out = await reclaimPort(h.io, TOKEN, {
-      fetchImpl: d.fetchImpl,
-      sleep: async () => {},
-    });
-    expect(out).toEqual({ kind: "forced" });
-    expect(h.killPid).toHaveBeenCalledExactlyOnceWith(PID);
-  });
-
   it("never touches a stranger on the port", async () => {
     const fetchImpl = vi.fn(async () =>
       ok({ name: "something-else" }),
     ) as unknown as typeof fetch;
     const h = io(() => {});
-    const out = await reclaimPort(h.io, TOKEN, {
+    const out = await reclaimPort(h.io, {
       fetchImpl,
       sleep: async () => {},
     });
@@ -197,19 +128,9 @@ describe("reclaimPort", () => {
     ) as unknown as typeof fetch;
     const h = io(() => {});
     expect(
-      await reclaimPort(h.io, TOKEN, { fetchImpl, sleep: async () => {} }),
+      await reclaimPort(h.io, { fetchImpl, sleep: async () => {} }),
     ).toEqual({ kind: "not-needed" });
     expect(h.killPid).not.toHaveBeenCalled();
-  });
-
-  it("reports failure rather than claiming a port it did not clear", async () => {
-    const d = daemon({ shutdown: 403, diesAfter: "never" });
-    const h = io(d.kill);
-    const out = await reclaimPort(h.io, TOKEN, {
-      fetchImpl: d.fetchImpl,
-      sleep: async () => {},
-    });
-    expect(out).toEqual({ kind: "failed" });
   });
 
   it("ends nothing on Windows, where the command line cannot be read", async () => {
@@ -218,7 +139,7 @@ describe("reclaimPort", () => {
       platform: "win32",
       listing: `  TCP    127.0.0.1:8765         0.0.0.0:0              LISTENING       ${String(PID)}`,
     });
-    const out = await reclaimPort(h.io, TOKEN, {
+    const out = await reclaimPort(h.io, {
       fetchImpl: d.fetchImpl,
       sleep: async () => {},
     });
@@ -227,11 +148,10 @@ describe("reclaimPort", () => {
   });
 });
 
-describe("reclaimPort without a token", () => {
+describe("reclaimPort retires what it can prove is ours", () => {
   const older = { version: "1.17.1" } as const;
   const run = (d: ReturnType<typeof daemon>, h: ReturnType<typeof io>) =>
-    reclaimPort(h.io, undefined, {
-      version: "1.18.2",
+    reclaimPort(h.io, {
       fetchImpl: d.fetchImpl,
       sleep: async () => {},
     });

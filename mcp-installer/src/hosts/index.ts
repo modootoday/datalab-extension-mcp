@@ -31,6 +31,7 @@ export type {
   SnippetHost,
 } from "./types.js";
 
+import { antigravityFileHost, antigravitySkills } from "./antigravity.js";
 import { claudeCliHost, claudeInstallable, claudeSkills } from "./claude.js";
 import {
   claudeDesktopCodeFileHost,
@@ -94,6 +95,7 @@ export const FILE_HOSTS: FileHost[] = [
   copilotCliFileHost,
   junieFileHost,
   kiroFileHost,
+  antigravityFileHost,
 ];
 
 /** The config entry a Tier-2 host receives, chosen by its entryKind. */
@@ -183,6 +185,11 @@ export const SKILL_HOSTS: ReadonlyArray<HostDescriptor> = [
     skills: kiroSkills,
   },
   {
+    id: antigravityFileHost.id,
+    displayName: antigravityFileHost.displayName,
+    skills: antigravitySkills,
+  },
+  {
     id: vscodeSnippetHost.id,
     displayName: vscodeSnippetHost.displayName,
     skills: vscodeSkills,
@@ -235,6 +242,7 @@ export const SUPPORTED_APPS: Array<{ name: string; url: string }> = [
   { name: "Windsurf", url: "https://windsurf.com/download" },
   { name: "JetBrains Junie", url: "https://www.jetbrains.com/junie/" },
   { name: "Kiro", url: "https://kiro.dev/" },
+  { name: "Antigravity", url: "https://antigravity.google/" },
   { name: "GitHub Copilot CLI", url: "https://github.com/github/copilot-cli" },
   { name: "OpenCode", url: "https://opencode.ai/" },
   { name: "VS Code", url: "https://code.visualstudio.com/" },

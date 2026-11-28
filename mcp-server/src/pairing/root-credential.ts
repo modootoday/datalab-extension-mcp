@@ -1,6 +1,7 @@
 /**
- * The machine's credential: a token given in the environment, or the keys of
- * the browser profiles that paired with this connector.
+ * The machine's credential: the keys of the browser profiles that paired with
+ * this connector, or a fixed token an embedding caller passes to the Bridge.
+ * The daemon never reads one from its environment.
  */
 import {
   MIN_TOKEN_LENGTH,

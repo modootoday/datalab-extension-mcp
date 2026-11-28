@@ -65,6 +65,8 @@ async function runInstaller(
   const opts: { -readonly [K in keyof Opts]: Opts[K] } = { version: VERSION };
   for (let i = 0; i < argv.length; i += 1) {
     const flag = argv[i];
+    // Older panels copied a key into the command; it is read so the run does
+    // not stop on it, and the installer drops it.
     if (flag === "--token") opts.token = argv[(i += 1)];
     else if (flag === "--extension-id") opts.extensionId = argv[(i += 1)];
     else if (flag === "--port") opts.port = argv[(i += 1)];
@@ -110,8 +112,8 @@ async function stopDaemon(): Promise<StopOutcome> {
 async function main(): Promise<void> {
   await dispatchCli(process.argv, {
     install: (sub, argv) => runInstaller(sub, argv),
-    // Run the inlined daemon in this process. It reads the pairing token and
-    // extension id from the environment and binds the loopback port; if another
+    // Run the inlined daemon in this process. It reads the extension id and
+    // port from the environment and binds the loopback port; if another
     // daemon already owns it, it exits 0 — the daemon wanted already exists.
     serve: () => {
       runDaemon(process.env);

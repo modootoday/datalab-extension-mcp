@@ -6,7 +6,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@modootoday/datalab-extension-mcp@1.18.6"
+        "@modootoday/datalab-extension-mcp@1.18.7"
       ]
     }
   }
