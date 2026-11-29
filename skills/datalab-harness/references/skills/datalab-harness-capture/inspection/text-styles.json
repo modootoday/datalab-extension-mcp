@@ -1,0 +1,8 @@
+{
+  "version": "read-only-css-inspection-v1",
+  "tool": "editor_debug",
+  "readOnly": true,
+  "maxChars": 100000,
+  "timeoutMs": 10000,
+  "code": "const props=[\"font-family\",\"font-size\",\"font-weight\",\"font-style\",\"line-height\",\"letter-spacing\",\"text-align\",\"color\",\"background-color\",\"white-space\",\"word-break\",\"overflow-wrap\",\"text-decoration-line\",\"vertical-align\"];const spans=[];for(const e of Array.from(document.querySelectorAll(\".se-component\")).slice(0,100)){if(!e.id?.startsWith(\"SE-\"))continue;for(const p of e.querySelectorAll(\".se-text-paragraph\")){let offset=0,index=0;const w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode;const el=n.parentElement;if(el.closest(\".se-placeholder\"))continue;const s=getComputedStyle(el);spans.push({componentId:e.id,paragraphId:p.id,index:index++,offset,length:n.nodeValue.length,tag:el.tagName.toLowerCase(),className:el.className,style:Object.fromEntries(props.map(k=>[k,s.getPropertyValue(k)]))});offset+=n.nodeValue.length;}}}\nreturn {version:\"smarteditor-css-text-v2\",readOnly:true,spans,counts:{spans:spans.length,elements:document.querySelectorAll(\".se-component\").length},limits:{elements:100}};"
+}

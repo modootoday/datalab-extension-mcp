@@ -1,0 +1,34 @@
+{
+  "version": "media-basic-prompts-v2",
+  "scope": "Individual approved scene assets only; final carousel composition, timeline, transitions, short on-screen captions and export belong to datalab editors.",
+  "instructionOrder": [
+    "Find the relevant provider and operation workflow through modoo.today skills; read the returned skill and required references before using its procedure.",
+    "If that guide is missing, uninstalled or unavailable, record that fact and use these constrained prompts only with an actually available, verified tool contract and authorized operation.",
+    "A guide is not connector readiness, a native tool schema, rights clearance or paid authorization. Never invent provider flags, voice IDs or installation success."
+  ],
+  "constraints": [
+    "Use only selected source bindings and verified facts; preserve identity, product marks, people policy and protected subject regions.",
+    "Onboarding asks unified versus per-output tone; unanswered remains null. Unified uses the selected blog tone with verified profile overrides. Per-output uses explicit manuscript/carousel/subtitle/narration overrides, with each unset override inheriting blog tone. Resolve the relevant output tone before authoring; detailed-narration SRT follows narration tone.",
+    "Enabling a provider preference does not grant paid authorization. Obtain a separate explicit finite standing authorization for the named service, actions and count or cost scope; reuse it without repeated questions only while valid and within its limits. Hold on unknown price, exhausted limits or changed scope.",
+    "Reuse approved generated assets before generating again. Do not collect connection keys, credentials or unnecessary personal data.",
+    "Do not render final native overlay text into an image, fabricate real events, clone an unapproved voice, or generate an entire final carousel or short video through an external service.",
+    "Save short on-screen caption text and detailed narration script as separate profile-run files. The completed SRT follows the detailed narration and actual audio alignment, not the short on-screen caption cues."
+  ],
+  "prompts": {
+    "stillAsset": {
+      "purpose": "One missing scene image through the host imagegen workflow.",
+      "template": "Create one image asset for {scenePurpose}. Sources: {sourceBindings}. Verified facts that must remain unchanged: {lockedFacts}. Preserve {subjectAndProtectedRegions}; follow {peoplePolicy}. Composition target: {targetAspectAndSafeAreas}. Leave useful space only where this scene needs native text; do not bake titles, subtitles or a complete carousel layout into the image. Resolved output tone direction: {resolvedOutputTone}. Exclusions: {negativeConstraints}. Record any synthetic depiction; never present it as documentary evidence."
+    },
+    "motionAsset": {
+      "purpose": "One approved source image/video motion asset through an available Higgsfield or equivalent guide.",
+      "template": "Create only the motion asset for {scenePurpose} from {sourceBindings}. Preserve identity, object geometry, marks and {subjectAndProtectedRegions}. Requested meaningful motion: {approvedMotionIntent}; retain source facts {lockedFacts}. Fit {targetAspectAndSafeAreas} and actual action duration {actionDurationBasis}. No invented real event, extra person, lip sync, final captions, soundtrack, whole-video transitions or complete final edit. Authorization: {approvedAuthorizationScope}. Follow the actual connector schema; this prompt supplies intent, not provider arguments."
+    },
+    "narrationAsset": {
+      "purpose": "One scene's detailed spoken narration through an available ElevenLabs or equivalent guide.",
+      "template": "Speak the approved detailed script {narrationScript} using verified voice reference {verifiedVoice}, language and pronunciation {voiceDirection}. Apply resolved narration tone {resolvedNarrationTone}; preserve every verified claim and approved meaning. Do not substitute the abbreviated on-screen caption file {shortCaptionFile} or its separate tone. Do not invent a voice ID or clone a person. Save actual audio and timing evidence for detailed-narration SRT alignment. Authorization: {approvedAuthorizationScope}."
+    }
+  },
+  "unavailableProvider": "Keep the affected requested asset blocked with its actual dependency; a prepared prompt is not generated media. Continue independent accepted work without silently dropping requested outputs.",
+  "inputGeometry": "Record measured original orientation and geometry separately from target canvas. Specify protected hands, faces, labels or distant endpoints and intended motion extrema before generation. Review actual returned aspect, pixels, audio and extrema before commissioning a dependent motion asset.",
+  "locale": "Use Korean wording that names the visible decision or action. A national-platform survey informs target choice; a review link licenses no source footage and cannot establish popularity of an individual channel."
+}

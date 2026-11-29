@@ -1,0 +1,21 @@
+# Deliver results that can be resumed
+
+Read [completion obligations](datalab-harness-rule-completion.md) (read `references/rules/workflow/journey/datalab-harness-rule-completion.md`). A current result requires actual plan/intake/contract bindings, acceptance checks and every required file role, with no unresolved operation/job/action hidden by completed. Keep declined/failed terminal history and scoped exclusions explicit.
+
+Apply [reference and image production](datalab-harness-rule-references-and-images.md) (read `references/rules/workflow/journey/datalab-harness-rule-references-and-images.md`): distinguish research adequacy, asset suitability and preset counts. Missing reference/image evidence or drawn substitutes remain revise even if slots are full; do not promote old results automatically after a rule update.
+
+For manuscripts follow [preset conformance](../../editorial/layout/datalab-harness-rule-preset-contract.md) (read `references/rules/editorial/layout/datalab-harness-rule-preset-contract.md`): show saveStatus and presetConformance separately. A saved-but-revise draft remains visible with exact missing requirements and next action; do not promote it to completed on prose-only pass. Read-only rechecks can correct an earlier verdict through new review evidence without rewriting the old record or editing the native post.
+
+Apply [datalab-harness-rule-coverage](datalab-harness-rule-coverage.md) (read `references/rules/workflow/journey/datalab-harness-rule-coverage.md`) to the result card: output status and evidence scope are separate. Show a held/blocked required dimension beside the accepted narrower artifact, rather than implying a complete native-screen or audio review from a generic pass.
+
+Read [datalab-harness-rule-progress](datalab-harness-rule-progress.md) (read `references/rules/workflow/journey/datalab-harness-rule-progress.md`) and [datalab-harness-rule-selection](datalab-harness-rule-selection.md) (read `references/rules/workflow/journey/datalab-harness-rule-selection.md`). Write a small human-readable result card only in the selected external run. Store its actual path/hash in journey.receipt after saving and rereading. Its journal reference and index are navigation hints, not gate or ownership proof.
+
+Avoid a journal/receipt hash cycle: the result card identifies the journal by selected dataRoot, path and runId, without embedding that journal's hash. Save/re-read/hash the card first, write journey.receipt into the journal, then compute the final journal hash for the workspace index. Recheck the previous index hash before its authorized update. Updating the index never changes the journal or card again. A later journal change requires a fresh index hash; do not guess a fixed-point digest.
+
+Show blog/title/goal, selected browser and profile revision, then each requested output: saved/reviewed/revise/blocked, approved native draft id or actual file links, remaining issues and next action. Link exact latest accepted artifacts; keep hashes/manifest/raw responses in supporting evidence unless needed for diagnosis. MP4 and host-authored SRT are separate files. A private Naver saved draft is not a public post URL. Publishing remains human-only.
+
+A partly finished run gets the same clear card: preserve successful work and identify what can resume. State whether visual QA used native preview, actual decoded frames or playback/listening; no invented independent review. Do not hide technical evidence gaps behind a cheerful completed status.
+
+On "continue this" in a new conversation, the card can identify the selected root/journal. Re-read/hash/compare before selecting, ask only when genuinely ambiguous, and repeat the live gate before a new native write. A card never authorizes a new paid action or revives a stopped job. Update the optional index after a meaningful confirmed milestone with its previous hash checked.
+
+Report installation updates with source version, installed version and loaded skill path separately. A checkout change is not an installed update. Do not restart the active app, clear caches or install another validation plugin. After an authorized update, verify source/installed canonical file hashes and skill reading in a fresh conversation before claiming activation.

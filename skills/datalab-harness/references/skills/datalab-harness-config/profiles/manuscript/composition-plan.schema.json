@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "presetId",
+    "selection",
+    "profileSnapshot",
+    "effectiveLayout",
+    "inputs",
+    "blocks",
+    "sections"
+  ],
+  "properties": {
+    "presetId": {
+      "enum": [
+        "photo-essay",
+        "step-guide",
+        "comparison",
+        "checklist",
+        "story-review",
+        "compact-reference",
+        "curated-roundup",
+        "troubleshooting",
+        "data-recap",
+        "worklog",
+        "itinerary",
+        "question-answer",
+        "reflective-commentary",
+        "decision-guide",
+        "variation-series"
+      ]
+    },
+    "selection": {
+      "type": "object",
+      "required": ["category", "rankedCandidates", "reason"],
+      "properties": {
+        "category": { "type": "string", "minLength": 1 },
+        "rankedCandidates": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "photo-essay",
+              "step-guide",
+              "comparison",
+              "checklist",
+              "story-review",
+              "compact-reference",
+              "curated-roundup",
+              "troubleshooting",
+              "data-recap",
+              "worklog",
+              "itinerary",
+              "question-answer",
+              "reflective-commentary",
+              "decision-guide",
+              "variation-series"
+            ]
+          }
+        },
+        "reason": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "profileSnapshot": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "pointer": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "effectiveLayout": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "pointer": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "inputs": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "pointer": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "blocks": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "pointer": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["sectionId", "purpose", "imageSources"],
+        "properties": {
+          "sectionId": { "type": "string", "minLength": 1 },
+          "purpose": { "type": "string", "minLength": 1 },
+          "imageSources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["path", "sha256"],
+              "properties": {
+                "path": { "type": "string", "minLength": 1 },
+                "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                "pointer": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "imageSlots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "slotId",
+                "sourceIndex",
+                "purpose",
+                "caption",
+                "placement"
+              ],
+              "properties": {
+                "slotId": { "type": "string", "minLength": 1 },
+                "sourceIndex": { "type": "integer", "minimum": 0 },
+                "purpose": { "type": "string", "minLength": 1 },
+                "caption": { "type": "string", "minLength": 1 },
+                "placement": {
+                  "type": "object",
+                  "required": ["kind", "blockId"],
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "before-block",
+                        "after-block",
+                        "section-start",
+                        "section-end"
+                      ]
+                    },
+                    "blockId": {
+                      "anyOf": [
+                        { "type": "string", "minLength": 1 },
+                        { "type": "null" }
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "version": { "const": "composition-v2" },
+    "sharedBases": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$" },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "pointer": { "type": "string" }
+        },
+        "required": ["path", "sha256"],
+        "additionalProperties": false
+      }
+    },
+    "derivation": {
+      "type": "object",
+      "required": ["sourceDraftId", "sourceDocument", "sourcePlan"],
+      "properties": {
+        "sourceDraftId": { "type": "string", "minLength": 1 },
+        "sourceDocument": {
+          "type": "object",
+          "required": ["path", "sha256"],
+          "properties": {
+            "path": { "type": "string", "minLength": 1 },
+            "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+            "pointer": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "sourcePlan": {
+          "type": "object",
+          "required": ["path", "sha256"],
+          "properties": {
+            "path": { "type": "string", "minLength": 1 },
+            "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+            "pointer": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "type": "object",
+        "required": ["version"],
+        "properties": { "version": { "const": "composition-v2" } }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "sections": {
+            "type": "array",
+            "items": { "type": "object", "required": ["imageSlots"] }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": ["presetId"],
+        "properties": { "presetId": { "const": "variation-series" } }
+      },
+      "then": {
+        "type": "object",
+        "required": ["sharedBases"],
+        "properties": {
+          "sharedBases": {
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 1
+          }
+        }
+      }
+    }
+  ]
+}

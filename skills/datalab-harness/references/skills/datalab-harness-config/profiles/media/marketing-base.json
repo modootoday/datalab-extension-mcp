@@ -1,0 +1,228 @@
+{
+  "version": "media-marketing-base-v2",
+  "verifiedDate": "2026-11-06",
+  "authority": "Recommendations from primary marketer sources plus explicit harness design inferences. Not a platform standard, copied brand template, marketing-performance guarantee or native acceptance.",
+  "research": [
+    "research:root/20261105210457",
+    "research:root/20261105210015",
+    "research:root/20261105204353",
+    "research:root/20261105224659"
+  ],
+  "classification": {
+    "platformHardConstraints": {
+      "status": "not-verified-in-this-research-pass",
+      "reason": "Instagram Help and Meta developer pages returned 429; Facebook Help mirrors and Ads Guide returned login/temporarily blocked pages. Do not attribute marketer summaries to observed official text.",
+      "execution": "Discover the actual destination and native import/export schemas. Organic feed, ads, API schedulers, Naver derivatives and datalab canvases are distinct contracts.",
+      "unknown": [
+        "current per-route carousel capacity",
+        "exact per-route accepted ratios",
+        "universal safe-area pixels",
+        "platform minimum font pixels",
+        "per-route compression/file limits"
+      ]
+    },
+    "marketerAdvice": "Useful hooks, coherent hierarchy, purposeful pacing, mobile readability, appropriate CTA and descriptive alternatives are recommendations, not mandatory repeated boxes or causal algorithm laws.",
+    "harnessInference": "Defaults and mappings below combine advice with actual source observations. Preserve verified user overrides and allowed-preset pools; validate native output and exported pixels.",
+    "noEngagementPromises": true
+  },
+  "sources": [
+    {
+      "id": "sprout-carousel",
+      "url": "https://sproutsocial.com/insights/instagram-carousel/",
+      "publishedDate": "2026-05-13",
+      "checkedDate": "2026-11-06",
+      "kind": "primary-marketer-recommendation",
+      "supports": [
+        "strong opening",
+        "one purpose per slide",
+        "visual coherence",
+        "mobile readability",
+        "progression",
+        "appropriate ending action",
+        "remove unnecessary frames"
+      ]
+    },
+    {
+      "id": "buffer-hooks",
+      "url": "https://buffer.com/resources/good-hooks/",
+      "publishedDate": "2025-08-12",
+      "checkedDate": "2026-11-06",
+      "dateLimit": "Current heading says 2026; this is not a verified update date.",
+      "kind": "primary-marketer-recommendation",
+      "supports": [
+        "honest visual or textual hook",
+        "first and second frame entry points",
+        "promise matched to payoff"
+      ]
+    },
+    {
+      "id": "hootsuite-carousel",
+      "url": "https://blog.hootsuite.com/instagram-carousel/",
+      "publishedDate": "2025-12-03",
+      "checkedDate": "2026-11-06",
+      "kind": "primary-marketer-recommendation",
+      "supports": [
+        "product, event, comparison, education and story use cases",
+        "coherent readable design",
+        "portrait, square and landscape examples"
+      ],
+      "limit": "Its 4:5 portrait table is not evidence that 3:4 is currently impossible. No performance or algorithm promise adopted."
+    },
+    {
+      "id": "sprout-alt-text",
+      "url": "https://sproutsocial.com/insights/alt-text-social-media/",
+      "publishedDate": "2026-11-04",
+      "checkedDate": "2026-11-06",
+      "kind": "primary-marketer-recommendation",
+      "supports": [
+        "per-image meaningful context",
+        "description distinct from caption or CTA",
+        "review generated descriptions"
+      ],
+      "limit": "Approximate character-length advice is flexible, not a Korean quota or platform hard limit."
+    },
+    {
+      "id": "hootsuite-accessibility",
+      "url": "https://blog.hootsuite.com/social-media-accessibility/",
+      "publishedDate": "2023-04-24",
+      "checkedDate": "2026-11-06",
+      "kind": "older-primary-marketer-background",
+      "supports": [
+        "readability",
+        "contrast",
+        "not color alone",
+        "image descriptions"
+      ],
+      "limit": "Older source; do not assume UI instructions remain current."
+    },
+    {
+      "id": "buffer-ratios",
+      "url": "https://support.buffer.com/en-us/articles/instagrams-accepted-aspect-ratio-ranges-Frc2Xqewbd",
+      "publishedDate": null,
+      "checkedDate": "2026-11-06",
+      "kind": "primary-vendor-integration-description",
+      "supports": [
+        "current table describes images from 3:4 to 1.91:1",
+        "preview and publication can differ"
+      ],
+      "limit": "Not direct Meta verification. A 1080x1920 portrait example contradicts its 0.75 table minimum; do not adopt that example or infer all routes share Buffer capabilities."
+    },
+    {
+      "id": "wcag-contrast",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "publishedDate": null,
+      "checkedDate": "2026-11-06",
+      "kind": "primary-accessibility-standard-explanation",
+      "supports": [
+        "4.5:1 ordinary text/images of text",
+        "3:1 qualifying large text, with exceptions"
+      ],
+      "limit": "Not an Instagram upload requirement or complete accessibility certificate. Raster-editor points are not automatically rendered CSS points."
+    }
+  ],
+  "officialVerificationPending": [
+    "https://help.instagram.com/1631821640426723",
+    "https://help.instagram.com/1469029763400082",
+    "https://www.facebook.com/help/instagram/308605337351503",
+    "https://developers.facebook.com/docs/instagram-platform/content-publishing/",
+    "https://www.facebook.com/business/ads-guide/update/carousel/instagram-feed"
+  ],
+  "carousel": {
+    "baselineType": "overridable-design-inference",
+    "defaultsAndExceptions": {
+      "canvas": {
+        "default": "Offer 1080x1350 (4:5) as a practical mobile-feed starting canvas when destination is unspecified; keep a compatible canvas within the export set.",
+        "exception": "Actual destination and user goals take priority. Consider 3:4 to preserve phone imagery, square for square sources, landscape for wide relationships. Verify actual target support. One canvas is a composition choice, not a universal platform law."
+      },
+      "opening": {
+        "default": "Choose an immediately understandable subject and an honest reason to continue; visual or textual opening.",
+        "exception": "A strong photo can open without overlay. No compulsory question, exaggerated result, fixed headline box or artificial curiosity gap."
+      },
+      "narrative": {
+        "default": "Give each page a useful purpose, intelligible progression and a payoff matching the opening; remove duplicate padding.",
+        "exception": "Collections may be thematic. Steps, chronology, comparisons and testimonials require actual evidence. No universal slide count or mandatory CTA card."
+      },
+      "hierarchy": {
+        "default": "Make the primary subject/message dominant and context subordinate; coherent palette and typography.",
+        "exception": "Vary crop, image coverage, copy position and density by scene. Coherence is not identical layout on every page."
+      },
+      "ending": {
+        "default": "Close with a useful takeaway and, when appropriate, one proportionate next action.",
+        "exception": "A reflective story or memory collection may end quietly without CTA. No engagement bait, invented offer, posting or social interaction."
+      }
+    },
+    "familyMapping": {
+      "photo-hero": {
+        "role": "visual attention entry or emotional payoff",
+        "basis": ["buffer-hooks"],
+        "exception": "Omit overlay when it weakens the subject; protect actual scene details."
+      },
+      "editorial-frame": {
+        "role": "one observation with intact photograph and separate readable context",
+        "basis": ["sprout-carousel", "hootsuite-accessibility"],
+        "exception": "Move copy around source aspect and protected subjects; do not shrink images to fit long prose."
+      },
+      "detail-focus": {
+        "role": "evidence or educational/product detail payoff",
+        "basis": ["hootsuite-carousel"],
+        "exception": "Requires real detail pixels. Generated detail must not masquerade as original photographic evidence."
+      },
+      "comparison-pair": {
+        "role": "verified contrast or before/after reveal",
+        "basis": ["hootsuite-carousel"],
+        "exception": "Label chronology only when verified; disclose viewpoint mismatch; orient pairs to preserve subjects."
+      },
+      "contact-sheet": {
+        "role": "purposeful collection of distinct views or options",
+        "basis": ["hootsuite-carousel"],
+        "exception": "The comparison is the page's one purpose. Use fewer larger panels when tiny details become unreadable."
+      },
+      "narrative-sequence": {
+        "role": "context, action and supported consequence or insight",
+        "basis": ["sprout-carousel", "buffer-hooks"],
+        "exception": "Use thematic order when time order is unknown; preserve a coherent style while varying page composition."
+      },
+      "people-story": {
+        "role": "relationship, context or verified human perspective",
+        "basis": ["hootsuite-carousel"],
+        "exception": "No invented quote, identity or owner experience. Protect rights, faces and gestures; a quote-free page may be strongest."
+      },
+      "info-checkpoint": {
+        "role": "one useful checklist, decision, summary or appropriate next action",
+        "basis": ["sprout-carousel", "sprout-alt-text"],
+        "exception": "Can appear mid-story; no compulsory last card or CTA. Use approved sourced facts and retain accessible companion text."
+      },
+      "spatial-locator": {
+        "role": "Connect an actual place or room to its position on a verified map or plan.",
+        "exception": "Keep both the subject and the matching marker readable; avoid disclosure of private precise addresses."
+      },
+      "panorama-swipe": {
+        "role": "Continue the same wide subject across adjacent pages.",
+        "exception": "Use the original geometry to prove a seam; a sequence of different views belongs to narrative-sequence."
+      },
+      "choice-key": {
+        "role": "Offer identified alternatives and a verifiable path from choice to answer.",
+        "exception": "Use stable labels and reveal an answer only if an actual rule supports it."
+      },
+      "collection-index": {
+        "role": "Help readers retrieve a specific entry from a collection.",
+        "exception": "Keep item labels identical across index and details; an unlabelled visual grid may use contact-sheet."
+      }
+    }
+  },
+  "accessibility": {
+    "type": "recommendations-and-actual-output-review",
+    "font": "Use a legible actually available native font; exact identity stays unknown unless verified. Inspect Korean line breaks and hierarchy at actual display size; no invented universal minimum pixels.",
+    "contrast": "Use WCAG contrast as a reference and inspect real background conditions; check color-independent distinctions. Contrast alone is not complete readability or accessibility.",
+    "safeAreas": "Inspect actual destination crops/UI and exported output; protect text, faces and meaningful details. Universal organic-carousel pixel zones are unverified; do not import Reels/Stories/ad bands indiscriminately.",
+    "alternatives": "Prepare meaningful per-image descriptions and readable companion copy. If the native setter is absent, label a human handoff; never claim descriptions were embedded.",
+    "evidence": "Record all visible text bounds, alignment, line count, actual font/size/weight where known, margins, background/outline and protected subject overlap. Native readback plus full exported pixel inspection, not schema completeness, establishes scoped acceptance."
+  },
+  "selectionBoundary": "Apply ranking only inside the selected output's verified preferred ID list or all IDs when explicitly auto. A marketing recommendation does not widen preferences, authorize paid generation or replace source-scene analysis.",
+  "shortVideo": {
+    "path": "marketing-short-video.json",
+    "status": "researched"
+  },
+  "distribution": "Instructional metadata only. No publisher photos, brand templates, logos or proprietary font files included. Human-only publishing boundary remains.",
+  "koreanResearch": "Domestic survey denominators and observed post geometry are separate. Korean text wraps by meaning. Decide whether place, date, material, price or disclosure is essential before choosing a local label."
+}

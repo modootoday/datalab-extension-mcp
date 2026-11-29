@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:datalab:harness:readonly-theme-probe-args-v1",
+  "type": "object",
+  "const": {
+    "code": "const t=ctx.se?._themeService,s=t?._themeStore;const val=(o,k)=>typeof o?.get==='function'?o.get(k):o?.[k];const style=o=>({fontFamily:val(o,'fontFamily')??null,align:val(o,'align')??null});const out={ready:typeof ctx.controller.isReady==='function'?ctx.controller.isReady():null,themeName:s?.themeName??null,paths:{componentThemeGetter:typeof t?.getComponentThemeStyle==='function',userStyleGetter:typeof s?.getUserDefinedStyle==='function',changeTheme:typeof t?.changeTheme==='function'},limits:{tables:2,cellsPerTable:4,paragraphsPerCell:1,nodesPerParagraph:1},userStyles:[],totalTables:0,returnedTables:0,tablesSampled:false,tables:[]};if(out.paths.userStyleGetter)for(const kind of ['text','sectionTitle','table'])out.userStyles.push({kind,...style(s.getUserDefinedStyle(kind))});if(t?._componentListStore?.forEach)t._componentListStore.forEach(c=>{if(c.ctype!=='table')return;out.totalTables++;if(out.tables.length>=out.limits.tables)return;const units=c.getTextUnits();out.tables.push({totalCells:units.length,sampled:units.length>out.limits.cellsPerTable,cells:units.slice(0,out.limits.cellsPerTable).map((u,i)=>{const ps=u.paragraphs||[],p=ps[0],ns=p?.nodes||[],n=ns[0];return {ordinal:i,totalParagraphs:ps.length,paragraphsSampled:ps.length>1,totalNodes:ns.length,nodesSampled:ns.length>1,unit:style(u.themeStyle),paragraph:style(p?.themeStyle),node:style(n?.themeStyle),nodeThemeIsMap:typeof n?.themeStyle?.get==='function'};})});});out.returnedTables=out.tables.length;out.tablesSampled=out.totalTables>out.returnedTables;return out;",
+    "timeoutMs": 10000,
+    "maxChars": 12000
+  }
+}

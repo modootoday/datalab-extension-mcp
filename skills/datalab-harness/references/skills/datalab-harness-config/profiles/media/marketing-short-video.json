@@ -1,0 +1,209 @@
+{
+  "version": "short-video-marketing-base-v2",
+  "checkedAt": "2026-11-05T21:10:00Z",
+  "checkedLocalDate": "2026-11-06 Asia/Seoul",
+  "authority": "Current primary-source research plus explicitly labelled harness inference; no binding universal global standard or performance guarantee.",
+  "sources": [
+    {
+      "id": "tiktok-creative",
+      "url": "https://ads.tiktok.com/resources/help/article/creative-best-practices?lang=en",
+      "publishedOrUpdated": "2025-06",
+      "type": "official-advertiser-recommendation",
+      "finding": "Vertical mobile-first creative, early proposition, meaningful hook, contextual overlays, sound, CTA and iteration; general campaign starting points."
+    },
+    {
+      "id": "tiktok-spec",
+      "url": "https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads?lang=en",
+      "publishedOrUpdated": "2026-06",
+      "type": "official-ad-format-specification",
+      "finding": "Spark and Non-Spark differ. Non-Spark recommends 9:16 at least 540x960, accepts listed other ratios, and defines format-specific safe zones."
+    },
+    {
+      "id": "youtube-edit",
+      "url": "https://support.google.com/youtube/answer/13380879?hl=en",
+      "publishedOrUpdated": null,
+      "type": "official-creator-guidance",
+      "finding": "Text and voiceover are separate; timeline controls text timing and layering. Review actual timing and support comprehension through edits."
+    },
+    {
+      "id": "youtube-start",
+      "url": "https://support.google.com/youtube/answer/10059070?hl=en",
+      "publishedOrUpdated": null,
+      "type": "official-current-feature-help",
+      "finding": "Creation help states up to 3-minute Shorts; post-March-2025 play/replay views differ from Engaged views."
+    },
+    {
+      "id": "meta-blueprint",
+      "url": "https://www.facebookblueprint.com/student/activity/584573-reels-creative-supercharger-march-19?sid=b51a0123-23be-49fc-857d-c2f10256c23b&sid_i=8",
+      "publishedOrUpdated": "2024-01-22",
+      "type": "official-training-description",
+      "finding": "Vertical, audio-on and safe-zone creative principles; synopsis only, training not watched."
+    },
+    {
+      "id": "hubspot-short",
+      "url": "https://blog.hubspot.com/marketing/short-form-video-trends",
+      "publishedOrUpdated": "2026-07-14",
+      "type": "marketer-editorial-recommendation",
+      "finding": "Vertical composition, useful opening, crisp audio, dynamic but comprehensible edits, silent-view captions and clear next action; heading retains 2025."
+    },
+    {
+      "id": "buffer-hooks",
+      "url": "https://buffer.com/resources/good-hooks/",
+      "publishedOrUpdated": "2025-08-12",
+      "type": "marketer-editorial-recommendation",
+      "finding": "Truthful opening promise and coordinated visual/text/audio hook; audience/platform context matters. Current heading says 2026."
+    },
+    {
+      "id": "sprout-short",
+      "url": "https://sproutsocial.com/insights/short-form-video/",
+      "publishedOrUpdated": "2026-02-11",
+      "type": "marketer-editorial-and-interview",
+      "finding": "Research, experiment, show action/result/question early, humanize content and measure goal-relevant results. Platform duration claims conflict with official help and are excluded."
+    },
+    {
+      "id": "hootsuite-short",
+      "url": "https://blog.hootsuite.com/short-form-video/",
+      "publishedOrUpdated": "2023-05-18",
+      "type": "older-marketer-editorial",
+      "finding": "Reading time, clear audio, legible caption background, accessibility and relevant CTA. Old platform limits are excluded."
+    }
+  ],
+  "officialConstraints": [
+    {
+      "basis": ["tiktok-spec"],
+      "scope": "TikTok auction Non-Spark ads only",
+      "rule": "Check current format, dimensions, file limits and actual selected ad template before export. Its 9:16 is recommended, not the only accepted ratio.",
+      "exception": "Do not apply ad-only restrictions to organic posts or other destinations."
+    },
+    {
+      "basis": ["tiktok-spec"],
+      "scope": "TikTok ad safe zone",
+      "rule": "Use the current template for dimension, caption length, region and anchor/format. Preview and device display may differ.",
+      "exception": "No universal static pixel rectangle is established; platform-rendered ad-caption font is distinct from native scene typography."
+    },
+    {
+      "basis": ["youtube-start"],
+      "scope": "YouTube Shorts creation help at checked date",
+      "rule": "The official help states up to 3 minutes; verify exact destination eligibility and current export requirements for a real delivery.",
+      "exception": "Permitted maximum is not the recommended marketing duration or a mandatory run duration."
+    }
+  ],
+  "officialRecommendations": [
+    {
+      "basis": ["tiktok-creative"],
+      "rule": "Review whether the proposition is clear in the first 3 seconds and a useful hook lands within the first 6; these are advertiser review landmarks, not scene-duration grids."
+    },
+    {
+      "basis": ["tiktok-creative"],
+      "rule": "Use relevant sound, readable contextual overlays, actual useful people/product evidence and a truthful goal-aligned close. Its 5-10 words/second text recommendation is not a Korean character-rate requirement."
+    },
+    {
+      "basis": ["youtube-edit"],
+      "rule": "Plan text and voiceover separately, control text appearance/disappearance through the timeline and review actual timing."
+    },
+    {
+      "basis": ["meta-blueprint"],
+      "rule": "Consider vertical, sound-on and safe-zone principles; current exact Meta numerical specs remain unverified here."
+    }
+  ],
+  "marketerRecommendations": [
+    {
+      "basis": ["hubspot-short", "buffer-hooks", "sprout-short"],
+      "rule": "Open with a real benefit, question, result or meaningful action and fulfill the promise. Avoid unnecessary warm-up and unsupported urgency, popularity or personal experience."
+    },
+    {
+      "basis": ["hubspot-short", "hootsuite-short"],
+      "rule": "Use purposeful changes while preserving comprehension, readable text holds and clear audio. Short captions support silent understanding; narration can supply detail."
+    },
+    {
+      "basis": ["sprout-short"],
+      "rule": "Test appropriate alternatives and measure retention/completion/engagement/clicks against the actual goal. A production QA score is not market-performance evidence."
+    },
+    {
+      "basis": ["buffer-hooks", "hootsuite-short"],
+      "rule": "Use one feasible next action or useful payoff suited to the whole video. Do not force a sales CTA onto every scene."
+    }
+  ],
+  "defaults": {
+    "type": "harness-inference-not-platform-mandate",
+    "structure": "Plan one coherent hook, useful evidence/body and supported payoff or next action at whole-video level; family selection remains per scene.",
+    "canvas": "Prefer a destination-appropriate vertical project for new acquisition; retain whole-source contain/inset when a crop destroys evidence. Keep one compatible project canvas.",
+    "timing": "Action, reading, narrator thought and evidence change determine cuts. No four-second grid, random transitions, mandatory beat edits or automatic motion for every still.",
+    "typography": "Use an actually available licensed font with verified Korean glyphs. Inspect real size, line breaks, contrast, outline/background and subject/UI occlusion. Exact reference fonts stay unknown unless verified; sans is not a universal standard.",
+    "textRoles": "Keep concise screen captions, detailed narration and quantitative/source labels separate. Persist screen text and detailed script independently; narration-based SRT aligns to actual audio and inherits resolved narration tone.",
+    "tone": "Respect onboarding unified/per-output selection, unresolved null and per-kind overrides. An unset override inherits blog tone. Marketing guidance does not override selected tone.",
+    "audio": "Use clear actual/approved narration and rights-verified music if selected. Inspect the actual mixed export; sound-on design also needs meaningful silent viewing.",
+    "acceptance": "Record proposition/goal, opening-frame reason, hook landmarks, body payoff, readable settled holds, current destination spec/template, text/subject safe bounds, actual audio/SRT and truthful closing action. Saving and visual/export conformance are separate."
+  },
+  "exceptions": [
+    "A marketing rule never widens a strict preferred pool, invents missing source facts, authorizes paid generation, or publishes the result.",
+    "Meta creative-essentials page redirected to blocked login and developer Reels docs returned HTTP429; do not claim numerical Meta safe margins verified by this research.",
+    "Recent marketer articles can retain incorrect or conflicting duration limits. Current official destination specifications take precedence.",
+    "Quiet atmosphere, no on-screen words, no external motion, wider context or a longer demonstrated action can be appropriate to the actual goal.",
+    "Short screen captions do not replace a detailed narration transcript. A narration SRT file alone does not prove silent-view comprehension or that captions are embedded.",
+    "No publication metric, conversion gain, optimal duration, exact font, Korean reading threshold or guaranteed virality follows from these recommendations."
+  ],
+  "familyMapping": {
+    "immersive-scene": {
+      "role": "Actual place/action as the immediate reason to watch",
+      "body": "Source-led meaningful motion with an optional concise benefit cue and contextual narration",
+      "close": "Real scene payoff or relevant full-story invitation",
+      "reject": "Unsupported experience/location, decorative synthetic motion, hidden action"
+    },
+    "action-step": {
+      "role": "Real result/problem first, then observable operation",
+      "body": "Short current-step labels, detailed reasons/cautions, action-completion cuts",
+      "close": "Completed task or useful save/check invitation",
+      "reject": "Invented intermediate steps, unsafe speedup, labels covering tool contact"
+    },
+    "detail-reveal": {
+      "role": "Visible useful feature or small difference",
+      "body": "Whole-to-detail evidence; compact feature cue with fuller explanation",
+      "close": "Inspect verified detail or full review",
+      "reject": "Invented pixels, unsupported superiority, unverified numerical claims"
+    },
+    "presenter-context": {
+      "role": "Verified person with a useful question or supported insight",
+      "body": "Meaningful presenter/B-roll exchange; captions protect face/mouth; distinguish quotes from synthetic narration",
+      "close": "Answer and one relevant next step",
+      "reject": "Fake testimonial, invented identity/quote or unapproved voice clone"
+    },
+    "wide-context": {
+      "role": "Whole interface/apparatus/group establishes the actual question",
+      "body": "Contain/inset essential width; enlarge real detail only when useful; adjacent native text",
+      "close": "Full workflow or further evidence",
+      "reject": "Portrait crop removing promised evidence or illegible controls"
+    },
+    "explain-cutaway": {
+      "role": "Real question or verified counterintuitive fact",
+      "body": "Overview/diagram/proof changes at conceptual boundaries; preserve units and distinguish labels from speech",
+      "close": "Substantiated answer or further reading",
+      "reject": "Animated counter treated as new facts, invented causality/diagram"
+    },
+    "archive-current": {
+      "role": "Evidence-backed time/change question",
+      "body": "Source/date cues and truthful chronology with contextual narration",
+      "close": "Only demonstrated change, with useful source/full-story invitation",
+      "reject": "Unrelated images sold as before/after or fabricated nostalgia"
+    },
+    "recap-checkpoint": {
+      "role": "Supported payoff or a truthful result-first opening variation",
+      "body": "Brief native headline and actual result image or purposeful hold; reading starts after settled safe placement",
+      "close": "One feasible goal-aligned action, which need not be a purchase",
+      "reject": "Repeated title cards after every scene, fake urgency, unsupported outcomes"
+    },
+    "route-waypoints": {
+      "role": "Lead the viewer between actual identified places",
+      "reject": "Unverified route order or travel time"
+    },
+    "reaction-countercut": {
+      "role": "Relate an action to an observed response from the same event",
+      "reject": "Unrelated face presented as testimony or a reaction"
+    },
+    "same-axis-comparison": {
+      "role": "Read one difference across two sources under stated comparable conditions",
+      "reject": "Apparent differences created by magnification, lighting or timing alone"
+    }
+  },
+  "distribution": "Instructional metadata only. No publisher footage, templates, music, logos or font files are included. External services generate authorized scene assets; datalab performs final native composition and export."
+}

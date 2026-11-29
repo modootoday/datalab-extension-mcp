@@ -6,6 +6,7 @@
 import {
   catalogCommand,
   DEFAULT_PORT,
+  marketplaceCommand,
   type ServerEntryOptions,
 } from "../hosts.js";
 import { installGlobally } from "../global-install.js";
@@ -20,12 +21,12 @@ import {
   METHOD_MANUAL,
   MUST_DO_TITLE,
   NOTHING_CHANGED,
-  ONE_SURFACE,
   PAIRING_LINES,
   RECLAIM,
   RESTART_LINES,
   SURFACE,
   SURFACE_NOTE,
+  THREE_SURFACES,
   TWO_SURFACES,
   cliInstalledRetry,
   foundPrograms,
@@ -46,6 +47,7 @@ import {
 import { resolveEntryOptions } from "./entry-options.js";
 import { installExtension } from "./extension.js";
 import { cleanupLegacySkills } from "./legacy-skills.js";
+import { installMarketplace } from "./marketplace.js";
 import { installCli, offerCliInstall, printSupportedApps } from "./offer.js";
 import {
   hostReport,
@@ -126,21 +128,29 @@ function presentPlan(
   );
   ui.blank();
   if (!withCatalog) {
-    ui.text(ONE_SURFACE);
+    ui.text(TWO_SURFACES);
+    ui.bullets([
+      [SURFACE.extension, SURFACE_NOTE.extension],
+      [SURFACE.marketplace, SURFACE_NOTE.marketplace],
+    ]);
     ui.blank();
     return;
   }
-  ui.text(TWO_SURFACES);
+  ui.text(THREE_SURFACES);
   ui.bullets([
     [SURFACE.extension, SURFACE_NOTE.extension],
+    [SURFACE.marketplace, SURFACE_NOTE.marketplace],
     [SURFACE.catalog, SURFACE_NOTE.catalog],
   ]);
   ui.blank();
 }
 
 function methodOf(host: DetectedHost, withCatalog: boolean): string {
+  const marketplaceAuto = marketplaceCommand(host.id) !== null;
   const catalogAuto = !withCatalog || catalogCommand(host.id) !== null;
-  return host.tier !== 3 && catalogAuto ? METHOD_AUTO : METHOD_MANUAL;
+  return host.tier !== 3 && marketplaceAuto && catalogAuto
+    ? METHOD_AUTO
+    : METHOD_MANUAL;
 }
 
 async function connect(
@@ -172,6 +182,7 @@ async function connect(
   for (const host of hosts) {
     const outcomes: Outcome[] = [
       await installExtension({ io, opts: launchOpts, verbose }, host),
+      await installMarketplace({ io, verbose, link: ui.link }, host),
     ];
     if (withCatalog) {
       outcomes.push(await installCatalog({ io, verbose, link: ui.link }, host));

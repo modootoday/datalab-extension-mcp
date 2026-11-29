@@ -154,23 +154,26 @@ describe("Tier 3 additions — detect + snippet, never write", () => {
     // A snippet only; nothing is written.
     expect((await fs.readdir(dir)).sort()).toEqual([]);
     const text = out.join("\n");
-    expect(text).toContain(join(dir, "mcp.json"));
+    expect(text).toContain(
+      join(dir, "data", "settings", "cline_mcp_settings.json"),
+    );
     expect(text).toContain('"mcpServers"');
-    expect(text).not.toContain("globalStorage");
   });
 
-  it("snippets LM Studio from ~/.lmstudio without writing", async () => {
+  it("promotes LM Studio: writes mcp.json under ~/.lmstudio", async () => {
     const dir = join(home, ".lmstudio");
     await fs.mkdir(dir, { recursive: true });
     const { io, out } = createTempIo({ home });
 
     const code = await runInstall(OPTS, io);
     expect(code).toBe(0);
-    expect((await fs.readdir(dir)).sort()).toEqual([]);
+    expect((await fs.readdir(dir)).sort()).toEqual(["mcp.json"]);
 
-    const text = out.join("\n");
-    expect(text).toContain("LM Studio");
-    expect(text).toContain("자동 수정하지 않아요");
+    const written = JSON.parse(
+      await fs.readFile(join(dir, "mcp.json"), "utf8"),
+    );
+    expect(written.mcpServers["datalab-extension-mcp"]).toBeDefined();
+    expect(out.join("\n")).toContain("LM Studio");
   });
 
   it("snippets Warp from ~/.warp without writing", async () => {

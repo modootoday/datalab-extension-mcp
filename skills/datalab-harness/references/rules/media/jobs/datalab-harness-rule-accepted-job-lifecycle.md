@@ -1,0 +1,11 @@
+# Accepted job lifecycle before the next write
+
+A running video_source_add can still change the same project's document and revision after a successful project_get. Immediately after any accepted job-start response (import or photo/video export), save the operation outcome/raw receipt and persist the original job in journey.pendingJobs with its real jobId, tool, outputKey and observed status BEFORE the next editor action. Do this even if the first response is already done or failed. Do not defer it to closeout or recreate a running row retrospectively. A fresh identity read does not replace terminal job confirmation.
+
+While running or unknown, query the original *_job_status read-only. Do not resend import or export, create another project, or insert an unrelated node into the same project. Independent file review can continue. On done/failed, persist the actual outcome and re-read project identity/readiness plus affected timeline/source state before preparing the next intent. A failed/unknown job never becomes done merely because the project responds.
+
+If no job id or uncertain response prevents registering a real accepted job, keep the operation uncertain; do not fabricate a pendingJobs identity. Resolve the original operation/status first. Historical missing registration is an explicit evidence gap: a later observed terminal row cannot prove it was persisted immediately. This remains a controller obligation, not a new workflow executable or claim of automatic interception.
+
+If stale-target blocks a write during import completion, preserve that rejection, first resolve the original job and verify the intended mutation is absent, then use a fresh target and new intent under datalab-harness-recovery. Do not bypass the guard or treat this race as a confirmed server defect. A job waiting rule is an agent obligation, not a claim that this instruction-only harness intercepts native calls.
+
+Replay is a distinct supported check: identical operation_id/settings may return the original completed or failed job with replayed:true. Preserve its state/artifacts instead of treating replay as a new render. Different settings under the same id must stop at the returned refusal. Bound the checks to observed settings, job and artifacts; do not infer unexposed internal render counters or real-network failure coverage.

@@ -1,0 +1,50 @@
+{
+  "outputKey": "selected-short-video",
+  "outputKind": "short-video",
+  "status": "pending",
+  "requiredRoles": ["primary", "subtitle"],
+  "artifactHashes": [],
+  "dependsOn": [],
+  "blockers": [],
+  "nextAction": "Resolve selected goal and actual source evidence",
+  "files": [],
+  "acceptance": {
+    "decision": "pending",
+    "evidence": null,
+    "reason": "Shape example only, never a pass receipt",
+    "checks": {
+      "research": {
+        "status": "pending",
+        "evidence": null,
+        "reason": "Shape example only; not reviewed"
+      },
+      "assets": {
+        "status": "pending",
+        "evidence": null,
+        "reason": "Shape example only; not reviewed"
+      },
+      "content": {
+        "status": "pending",
+        "evidence": null,
+        "reason": "Shape example only; not reviewed"
+      },
+      "preset": {
+        "status": "pending",
+        "evidence": null,
+        "reason": "Shape example only; not reviewed"
+      },
+      "native": {
+        "status": "pending",
+        "evidence": null,
+        "reason": "Shape example only; not reviewed"
+      },
+      "export": {
+        "status": "pending",
+        "evidence": null,
+        "reason": "Shape example only; not reviewed"
+      }
+    }
+  },
+  "dependencyBindings": [],
+  "scopeExclusions": []
+}

@@ -1,0 +1,67 @@
+{
+  "version": "journey-v2",
+  "lifecycle": "active",
+  "goal": "Shape example only; diagnose selected fixture",
+  "updatedAt": "fixture-time",
+  "context": {
+    "dataRoot": "<selected-absolute-root>",
+    "index": null,
+    "profileSelection": null,
+    "contractSnapshot": null
+  },
+  "wait": null,
+  "outputs": [],
+  "pendingAction": null,
+  "pendingJobs": [],
+  "onboarding": null,
+  "hostChecks": {
+    "fileWrite": {
+      "status": "not-tested",
+      "evidence": "Example is not a performed check"
+    },
+    "fileReread": {
+      "status": "not-tested",
+      "evidence": "Example is not a performed check"
+    },
+    "byteSha256": {
+      "status": "not-tested",
+      "evidence": "Example is not a performed check"
+    },
+    "jsonParse": {
+      "status": "not-tested",
+      "evidence": "Example is not a performed check"
+    },
+    "schemaValidation": {
+      "status": "not-tested",
+      "evidence": "Example is not a performed check"
+    },
+    "mediaProbe": {
+      "status": "not-tested",
+      "evidence": "Example is not a performed check"
+    },
+    "mediaDecode": {
+      "status": "not-tested",
+      "evidence": "Example is not a performed check"
+    }
+  },
+  "receipt": null,
+  "nativeCheckpoint": null,
+  "intake": null,
+  "planning": {
+    "version": "production-plan-v1",
+    "stage": "intake",
+    "topic": null,
+    "references": {
+      "referencePlan": null,
+      "brief": null,
+      "assetPlan": null,
+      "layoutPlan": null,
+      "assetReview": null
+    },
+    "assets": {
+      "requirement": "unresolved",
+      "decision": "pending",
+      "reason": "Example only; no source or asset observations"
+    }
+  }
+}

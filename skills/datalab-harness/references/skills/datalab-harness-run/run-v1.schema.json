@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "version",
+    "requestedOutputs",
+    "state",
+    "inputs",
+    "operations",
+    "artifacts",
+    "reviews"
+  ],
+  "properties": {
+    "version": {
+      "const": "agent-native-v1"
+    },
+    "requestedOutputs": {
+      "type": "array",
+      "items": {
+        "enum": ["draft", "clean-master", "carousel", "short-video"]
+      }
+    },
+    "state": {
+      "enum": [
+        "pending",
+        "waiting",
+        "planned",
+        "authored",
+        "native-execution",
+        "measured-review",
+        "export-review",
+        "revise",
+        "uncertain",
+        "completed"
+      ]
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tool", "status"],
+        "properties": {
+          "tool": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "not-started",
+              "in-flight",
+              "confirmed",
+              "uncertain",
+              "rejected"
+            ]
+          }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array"
+    },
+    "reviews": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": true
+}

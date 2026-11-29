@@ -1,0 +1,7 @@
+# Select the editor before control
+
+On the explicitly bound browser, use discovered tab_list and tab_focus before editor control, capture, preview, measurement and export. This is the user's required operating order, not only an error-recovery option. Retain the tab_list read observation and persist tab_focus's scoped mutation intent before calling it. Classification follows actual effect, not tab_list's legacy write metadata; host confirmation remains in force. Choose the exact observed SmartEditor/photo/video tab. An ambiguous target stops selection; never choose by brand alone or close unrelated tabs.
+
+After tab_focus, read the same editor's document/project identity and readiness before its operation batch. Bind fresh session/revision/hash and confirm the owned target. Focus again when changing editor surfaces, when active selection is uncertain, or when a new control batch starts. Do not assume a tab from an earlier session is still selected. Pure file-based CLI review needs no live tab focus.
+
+If the editor tab is absent, use the authorized native opener or exact returned deeplink, observe the new tab, then focus it before content work. Do not create another project just to focus an existing one. A focus result is not proof of OS foreground: record actual visibilityState separately. Hidden state alone does not establish an eco-mode cause. Use bounded read-only recovery for render/bridge failures; do not resend uncertain writes, change energy settings or introduce OS/accessibility/Browser Use helpers.

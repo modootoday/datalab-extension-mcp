@@ -1,0 +1,732 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": { "type": "string", "minLength": 1 },
+      "sectionId": { "type": "string", "minLength": 1 },
+      "kind": {
+        "enum": [
+          "lead-summary",
+          "materials-and-measures",
+          "paired-evidence",
+          "gallery-strip",
+          "data-table",
+          "time-location-row",
+          "qa-block",
+          "quote-comment",
+          "caution-checkpoint",
+          "linked-item-card",
+          "scope-context",
+          "concept-action-check",
+          "variant-delta",
+          "observation-entry",
+          "update-navigation"
+        ]
+      },
+      "payload": { "type": "object" }
+    },
+    "required": ["id", "sectionId", "kind", "payload"],
+    "additionalProperties": false,
+    "allOf": [
+      {
+        "if": { "properties": { "kind": { "const": "lead-summary" } } },
+        "then": {
+          "properties": {
+            "payload": {
+              "type": "object",
+              "required": ["answer", "scope"],
+              "properties": {
+                "answer": { "type": "string", "minLength": 1 },
+                "scope": { "type": "string", "minLength": 1 }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": { "kind": { "const": "materials-and-measures" } }
+        },
+        "then": {
+          "properties": {
+            "payload": {
+              "type": "object",
+              "required": ["items"],
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": { "type": "string", "minLength": 1 },
+                      "quantity": { "type": ["number", "null"] },
+                      "unit": { "type": "string" },
+                      "required": { "type": "boolean" }
+                    },
+                    "required": ["name", "quantity", "unit", "required"],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      {
+        "if": { "properties": { "kind": { "const": "paired-evidence" } } },
+        "then": {
+          "properties": {
+            "payload": {
+              "type": "object",
+              "required": ["criterion", "left", "right"],
+              "properties": {
+                "criterion": { "type": "string", "minLength": 1 },
+                "left": {
+                  "type": "object",
+                  "properties": {
+                    "path": { "type": "string", "minLength": 1 },
+                    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                    "provenance": { "type": "string", "minLength": 1 }
+                  },
+                  "required": ["path", "sha256", "provenance"],
+                  "additionalProperties": false
+                },
+                "right": {
+                  "type": "object",
+                  "properties": {
+                    "path": { "type": "string", "minLength": 1 },
+                    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                    "provenance": { "type": "string", "minLength": 1 }
+                  },
+                  "required": ["path", "sha256", "provenance"],
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      {
+        "if": { "properties": { "kind": { "const": "gallery-strip" } } },
+        "then": {
+          "properties": {
+            "payload": {
+              "type": "object",
+              "required": ["images", "nativeMode"],
+              "properties": {
+                "images": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "path": { "type": "string", "minLength": 1 },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      },
+                      "provenance": { "type": "string", "minLength": 1 }
+                    },
+                    "required": ["path", "sha256", "provenance"],
+                    "additionalProperties": false
+                  }
+                },
+                "nativeMode": {
+                  "enum": ["sequential", "native-strip", "static-collage"]
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      {
+        "if": { "properties": { "kind": { "const": "data-table" } } },
+        "then": {
+          "properties": {
+            "payload": {
+              "type": "object",
+              "required": ["columns", "rows", "unit", "missingValue"],
+              "properties": {
+                "columns": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": { "type": "string", "minLength": 1 }
+                },
+                "rows": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "array",
+                    "minItems": 2,
+                    "items": {
+                      "anyOf": [
+                        { "type": "string" },
+                        { "type": "number" },
+                        { "type": "null" }
+                      ]
+                    }
+                  }
+                },
+                "unit": { "type": "string" },
+                "missingValue": { "type": "string", "minLength": 1 },
+                "presentation": {
+                  "enum": ["native-table", "labelled-records"],
+                  "default": "native-table"
+                },
+                "nativeRequired": { "type": "boolean", "default": false },
+                "renderingReason": { "type": "string", "minLength": 1 }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "required": ["presentation"],
+                    "properties": {
+                      "presentation": { "const": "labelled-records" }
+                    }
+                  },
+                  "then": {
+                    "required": ["renderingReason"],
+                    "properties": {
+                      "nativeRequired": { "const": false },
+                      "renderingReason": { "type": "string", "minLength": 1 }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "if": { "properties": { "kind": { "const": "time-location-row" } } },
+        "then": {
+          "properties": {
+            "payload": {
+              "type": "object",
+              "required": ["when", "place", "state", "detail"],
+              "properties": {
+                "when": { "type": "string", "minLength": 1 },
+                "place": { "type": "string", "minLength": 1 },
+                "state": { "enum": ["planned", "observed"] },
+                "detail": { "type": "string", "minLength": 1 },
+                "recurrence": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "properties": {
+                    "interval": { "type": "string", "minLength": 1 },
+                    "trigger": { "type": "string", "minLength": 1 }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      {
+        "if": { "properties": { "kind": { "const": "qa-block" } } },
+        "then": {
+          "properties": {
+            "payload": {
+              "type": "object",
+              "required": ["question", "answer", "speaker", "kind"],
+              "properties": {
+                "question": { "type": "string", "minLength": 1 },
+                "answer": { "type": "string", "minLength": 1 },
+                "speaker": { "type": "string", "minLength": 1 },
+                "kind": { "enum": ["faq", "transcript"] },
+                "source": {
+                  "type": "object",
+                  "properties": {
+                    "path": { "type": "string", "minLength": 1 },
+                    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                    "provenance": { "type": "string", "minLength": 1 }
+                  },
+                  "required": ["path", "sha256", "provenance"],
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": { "kind": { "const": "transcript" } },
+                    "required": ["kind"]
+                  },
+                  "then": {
+                    "required": ["source"],
+                    "properties": {
+                      "source": {
+                        "type": "object",
+                        "properties": {
+                          "path": { "type": "string", "minLength": 1 },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          },
+                          "provenance": { "type": "string", "minLength": 1 }
+                        },
+                        "required": ["path", "sha256", "provenance"],
+                        "additionalProperties": false
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "if": { "properties": { "kind": { "const": "quote-comment" } } },
+        "then": {
+          "properties": {
+            "payload": {
+              "type": "object",
+              "required": ["quote", "comment", "source", "kind"],
+              "properties": {
+                "quote": { "type": "string", "minLength": 1 },
+                "comment": { "type": "string", "minLength": 1 },
+                "source": { "type": "string" },
+                "kind": { "enum": ["owner", "external"] },
+                "presentation": { "enum": ["native-quotation", "styled-text"] }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": { "kind": { "const": "external" } },
+                    "required": ["kind"]
+                  },
+                  "then": {
+                    "properties": {
+                      "source": { "type": "string", "minLength": 1 }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "if": { "properties": { "kind": { "const": "caution-checkpoint" } } },
+        "then": {
+          "properties": {
+            "payload": {
+              "type": "object",
+              "required": ["condition", "action", "expectedResult"],
+              "properties": {
+                "condition": { "type": "string", "minLength": 1 },
+                "action": { "type": "string", "minLength": 1 },
+                "expectedResult": { "type": "string", "minLength": 1 },
+                "options": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": { "type": "string", "minLength": 1 },
+                      "decision": {
+                        "enum": ["selected", "excluded", "pending"]
+                      },
+                      "reason": { "type": "string", "minLength": 1 }
+                    },
+                    "required": ["label", "decision", "reason"],
+                    "additionalProperties": false
+                  }
+                },
+                "intervention": {
+                  "type": "object",
+                  "properties": {
+                    "changed": { "type": "string", "minLength": 1 },
+                    "observed": {
+                      "anyOf": [
+                        { "type": "string", "minLength": 1 },
+                        { "type": "null" }
+                      ]
+                    },
+                    "remaining": {
+                      "type": "array",
+                      "minItems": 0,
+                      "items": { "type": "string", "minLength": 1 }
+                    }
+                  },
+                  "required": ["changed", "observed", "remaining"],
+                  "additionalProperties": false
+                },
+                "trigger": { "type": "string", "minLength": 1 }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      {
+        "if": { "properties": { "kind": { "const": "linked-item-card" } } },
+        "then": {
+          "properties": {
+            "payload": {
+              "type": "object",
+              "required": ["label", "url", "verifiedAt", "fields"],
+              "properties": {
+                "label": { "type": "string", "minLength": 1 },
+                "url": { "type": "string", "pattern": "^https?://[^ ]+$" },
+                "verifiedAt": { "type": "string", "minLength": 1 },
+                "fields": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "additionalProperties": { "type": "string" }
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      {
+        "if": { "properties": { "kind": { "const": "scope-context" } } },
+        "then": {
+          "properties": {
+            "payload": {
+              "type": "object",
+              "properties": {
+                "perspective": {
+                  "enum": ["owner", "helper", "provider", "guide", "synthetic"]
+                },
+                "asOf": {
+                  "anyOf": [
+                    { "type": "string", "minLength": 1 },
+                    { "type": "null" }
+                  ]
+                },
+                "conditions": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": { "type": "string", "minLength": 1 },
+                      "value": {
+                        "anyOf": [
+                          { "type": "string", "minLength": 1 },
+                          { "type": "null" }
+                        ]
+                      },
+                      "state": { "enum": ["known", "unknown"] }
+                    },
+                    "required": ["label", "value", "state"],
+                    "additionalProperties": false,
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": { "state": { "const": "unknown" } }
+                        },
+                        "then": {
+                          "properties": { "value": { "type": "null" } }
+                        }
+                      },
+                      {
+                        "if": {
+                          "properties": { "state": { "const": "known" } }
+                        },
+                        "then": {
+                          "properties": {
+                            "value": { "type": "string", "minLength": 1 }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": ["perspective", "asOf", "conditions"],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      {
+        "if": { "properties": { "kind": { "const": "concept-action-check" } } },
+        "then": {
+          "properties": {
+            "payload": {
+              "type": "object",
+              "properties": {
+                "concept": { "type": "string", "minLength": 1 },
+                "action": { "type": "string", "minLength": 1 },
+                "check": {
+                  "type": "object",
+                  "properties": {
+                    "instruction": { "type": "string", "minLength": 1 },
+                    "expected": { "type": "string", "minLength": 1 },
+                    "observed": {
+                      "anyOf": [
+                        { "type": "string", "minLength": 1 },
+                        { "type": "null" }
+                      ]
+                    },
+                    "state": {
+                      "enum": ["not-run", "passed", "failed", "unknown"]
+                    }
+                  },
+                  "required": ["instruction", "expected", "observed", "state"],
+                  "additionalProperties": false,
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "state": { "enum": ["passed", "failed"] }
+                        }
+                      },
+                      "then": {
+                        "properties": {
+                          "observed": { "type": "string", "minLength": 1 }
+                        }
+                      }
+                    },
+                    {
+                      "if": {
+                        "properties": { "state": { "const": "not-run" } }
+                      },
+                      "then": {
+                        "properties": { "observed": { "type": "null" } }
+                      }
+                    }
+                  ]
+                }
+              },
+              "required": ["concept", "action", "check"],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      {
+        "if": { "properties": { "kind": { "const": "variant-delta" } } },
+        "then": {
+          "properties": {
+            "payload": {
+              "type": "object",
+              "properties": {
+                "baseId": { "type": "string", "minLength": 1 },
+                "label": { "type": "string", "minLength": 1 },
+                "unchanged": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "type": "string", "minLength": 1 }
+                },
+                "changes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "field": { "type": "string", "minLength": 1 },
+                      "value": { "type": "string", "minLength": 1 }
+                    },
+                    "required": ["field", "value"],
+                    "additionalProperties": false
+                  }
+                },
+                "result": { "type": "string", "minLength": 1 },
+                "state": { "enum": ["planned", "observed"] }
+              },
+              "required": [
+                "baseId",
+                "label",
+                "unchanged",
+                "changes",
+                "result",
+                "state"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      {
+        "if": { "properties": { "kind": { "const": "observation-entry" } } },
+        "then": {
+          "properties": {
+            "payload": {
+              "type": "object",
+              "properties": {
+                "when": { "type": "string", "minLength": 1 },
+                "conditions": {
+                  "type": "array",
+                  "minItems": 0,
+                  "items": { "type": "string", "minLength": 1 }
+                },
+                "observation": { "type": "string", "minLength": 1 },
+                "nextAction": { "type": "string", "minLength": 1 },
+                "state": { "enum": ["planned", "observed"] }
+              },
+              "required": [
+                "when",
+                "conditions",
+                "observation",
+                "nextAction",
+                "state"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      {
+        "if": { "properties": { "kind": { "const": "update-navigation" } } },
+        "then": {
+          "properties": {
+            "payload": {
+              "type": "object",
+              "properties": {
+                "current": {
+                  "type": "object",
+                  "properties": {
+                    "label": { "type": "string", "minLength": 1 },
+                    "url": {
+                      "anyOf": [
+                        { "type": "string", "pattern": "^https?://\\S+$" },
+                        { "type": "null" }
+                      ]
+                    },
+                    "state": {
+                      "enum": ["planned", "in-progress", "done", "unavailable"]
+                    },
+                    "verifiedAt": {
+                      "anyOf": [
+                        { "type": "string", "minLength": 1 },
+                        { "type": "null" }
+                      ]
+                    }
+                  },
+                  "required": ["label", "url", "state", "verifiedAt"],
+                  "additionalProperties": false,
+                  "allOf": [
+                    {
+                      "if": { "properties": { "url": { "type": "string" } } },
+                      "then": {
+                        "properties": {
+                          "verifiedAt": { "type": "string", "minLength": 1 }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "previous": {
+                  "type": "array",
+                  "minItems": 0,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": { "type": "string", "minLength": 1 },
+                      "url": {
+                        "anyOf": [
+                          { "type": "string", "pattern": "^https?://\\S+$" },
+                          { "type": "null" }
+                        ]
+                      },
+                      "state": {
+                        "enum": [
+                          "planned",
+                          "in-progress",
+                          "done",
+                          "unavailable"
+                        ]
+                      },
+                      "verifiedAt": {
+                        "anyOf": [
+                          { "type": "string", "minLength": 1 },
+                          { "type": "null" }
+                        ]
+                      }
+                    },
+                    "required": ["label", "url", "state", "verifiedAt"],
+                    "additionalProperties": false,
+                    "allOf": [
+                      {
+                        "if": { "properties": { "url": { "type": "string" } } },
+                        "then": {
+                          "properties": {
+                            "verifiedAt": { "type": "string", "minLength": 1 }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "next": {
+                  "type": "array",
+                  "minItems": 0,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": { "type": "string", "minLength": 1 },
+                      "url": {
+                        "anyOf": [
+                          { "type": "string", "pattern": "^https?://\\S+$" },
+                          { "type": "null" }
+                        ]
+                      },
+                      "state": {
+                        "enum": [
+                          "planned",
+                          "in-progress",
+                          "done",
+                          "unavailable"
+                        ]
+                      },
+                      "verifiedAt": {
+                        "anyOf": [
+                          { "type": "string", "minLength": 1 },
+                          { "type": "null" }
+                        ]
+                      }
+                    },
+                    "required": ["label", "url", "state", "verifiedAt"],
+                    "additionalProperties": false,
+                    "allOf": [
+                      {
+                        "if": { "properties": { "url": { "type": "string" } } },
+                        "then": {
+                          "properties": {
+                            "verifiedAt": { "type": "string", "minLength": 1 }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "changes": {
+                  "type": "array",
+                  "minItems": 0,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "when": { "type": "string", "minLength": 1 },
+                      "detail": { "type": "string", "minLength": 1 }
+                    },
+                    "required": ["when", "detail"],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": ["current", "previous", "next", "changes"],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    ]
+  }
+}

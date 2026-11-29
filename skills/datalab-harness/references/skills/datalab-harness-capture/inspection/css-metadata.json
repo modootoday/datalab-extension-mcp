@@ -1,0 +1,15 @@
+{
+  "version": "read-only-css-inspection-v1",
+  "tool": "editor_debug",
+  "readOnly": true,
+  "maxChars": 100000,
+  "timeoutMs": 10000,
+  "code": "const props=[\"display\",\"position\",\"box-sizing\",\"width\",\"max-width\",\"min-width\",\"height\",\"margin-top\",\"margin-bottom\",\"margin-left\",\"margin-right\",\"padding-top\",\"padding-bottom\",\"padding-left\",\"padding-right\",\"font-family\",\"font-size\",\"font-weight\",\"font-style\",\"line-height\",\"letter-spacing\",\"text-align\",\"text-decoration-line\",\"color\",\"background-color\",\"border-top-width\",\"border-top-style\",\"border-top-color\",\"border-collapse\",\"table-layout\",\"white-space\",\"word-break\",\"overflow-wrap\",\"vertical-align\",\"object-fit\",\"opacity\"];\nconst style=e=>{const s=getComputedStyle(e);return Object.fromEntries(props.map(p=>[p,s.getPropertyValue(p)]));};\nconst safeUrl=v=>{try{const u=new URL(v,location.href);if(u.protocol!==\"https:\"||!/(^|\\.)pstatic\\.net$/.test(u.hostname)||!u.pathname.endsWith(\".css\")||u.username||u.password)return null;u.search=\"\";u.hash=\"\";return u.href;}catch{return null;}};\nconst sheets=Array.from(document.styleSheets).map((s,index)=>{let count=null,readable=false;try{count=s.cssRules.length;readable=true;}catch{}return {index,href:s.href?safeUrl(s.href):null,inline:!s.href,disabled:s.disabled,media:s.media.mediaText,readable,ruleCount:count};});\nconst elements=Array.from(document.querySelectorAll(\".se-component\")).slice(OFFSET,END).map(e=>{const r=e.getBoundingClientRect();return {id:e.id?.startsWith(\"SE-\")?e.id:null,ctypeClass:e.className,tag:e.tagName.toLowerCase(),rect:{x:r.x,y:r.y,width:r.width,height:r.height},style:style(e),sections:Array.from(e.querySelectorAll(\".se-section\")).slice(0,4).map(n=>({tag:n.tagName.toLowerCase(),className:n.className,style:style(n)})),paragraphs:Array.from(e.querySelectorAll(\".se-text-paragraph\")).slice(0,100).map(n=>({id:n.id?.startsWith(\"SE-\")?n.id:null,tag:n.tagName.toLowerCase(),className:n.className,style:style(n)})),cells:Array.from(e.querySelectorAll(\"td,th\")).slice(0,100).map(n=>({tag:n.tagName.toLowerCase(),className:n.className,style:style(n)}))};});\nconst root=document.querySelector(\".se-content\")||document.querySelector(\".se-main-container\")||document.querySelector(\".se-container\");\nreturn {version:\"smarteditor-css-probe-v1\",readOnly:true,offset:OFFSET,limit:12,complete:document.querySelectorAll(\".se-component\").length<=END,viewport:{width:innerWidth,height:innerHeight,devicePixelRatio},root:root?{tag:root.tagName.toLowerCase(),className:root.className,style:style(root)}:null,sheets,elements,fonts:{status:document.fonts.status},limits:{elements:12,paragraphsPerElement:100,cellsPerElement:100},counts:{elements:document.querySelectorAll(\".se-component\").length}};",
+  "substitution": {
+    "offsetToken": "OFFSET",
+    "endToken": "END",
+    "type": "nonnegative-integers",
+    "pageSize": 12,
+    "require": "END=OFFSET+12"
+  }
+}

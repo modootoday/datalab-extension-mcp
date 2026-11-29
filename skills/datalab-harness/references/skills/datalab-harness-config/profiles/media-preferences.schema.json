@@ -1,0 +1,669 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:datalab:harness:media-preferences-v1",
+  "type": "object",
+  "required": ["version"],
+  "properties": {
+    "version": { "const": "media-preferences-v1" },
+    "presets": {
+      "type": "object",
+      "properties": {
+        "manuscript": { "$ref": "#/$defs/presetChoice" },
+        "carousel": { "$ref": "#/$defs/presetChoice" },
+        "shortVideo": { "$ref": "#/$defs/presetChoice" }
+      },
+      "additionalProperties": false
+    },
+    "tts": {
+      "type": "object",
+      "required": ["state"],
+      "properties": {
+        "state": { "enum": ["ask", "disabled", "configured"] },
+        "provider": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "string", "minLength": 1, "maxLength": 128 }
+          ]
+        },
+        "voice": {
+          "anyOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["id", "displayName"],
+              "properties": {
+                "id": { "type": "string", "minLength": 1, "maxLength": 256 },
+                "displayName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "locale": {
+                  "anyOf": [
+                    { "type": "null" },
+                    { "type": "string", "minLength": 2, "maxLength": 35 }
+                  ]
+                },
+                "observedAt": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "model": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "string", "minLength": 1, "maxLength": 128 }
+          ]
+        },
+        "styleGuidance": { "type": "string", "maxLength": 1000 },
+        "capabilityEvidence": {
+          "anyOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["path", "sha256"],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^(?!/)(?!.*(?:^|/)(?:\\.{1,2}|\\.env(?:\\.[^/]*)?|auth\\.json|credentials[^/]*)(?:/|$))[^:\\\\]+$"
+                },
+                "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": { "state": { "const": "configured" } },
+            "required": ["state"]
+          },
+          "then": {
+            "required": ["provider", "voice", "capabilityEvidence"],
+            "properties": {
+              "provider": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "voice": {
+                "type": "object",
+                "required": ["id", "displayName"],
+                "properties": {
+                  "id": { "type": "string", "minLength": 1, "maxLength": 256 },
+                  "displayName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "locale": {
+                    "anyOf": [
+                      { "type": "null" },
+                      { "type": "string", "minLength": 2, "maxLength": 35 }
+                    ]
+                  },
+                  "observedAt": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  }
+                },
+                "additionalProperties": false
+              },
+              "capabilityEvidence": {
+                "type": "object",
+                "required": ["path", "sha256"],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^(?!/)(?!.*(?:^|/)(?:\\.{1,2}|\\.env(?:\\.[^/]*)?|auth\\.json|credentials[^/]*)(?:/|$))[^:\\\\]+$"
+                  },
+                  "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "narration": {
+      "type": "object",
+      "required": ["mode"],
+      "properties": {
+        "mode": { "enum": [null, "same", "separate"] },
+        "subtitleGuidance": { "type": "string", "maxLength": 1000 },
+        "narrationGuidance": { "type": "string", "maxLength": 1000 },
+        "srtSource": { "const": "narration" }
+      },
+      "additionalProperties": false
+    },
+    "motion": {
+      "type": "object",
+      "required": ["use"],
+      "properties": {
+        "use": { "enum": ["off", "ask", "enabled"] },
+        "provider": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "string", "minLength": 1, "maxLength": 128 }
+          ]
+        },
+        "capabilityId": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "string", "minLength": 1, "maxLength": 256 }
+          ]
+        },
+        "connectionLabel": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "string", "minLength": 1, "maxLength": 128 }
+          ]
+        },
+        "model": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "string", "minLength": 1, "maxLength": 128 }
+          ]
+        },
+        "capabilityEvidence": {
+          "anyOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["path", "sha256"],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^(?!/)(?!.*(?:^|/)(?:\\.{1,2}|\\.env(?:\\.[^/]*)?|auth\\.json|credentials[^/]*)(?:/|$))[^:\\\\]+$"
+                },
+                "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": { "use": { "const": "enabled" } },
+            "required": ["use"]
+          },
+          "then": {
+            "required": ["provider", "capabilityId", "capabilityEvidence"],
+            "properties": {
+              "provider": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "capabilityId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "capabilityEvidence": {
+                "type": "object",
+                "required": ["path", "sha256"],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^(?!/)(?!.*(?:^|/)(?:\\.{1,2}|\\.env(?:\\.[^/]*)?|auth\\.json|credentials[^/]*)(?:/|$))[^:\\\\]+$"
+                  },
+                  "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "productionProviders": {
+      "type": "object",
+      "properties": { "imageGeneration": { "$ref": "#/$defs/providerChoice" } },
+      "additionalProperties": false
+    },
+    "standingAuthorizations": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/standingAuthorization" }
+    },
+    "textTone": {
+      "type": "object",
+      "required": ["mode", "overrides"],
+      "properties": {
+        "mode": { "enum": [null, "unified", "per-output"] },
+        "overrides": {
+          "type": "object",
+          "properties": {
+            "manuscript": { "$ref": "#/$defs/textToneOverride" },
+            "carousel": { "$ref": "#/$defs/textToneOverride" },
+            "subtitle": { "$ref": "#/$defs/textToneOverride" },
+            "narration": { "$ref": "#/$defs/textToneOverride" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": { "mode": { "enum": [null, "unified"] } },
+            "required": ["mode"]
+          },
+          "then": {
+            "properties": {
+              "overrides": { "type": "object", "maxProperties": 0 }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "presetChoice": {
+      "type": "object",
+      "required": ["mode", "preferredIds"],
+      "properties": {
+        "mode": { "enum": ["auto", "preferred"] },
+        "preferredIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}$" }
+        },
+        "selectionSource": { "enum": ["default", "user", "legacy"] }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": { "mode": { "const": "preferred" } },
+            "required": ["mode"]
+          },
+          "then": {
+            "properties": { "preferredIds": { "type": "array", "minItems": 1 } }
+          }
+        },
+        {
+          "if": {
+            "properties": { "mode": { "const": "auto" } },
+            "required": ["mode"]
+          },
+          "then": {
+            "properties": { "preferredIds": { "type": "array", "maxItems": 0 } }
+          }
+        }
+      ]
+    },
+    "providerChoice": {
+      "type": "object",
+      "required": ["state"],
+      "properties": {
+        "state": { "enum": ["ask", "disabled", "selected", "unavailable"] },
+        "provider": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "string", "minLength": 1, "maxLength": 128 }
+          ]
+        },
+        "capabilityId": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "string", "minLength": 1, "maxLength": 256 }
+          ]
+        },
+        "connectionLabel": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "string", "minLength": 1, "maxLength": 128 }
+          ]
+        },
+        "model": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "string", "minLength": 1, "maxLength": 128 }
+          ]
+        },
+        "capabilityEvidence": {
+          "anyOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["path", "sha256"],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^(?!/)(?!.*(?:^|/)(?:\\.{1,2}|\\.env(?:\\.[^/]*)?|auth\\.json|credentials[^/]*)(?:/|$))[^:\\\\]+$"
+                },
+                "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": { "state": { "const": "selected" } },
+            "required": ["state"]
+          },
+          "then": {
+            "required": ["provider", "capabilityId", "capabilityEvidence"],
+            "properties": {
+              "provider": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "capabilityId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "capabilityEvidence": {
+                "type": "object",
+                "required": ["path", "sha256"],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^(?!/)(?!.*(?:^|/)(?:\\.{1,2}|\\.env(?:\\.[^/]*)?|auth\\.json|credentials[^/]*)(?:/|$))[^:\\\\]+$"
+                  },
+                  "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "standingAuthorization": {
+      "type": "object",
+      "required": [
+        "version",
+        "id",
+        "provider",
+        "actions",
+        "scope",
+        "enabled",
+        "explicitUserGrant",
+        "grantedAt",
+        "grantEvidence",
+        "limit",
+        "revokedAt",
+        "revocationEvidence"
+      ],
+      "properties": {
+        "version": { "const": "standing-media-authorization-v1" },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+        },
+        "provider": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "tts.generate",
+              "video.generate",
+              "video.edit",
+              "image.generate",
+              "image.edit"
+            ]
+          }
+        },
+        "scope": {
+          "type": "object",
+          "required": ["unit", "modelIds", "voiceIds"],
+          "properties": {
+            "unit": { "const": "scene" },
+            "modelIds": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 32,
+              "uniqueItems": true,
+              "items": { "type": "string", "minLength": 1, "maxLength": 128 }
+            },
+            "voiceIds": {
+              "type": "array",
+              "maxItems": 32,
+              "uniqueItems": true,
+              "items": { "type": "string", "minLength": 1, "maxLength": 128 }
+            }
+          },
+          "additionalProperties": false
+        },
+        "enabled": { "type": "boolean" },
+        "explicitUserGrant": { "type": "boolean" },
+        "grantedAt": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "grantEvidence": {
+          "anyOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["path", "sha256"],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^(?!/)(?!.*(?:^|/)(?:\\.{1,2}|\\.env(?:\\.[^/]*)?|auth\\.json|credentials[^/]*)(?:/|$))[^:\\\\]+$"
+                },
+                "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "limit": {
+          "type": "object",
+          "required": [
+            "perRunCount",
+            "maxCost",
+            "currency",
+            "requireKnownPrice"
+          ],
+          "properties": {
+            "perRunCount": {
+              "anyOf": [
+                { "type": "null" },
+                { "type": "integer", "minimum": 1, "maximum": 10000 }
+              ]
+            },
+            "maxCost": {
+              "anyOf": [
+                { "type": "null" },
+                { "type": "number", "exclusiveMinimum": 0, "maximum": 1000000 }
+              ]
+            },
+            "currency": {
+              "anyOf": [
+                { "type": "null" },
+                { "type": "string", "pattern": "^[A-Z]{3}$" }
+              ]
+            },
+            "requireKnownPrice": { "const": true }
+          },
+          "additionalProperties": false,
+          "anyOf": [
+            {
+              "properties": {
+                "perRunCount": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000
+                }
+              }
+            },
+            {
+              "properties": {
+                "maxCost": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 1000000
+                }
+              }
+            }
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": { "maxCost": { "type": "number" } },
+                "required": ["maxCost"]
+              },
+              "then": {
+                "properties": {
+                  "currency": { "type": "string", "pattern": "^[A-Z]{3}$" }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": { "maxCost": { "type": "null" } },
+                "required": ["maxCost"]
+              },
+              "then": { "properties": { "currency": { "type": "null" } } }
+            }
+          ]
+        },
+        "revokedAt": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "revocationEvidence": {
+          "anyOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["path", "sha256"],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^(?!/)(?!.*(?:^|/)(?:\\.{1,2}|\\.env(?:\\.[^/]*)?|auth\\.json|credentials[^/]*)(?:/|$))[^:\\\\]+$"
+                },
+                "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": { "enabled": { "const": true } },
+            "required": ["enabled"]
+          },
+          "then": {
+            "properties": {
+              "explicitUserGrant": { "const": true },
+              "grantedAt": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "grantEvidence": {
+                "type": "object",
+                "required": ["path", "sha256"],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^(?!/)(?!.*(?:^|/)(?:\\.{1,2}|\\.env(?:\\.[^/]*)?|auth\\.json|credentials[^/]*)(?:/|$))[^:\\\\]+$"
+                  },
+                  "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+                },
+                "additionalProperties": false
+              },
+              "revokedAt": { "type": "null" },
+              "revocationEvidence": { "type": "null" }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "revokedAt": { "type": "string" } },
+            "required": ["revokedAt"]
+          },
+          "then": {
+            "properties": {
+              "enabled": { "const": false },
+              "revocationEvidence": {
+                "type": "object",
+                "required": ["path", "sha256"],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^(?!/)(?!.*(?:^|/)(?:\\.{1,2}|\\.env(?:\\.[^/]*)?|auth\\.json|credentials[^/]*)(?:/|$))[^:\\\\]+$"
+                  },
+                  "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "actions": {
+                "type": "array",
+                "contains": { "const": "tts.generate" }
+              }
+            },
+            "required": ["actions"]
+          },
+          "then": {
+            "properties": {
+              "scope": {
+                "type": "object",
+                "properties": { "voiceIds": { "type": "array", "minItems": 1 } }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "textToneOverride": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "presetId": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}$" },
+        "guidance": { "type": "string", "minLength": 1, "maxLength": 1000 }
+      },
+      "additionalProperties": false
+    }
+  }
+}

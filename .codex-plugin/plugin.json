@@ -1,0 +1,7 @@
+{
+  "name": "datalab-extension-mcp",
+  "version": "1.18.8",
+  "description": "Use the DataLab Tools browser extension from an AI app, inside your own browser session.",
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json"
+}

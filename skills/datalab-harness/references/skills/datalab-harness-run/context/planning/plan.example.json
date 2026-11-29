@@ -1,0 +1,17 @@
+{
+  "version": "production-plan-v1",
+  "stage": "intake",
+  "topic": null,
+  "references": {
+    "referencePlan": null,
+    "brief": null,
+    "assetPlan": null,
+    "layoutPlan": null,
+    "assetReview": null
+  },
+  "assets": {
+    "requirement": "unresolved",
+    "decision": "pending",
+    "reason": "Example only; no source or asset observations"
+  }
+}

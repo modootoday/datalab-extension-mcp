@@ -1,0 +1,15 @@
+# Table data and explicit alternate rendering
+
+Read live schemas and tableCells capabilities before styling cells. Current paragraph/range rules accept cell:{row,col} on the table component; older deployments may not. Index the actual stored row/cell arrays after every merge and read styles inside that cell's paragraphs. Never substitute a cell id as componentId, invent unsupported arguments, reuse debug after refusal, or report an untested server bug. New supported runs should prefer the planned native table; previously saved labelled-records derivatives stay preserved.
+
+data-table defaults to presentation=native-table. Historical plans without presentation keep that meaning. nativeRequired=true preserves editable native tables; an unavailable cell style remains a limitation, never permission to replace them.
+
+For a newly authorized derivative, explicit presentation=labelled-records and a nonempty renderingReason can preserve the data as ordinary paragraph records when native cell styling is unavailable. This requires nativeRequired=false (or omitted). Explain the alternative in the output; it is not a native table and does not prove native cell formatting was repaired. Keep every column label, row order, exact value, unit and missing-value marker. Display null using missingValue, never zero or a value borrowed from another fixture. Bind the original source payload by hash/pointer and compare it contextually with authored records. Development validators check structure/hashes, not semantic correctness.
+
+Put directional guidance before the structure it introduces. Call records records, not a table. Planned itineraries use supplied dates, times, ordered locations and planned status, never unrelated target/actual metrics or inferred travel duration. Numerical comparisons use the same criterion and a bounded conclusion; derived arithmetic is not a measurement or product-use claim.
+
+New repair plans bind derivation.sourceDraftId and sourceDocument/sourcePlan byte hashes. Save a new draft id; leave the source untouched. Attach image-specific captions with editor_set_image_caption and verify component.caption readback after save/reopen. Nearby body text is not a native caption. Preserve image hashes and map each source to an explicit section slot and native placement anchor.
+
+Separate wording/data/caption/structure, native style readback and rendered pixel acceptance. A structural pass or CLI review of saved JSON cannot establish visual acceptance. Keep missing screen evidence unverified.
+
+Before native insertion, reconcile literal heading prefixes with effective headings.numbered; do not add 01./02. when false. between-sections dividers separate substantive sections, not the last section from an administrative disclosure. Render declared units/formats explicitly in labelled records. If a preset stage needs alternatives but none were supplied, state that limit without inventing a route. Keep synthetic observation state distinct from real-world experience. An unexpected active draft or null saved state stops target switching; never assume the last controller-owned draft is still open.

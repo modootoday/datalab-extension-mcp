@@ -77,10 +77,12 @@ export async function relinkInstalledHosts(
       if (d.tier === 1 && d.cli?.buildGetArgs !== undefined) {
         const getArgs = d.cli.buildGetArgs.bind(d.cli);
         if (!(await isRegistered(io, d.cli, getArgs))) continue;
-        for (const name of LEGACY_SERVER_NAMES) {
-          await io.spawn(d.cli.bin, d.cli.buildRemoveArgs(name), { shell });
+        if (d.cli.buildRemoveArgs !== undefined) {
+          for (const name of LEGACY_SERVER_NAMES) {
+            await io.spawn(d.cli.bin, d.cli.buildRemoveArgs(name), { shell });
+          }
+          await io.spawn(d.cli.bin, d.cli.buildRemoveArgs(), { shell });
         }
-        await io.spawn(d.cli.bin, d.cli.buildRemoveArgs(), { shell });
         const added = await io.spawn(d.cli.bin, d.cli.buildAddArgs(opts), {
           shell,
         });

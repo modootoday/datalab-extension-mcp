@@ -41,6 +41,12 @@ export async function detectHosts(io: Io): Promise<DetectedHost[]> {
 
   for (const host of FILE_HOSTS) {
     if (host.companionOf !== undefined) continue;
+    if (
+      host.supersededByCli !== undefined &&
+      cliDetected.has(host.supersededByCli)
+    ) {
+      continue;
+    }
     const configPath = await presentConfigPath(io, host);
     if (configPath === null) continue;
     detected.push({
@@ -98,6 +104,9 @@ export function filterByRequestedHosts(
 }
 
 async function cliResponds(io: Io, host: CliHost): Promise<boolean> {
+  if (host.platforms !== undefined && !host.platforms.includes(io.platform)) {
+    return false;
+  }
   try {
     const result = await io.spawn(host.bin, ["--version"], {
       shell: io.platform === "win32",

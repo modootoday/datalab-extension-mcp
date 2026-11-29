@@ -14,11 +14,13 @@ export const INSTALL_STEPS = {
 
 export const SURFACE = {
   extension: "데이터랩툴즈 확장",
+  marketplace: "데이터랩툴즈 마켓플레이스",
   catalog: "스킬 카탈로그",
 } as const;
 
 export const SURFACE_NOTE = {
   extension: "내 브라우저의 네이버 데이터",
+  marketplace: "블로그·미디어 제작 스킬과 하네스",
   catalog: "마케팅·기획·법무 업무 요령",
 } as const;
 
@@ -29,6 +31,7 @@ export function foundPrograms(count: number): string {
 }
 export const METHOD_AUTO = "자동으로 연결";
 export const METHOD_MANUAL = "안내대로 직접 추가";
+export const THREE_SURFACES = "각 프로그램에 세 가지를 연결해요.";
 export const TWO_SURFACES = "각 프로그램에 두 가지를 연결해요.";
 export const ONE_SURFACE = "각 프로그램에 데이터랩툴즈 확장을 연결해요.";
 export const INSTALL_QUESTION = "연결할까요?";
@@ -157,6 +160,9 @@ export const CATALOG_LOGIN_LINES: readonly string[] = [
 export function catalogGuideTitle(name: string): string {
   return `${name} 에 스킬 카탈로그 추가하기`;
 }
+export function marketplaceGuideTitle(name: string): string {
+  return `${name} 에 데이터랩툴즈 마켓플레이스 추가하기`;
+}
 export function extensionGuideTitle(name: string): string {
   return `${name} 에 직접 추가하기`;
 }
@@ -167,13 +173,16 @@ export function foundRemaining(count: number): string {
   return `연결이 남아 있는 프로그램 ${String(count)}개를 찾았어요.`;
 }
 export const UNINSTALL_SURFACES = {
+  all: "확장 · 마켓플레이스 · 스킬 카탈로그",
   both: "확장 · 스킬 카탈로그",
+  extensionAndMarketplace: "확장 · 마켓플레이스",
   extension: "확장",
 } as const;
 export const UNINSTALL_QUESTION = "연결을 해제할까요?";
 export const UNINSTALL_NOTHING_FOUND = "정리할 연결을 찾지 못했어요.";
 export const UNINSTALL_ROW = {
   extension: "데이터랩툴즈 확장 해제",
+  marketplace: "데이터랩툴즈 마켓플레이스 해제",
   catalog: "스킬 카탈로그 해제",
 } as const;
 export const GLOBAL_UNINSTALLED =

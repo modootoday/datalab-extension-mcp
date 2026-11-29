@@ -1,0 +1,61 @@
+{
+  "version": "schema-registry-v1",
+  "resources": [
+    {
+      "id": "urn:datalab:harness:journey-v1",
+      "path": "references/skills/datalab-harness-run/context/journey-v1.schema.json"
+    },
+    {
+      "id": "urn:datalab:harness:production-plan-v1",
+      "path": "references/skills/datalab-harness-run/context/planning/plan.schema.json"
+    },
+    {
+      "id": "urn:datalab:harness:production-output-v1",
+      "path": "references/skills/datalab-harness-run/context/planning/output.schema.json"
+    },
+    {
+      "id": "urn:datalab:harness:operation-v2",
+      "path": "references/skills/datalab-harness-run/context/operations/operation.schema.json"
+    },
+    {
+      "id": "urn:datalab:harness:contract-snapshot-v1",
+      "path": "references/skills/datalab-harness-run/context/planning/contracts.schema.json"
+    },
+    {
+      "id": "urn:datalab:harness:journey-v2",
+      "path": "references/skills/datalab-harness-run/context/journey.schema.json"
+    },
+    {
+      "id": "urn:datalab:harness:production-guards-v1",
+      "path": "references/skills/datalab-harness-run/context/planning/production.schema.json"
+    },
+    {
+      "id": "urn:datalab:harness:run-v5",
+      "path": "references/skills/datalab-harness-run/run.schema.json"
+    },
+    {
+      "id": "urn:datalab:harness:intake-v1",
+      "path": "references/skills/datalab-harness-run/context/intake-v1.schema.json"
+    },
+    {
+      "id": "urn:datalab:harness:intake-v2",
+      "path": "references/skills/datalab-harness-run/context/intake-v2.schema.json"
+    },
+    {
+      "id": "urn:datalab:harness:intake-v3",
+      "path": "references/skills/datalab-harness-run/context/intake.schema.json"
+    },
+    {
+      "id": "urn:datalab:harness:readonly-theme-probe-args-v1",
+      "path": "references/skills/datalab-harness-run/context/operations/readonly-probe.schema.json"
+    },
+    {
+      "id": "urn:datalab:harness:media-preferences-v1",
+      "path": "references/skills/datalab-harness-config/profiles/media-preferences.schema.json"
+    },
+    {
+      "id": "urn:datalab:harness:media-scene-plan-v1",
+      "path": "references/skills/datalab-harness-run/context/planning/media-scenes.schema.json"
+    }
+  ]
+}

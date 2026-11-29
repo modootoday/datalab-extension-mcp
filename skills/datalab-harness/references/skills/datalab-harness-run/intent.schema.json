@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "version",
+    "operationId",
+    "operationKind",
+    "tool",
+    "args",
+    "browser",
+    "target",
+    "purpose"
+  ],
+  "properties": {
+    "version": {
+      "const": "intent-v1"
+    },
+    "operationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "operationKind": {
+      "enum": ["mutation", "job-start", "artifact-save"]
+    },
+    "tool": {
+      "type": "string",
+      "minLength": 1
+    },
+    "args": {
+      "type": "object"
+    },
+    "browser": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}

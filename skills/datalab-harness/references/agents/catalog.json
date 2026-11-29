@@ -1,0 +1,34 @@
+{
+  "version": 2,
+  "delegation": "explicit-only",
+  "roles": [
+    {
+      "name": "datalab-harness-agent-controller",
+      "path": "references/agents/control/datalab-harness-agent-controller.md"
+    },
+    {
+      "name": "datalab-harness-agent-writer",
+      "path": "references/agents/writing/datalab-harness-agent-writer.md"
+    },
+    {
+      "name": "datalab-harness-agent-smarteditor",
+      "path": "references/agents/editors/datalab-harness-agent-smarteditor.md"
+    },
+    {
+      "name": "datalab-harness-agent-photo-editor",
+      "path": "references/agents/editors/datalab-harness-agent-photo-editor.md"
+    },
+    {
+      "name": "datalab-harness-agent-video-editor",
+      "path": "references/agents/editors/datalab-harness-agent-video-editor.md"
+    },
+    {
+      "name": "datalab-harness-agent-reviewer",
+      "path": "references/agents/review/datalab-harness-agent-reviewer.md"
+    },
+    {
+      "name": "datalab-harness-agent-setup-helper",
+      "path": "references/agents/setup/datalab-harness-agent-setup-helper.md"
+    }
+  ]
+}

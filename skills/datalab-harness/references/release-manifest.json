@@ -1,0 +1,1993 @@
+{
+  "version": "marketplace-projection-v1",
+  "sourceCommit": "48663856f9840114ec73c8191b38fd069db2a80f",
+  "mode": "preview",
+  "sources": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "757cd04662c787ff55d537fb7e6eef1981266e32988e2930542db62c72c1fbb3"
+    },
+    {
+      "path": ".agents/agents/catalog.json",
+      "sha256": "cabc3d88db6c3674f30acab6c2da0196e1207affed9df94de1d45e7eedb5dace"
+    },
+    {
+      "path": ".agents/agents/control/datalab-harness-agent-controller.md",
+      "sha256": "b9256e8f03ef19632deba86f02468069eb8de40ddebac73e0826d992782a5ef2"
+    },
+    {
+      "path": ".agents/agents/editors/datalab-harness-agent-photo-editor.md",
+      "sha256": "17064863405910e1b99555e0d7072a8f066bdd6b2535a103ad9f254263c8370b"
+    },
+    {
+      "path": ".agents/agents/editors/datalab-harness-agent-smarteditor.md",
+      "sha256": "94e21725c5aa16abbe6f9cfcddbc2baae9a757615d273bf1aaa9ee01a0905771"
+    },
+    {
+      "path": ".agents/agents/editors/datalab-harness-agent-video-editor.md",
+      "sha256": "47fb5f5bdbe5cfee6e20a9e2686f458c9c91464c93e593cd20db3033b31e67ff"
+    },
+    {
+      "path": ".agents/agents/review/datalab-harness-agent-reviewer.md",
+      "sha256": "5e39aaf44cf58d5788ffd896a5dd616c6cdf9fc11fa39fd576c1cd3855372f3f"
+    },
+    {
+      "path": ".agents/agents/setup/datalab-harness-agent-setup-helper.md",
+      "sha256": "b74a2d50afab04c54da2d387ed34d62fad43a7a331976001fc44679b30dc8b55"
+    },
+    {
+      "path": ".agents/agents/writing/datalab-harness-agent-writer.md",
+      "sha256": "2da8b051a7c53319bedcbe03f67a77674f7603418f879a00a18903919cc7a526"
+    },
+    {
+      "path": ".agents/rules/datalab-harness-rule-safety.md",
+      "sha256": "896d84e394517bdb23b980afda830f6d5066bf9130a971054585d515d705f3c0"
+    },
+    {
+      "path": ".agents/rules/editorial/datalab-harness-rule-home-feed.md",
+      "sha256": "62f6fd1bda35e45767c11405ffa11f799f6203724df7c564b74014dd46e33acf"
+    },
+    {
+      "path": ".agents/rules/editorial/datalab-harness-rule-manuscript-layout.md",
+      "sha256": "68ea16a186bd671053c5d3bba769957607e5fb08de33e5925c45a62c6127c327"
+    },
+    {
+      "path": ".agents/rules/editorial/datalab-harness-rule-voice.md",
+      "sha256": "fd6412f7f6ccea2b4fd101d9ea159df2a79f9d84a5ae41714ebf8ba229f34368"
+    },
+    {
+      "path": ".agents/rules/editorial/layout/datalab-harness-rule-blocks.md",
+      "sha256": "e730e41a546b8688c56d348f36eda5056abc1333af469e3150f87a611edf1f29"
+    },
+    {
+      "path": ".agents/rules/editorial/layout/datalab-harness-rule-expanded-compositions.md",
+      "sha256": "2d4a6a4fb8d20e59f9d54657efb6c87f40196b7ed138d244ad4b0f3790ffef93"
+    },
+    {
+      "path": ".agents/rules/editorial/layout/datalab-harness-rule-preset-contract.md",
+      "sha256": "ede342ffb9abdbd5ee79a482804aed070e951ba985dbdbffc97a6b1320b6fccf"
+    },
+    {
+      "path": ".agents/rules/editorial/layout/datalab-harness-rule-preset-selection.md",
+      "sha256": "9774030fc7caf5849021110edc3308a162ae4db8abafb5d21d5993283327b973"
+    },
+    {
+      "path": ".agents/rules/editorial/layout/datalab-harness-rule-record-rendering.md",
+      "sha256": "4da62acd3f6991f80189fd40220b6a5aaf396b212854e7acdc1ba399e82cad22"
+    },
+    {
+      "path": ".agents/rules/maintenance/datalab-harness-rule-acceptance-scope.md",
+      "sha256": "0670ed7a13b17e4b9c0078bfe06e806c637d0d33ad85e82efa55d5bb8cb1b355"
+    },
+    {
+      "path": ".agents/rules/media/datalab-harness-rule-composition.md",
+      "sha256": "b8f826da3ae31cc394aacbdf3a0e4f9921db3cdc37ce6ca6c3be20882ea0657e"
+    },
+    {
+      "path": ".agents/rules/media/datalab-harness-rule-editors.md",
+      "sha256": "22a85fb98daef97a2319901a67f5e5466d546f8c324a48f7da9d79f7e371f955"
+    },
+    {
+      "path": ".agents/rules/media/datalab-harness-rule-narration.md",
+      "sha256": "94447a2ea3035b9e2938931e0a29ec3107b015ed2183e4921a228cdc749f9a79"
+    },
+    {
+      "path": ".agents/rules/media/datalab-harness-rule-presets.md",
+      "sha256": "23bb2ae1090f2a18d1bd49d6008784ce3bae63f75f2b017360eb5fab91a6f6c8"
+    },
+    {
+      "path": ".agents/rules/media/datalab-harness-rule-qa.md",
+      "sha256": "cfa0c57ae48bcd352801e25c9abe4fa26d38998c1881f141a87165a7711e7f6e"
+    },
+    {
+      "path": ".agents/rules/media/datalab-harness-rule-scene-presets.md",
+      "sha256": "77f51bd4c5ad7826257a89fae4e166dd1490d2a043454d6d6354352e9a17ba0e"
+    },
+    {
+      "path": ".agents/rules/media/jobs/datalab-harness-rule-accepted-job-lifecycle.md",
+      "sha256": "34a1b20fff89e7010f314f3eda8a27a322cff1b03bc683ff101de7d70a4bd081"
+    },
+    {
+      "path": ".agents/rules/media/photo/datalab-harness-rule-photo-advanced.md",
+      "sha256": "e70ee6eec6d222b1132e6e06c7fd756f6f4fabd0aef5f44db2c53d6e1bf392b6"
+    },
+    {
+      "path": ".agents/rules/media/video/datalab-harness-rule-video-advanced.md",
+      "sha256": "bd8f1ff4236f5e49a7f376356d8b49ecc92b552ee007d4ab7ac648e9705c00ab"
+    },
+    {
+      "path": ".agents/rules/tools/datalab-harness-rule-discovery.md",
+      "sha256": "50f579d2cbf52e284bb043a5e12b0709f2b9a298a78ac32f364765144b6f9db5"
+    },
+    {
+      "path": ".agents/rules/tools/datalab-harness-rule-mcp-installation.md",
+      "sha256": "ee5ab9fbe82ac0240172c89999f91168d26524bcfe1896cf4475e141b8eba485"
+    },
+    {
+      "path": ".agents/rules/tools/datalab-harness-rule-media-installation.md",
+      "sha256": "457396572d8c709fbbf3f1086ad18f8dc276c05eded46334673bf24339932701"
+    },
+    {
+      "path": ".agents/rules/tools/editors/datalab-harness-rule-capture-diagnosis.md",
+      "sha256": "81c1b84a18379c28e8eac1de0ba61dd2b273a8340673f9e9c1549e7da97631fd"
+    },
+    {
+      "path": ".agents/rules/tools/editors/datalab-harness-rule-editor-tools.md",
+      "sha256": "6035412b893895cdb0512f92fc413c49a715660ff6a2822d3f90744bddf59b98"
+    },
+    {
+      "path": ".agents/rules/tools/editors/datalab-harness-rule-effective-typography.md",
+      "sha256": "c192d6fe64ddeda44c299f209a0f062352621ac9d6df7dc76b0e2fa78b948c49"
+    },
+    {
+      "path": ".agents/rules/tools/editors/datalab-harness-rule-focus-before-control.md",
+      "sha256": "8f4bf86dfa689fd7e51cf1c506f9ab6a16b3bdcf09db39a2122f17444afb0739"
+    },
+    {
+      "path": ".agents/rules/tools/editors/datalab-harness-rule-restore-popup.md",
+      "sha256": "fe7aac253d1fb163ed88dd157b21cf74162b9ebfe3213fde2555dbd7202b14b4"
+    },
+    {
+      "path": ".agents/rules/tools/editors/datalab-harness-rule-usage-discipline.md",
+      "sha256": "28c733dc5918aa52979b76549ed334af77b402bdb4837f513b92d5a0720db1b7"
+    },
+    {
+      "path": ".agents/rules/tools/production/datalab-harness-rule-production-tools.md",
+      "sha256": "0481e227e6db026f19b9fbd64a8bb376ffb1821fd1cc3f2e73c07f029ca995a7"
+    },
+    {
+      "path": ".agents/rules/tools/research/datalab-harness-rule-research-tools.md",
+      "sha256": "9bd404905c173cab26f9a6535ae53d14e866a890be2ee9918fb1ad4cbffbd30a"
+    },
+    {
+      "path": ".agents/rules/tools/restricted/datalab-harness-rule-restricted-tools.md",
+      "sha256": "dc0596c73b931cecb0f96e749dbf2f25c9e88c898cb00aa26f7473e305cd4939"
+    },
+    {
+      "path": ".agents/rules/workflow/datalab-harness-rule-configuration.md",
+      "sha256": "9b62460e76b72754ee2a8a040bb3306b3eca267af2cfb284378e6e21dad61dd1"
+    },
+    {
+      "path": ".agents/rules/workflow/datalab-harness-rule-journal.md",
+      "sha256": "5e2e09daedcc1b25551ff59a13445b94e943c998f535ba3c3df3a936cf5245be"
+    },
+    {
+      "path": ".agents/rules/workflow/datalab-harness-rule-preflight.md",
+      "sha256": "5df1a66554522868cbc35aaef5e7664a75c878d623847f7f7d94e493d147008d"
+    },
+    {
+      "path": ".agents/rules/workflow/datalab-harness-rule-research.md",
+      "sha256": "a44fd0d819b9c3a4177a55a8086a4ee74dec82146a182c1d2e05d50c442004cd"
+    },
+    {
+      "path": ".agents/rules/workflow/datalab-harness-rule-setup.md",
+      "sha256": "18e7529833caa6e185c2579f864afa2c059fd1b5f9182602f2eca028053ac905"
+    },
+    {
+      "path": ".agents/rules/workflow/journey/datalab-harness-rule-completion.md",
+      "sha256": "eb88da3543c41aaa9a1aead37eaeb9fe080182d36ea6f065eba9c7e3953d16a3"
+    },
+    {
+      "path": ".agents/rules/workflow/journey/datalab-harness-rule-context-boundary.md",
+      "sha256": "80dbca64c766f8aa72f4ca8a19bf2062c998026b2fc5c3e4b3c0a2261cf32bff"
+    },
+    {
+      "path": ".agents/rules/workflow/journey/datalab-harness-rule-contracts.md",
+      "sha256": "4b793954c672c6cb98071407385d5119ec377cfcbbc96e5ec6ff8a46aedf9fab"
+    },
+    {
+      "path": ".agents/rules/workflow/journey/datalab-harness-rule-conversation-state.md",
+      "sha256": "6908c5b73bbc35d705d85c12d6802ee7d36a3c742042381a5695a406ab7932c2"
+    },
+    {
+      "path": ".agents/rules/workflow/journey/datalab-harness-rule-coverage.md",
+      "sha256": "6ad41ca69bf25217eeda55b32c9a71d1732cdebe8913d21f906b7b80b10fd3d6"
+    },
+    {
+      "path": ".agents/rules/workflow/journey/datalab-harness-rule-delivery.md",
+      "sha256": "f1dc980436dc3dcb531a40bc3b6fedcdd86918dcc630e65b55408a0f15e21f57"
+    },
+    {
+      "path": ".agents/rules/workflow/journey/datalab-harness-rule-entry.md",
+      "sha256": "593042132952208835e5dacdc0300525c601b40b3e5854a53f49e49c07a1188d"
+    },
+    {
+      "path": ".agents/rules/workflow/journey/datalab-harness-rule-host-checks.md",
+      "sha256": "c26df5ea3969c5c25e068845a5ccce556a4ae77a21b9ccc27bc882f4e0a2d7a7"
+    },
+    {
+      "path": ".agents/rules/workflow/journey/datalab-harness-rule-intake.md",
+      "sha256": "61b19bc8d6c5086fc111ac4d86397a30f285b359aeff9bc8f81c60d5997fc8f7"
+    },
+    {
+      "path": ".agents/rules/workflow/journey/datalab-harness-rule-production-contract.md",
+      "sha256": "c8684322eac3d14416c2d4152bb334bd80d07e47076e3db6635917696f4fe225"
+    },
+    {
+      "path": ".agents/rules/workflow/journey/datalab-harness-rule-progress.md",
+      "sha256": "2a2d2ccb55a88e2912ef5d0c0b653830247b2af498136c921611b5764262fa78"
+    },
+    {
+      "path": ".agents/rules/workflow/journey/datalab-harness-rule-references-and-images.md",
+      "sha256": "3524d0d12bf48578ccf328835d97cea8def101cbb7a81319871d894d35a5bc99"
+    },
+    {
+      "path": ".agents/rules/workflow/journey/datalab-harness-rule-resume.md",
+      "sha256": "60b0231a9b17f4ebc4eddeaec81980dbf3f00e52cd583e3bf8745c35b15afb11"
+    },
+    {
+      "path": ".agents/rules/workflow/journey/datalab-harness-rule-selection.md",
+      "sha256": "d5d5313318168a67b42064088a195e9f2fabb1b875033af5fa99dddc6c94402b"
+    },
+    {
+      "path": ".agents/rules/workflow/journey/datalab-harness-rule-smarteditor-checkpoint.md",
+      "sha256": "9e15498b66ae49ffe2c577db4195cf26a0a3d29b32f9b30d1989bea2fbfb76ba"
+    },
+    {
+      "path": ".agents/rules/workflow/profiles/datalab-harness-rule-blog-recommendation.md",
+      "sha256": "2414efe1b3ad94d2cb8c6b46d01d4bc2660c99e1295f3f55305fcdcbda04ee54"
+    },
+    {
+      "path": ".agents/rules/workflow/profiles/datalab-harness-rule-interview.md",
+      "sha256": "ca6b7a34a33716060c438842d4a9b4e117446e5eb9075e55b6d671114d1cdd2e"
+    },
+    {
+      "path": ".agents/rules/workflow/profiles/datalab-harness-rule-lifecycle.md",
+      "sha256": "f00bf347efd1de2bcf8fe421834d80f2092b5d0068f87195388b1f4c79c0644d"
+    },
+    {
+      "path": ".agents/rules/workflow/profiles/datalab-harness-rule-preset-preview.md",
+      "sha256": "351003440b2815d3bd2d2bd68689b159a373dbad82b13178b4ad39714fb6c02f"
+    },
+    {
+      "path": ".agents/rules/workflow/profiles/datalab-harness-rule-provider-selection.md",
+      "sha256": "ebee474addc5ef513c553157038389ba8d0d3da6d3f23aef2b6022d307baf53a"
+    },
+    {
+      "path": ".agents/rules/workflow/profiles/datalab-harness-rule-resolution.md",
+      "sha256": "9d2555f8e486f4a71ea8cd1b2a1580515b81740e181d1eac89f393972eb95486"
+    },
+    {
+      "path": ".agents/rules/workflow/profiles/datalab-harness-rule-revisions.md",
+      "sha256": "ec2bd1fa59256e9293e3c831da08f2eabe3f1c7c5882da418672a400067e89eb"
+    },
+    {
+      "path": ".agents/rules/workflow/profiles/datalab-harness-rule-storage.md",
+      "sha256": "1d677617e84fed39436b56eea5d8c1b9c7737cc152ab2ea6e14e8a67f2369106"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-capture/SKILL.md",
+      "sha256": "35d5810b11af557f103f0d3804fd20757458bebe9cb9fa195cc9952ba0760b67"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-capture/inspection/css-metadata.json",
+      "sha256": "a9ebf667039483a840cdf058db5eb1e67711aba79271ab949d0633dd05109f8a"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-capture/inspection/inline-css.json",
+      "sha256": "824a3ff8629a29737691ff7d932eee28a662d0dc1e238fd3c826bf1e492994a1"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-capture/inspection/text-styles.json",
+      "sha256": "1f848f92247838881f31516cb69454fc9580dff81e9c34708519f41999c46f54"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-capture/references/evidence.md",
+      "sha256": "337f100c5f7755884a748184a510d136ba8ad76995e8c51eb6073df34a6da23d"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-capture/references/extraction.md",
+      "sha256": "104059de85c233f719d9d404e493a69fead3eae47c078efca000756bbe576579"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-capture/references/rendering.md",
+      "sha256": "d3833f28105e5ebcd3ab2a14cac9fe2d8d0b5992d566ad0c5ffcf6bb99004e5b"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-capture/scripts/render_snapshot.py",
+      "sha256": "b8e4d1e4dce069cc03d23f4c840364c5a9ed1eda2d70d6e5b42c182f289423f9"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-capture/scripts/rendering/assets.py",
+      "sha256": "652643ef495af28da09980e92fe1c335548650be5b2c55ed1e03dd444e85bab2"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-capture/scripts/rendering/browser.py",
+      "sha256": "0c34da53261dc613f2db512738f1d9d8f88bccdcb89091465b160a84e6baf7fc"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-capture/scripts/rendering/document.py",
+      "sha256": "8b28160ed525fd38c9a4faa269ac785e16cb8fa0089f66f1a17085534e244a10"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/SKILL.md",
+      "sha256": "6f3fda1f4dc705d0258a54f535c128997d4cafa4f3ade63fae5199778cdea1a4"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/profile.schema.json",
+      "sha256": "bbfa87598d33d8398017ec80a477c0385f252275848cc3a6aa5bf3c38df5c50b"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/profiles/defaults.json",
+      "sha256": "32a192048eb7351f538efca7623524286a22b0ed4229c150c47ed15003b8ed39"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/profiles/library.schema.json",
+      "sha256": "ff630d732160b3e05b0924ddb307883a10ada8c6f131a170a52a7b4fd32e1433"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/profiles/manuscript/base-layout.json",
+      "sha256": "afbb39f918350f4ab2fc885d735000a2cd658f92b616d45b1622a59f90d02842"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/profiles/manuscript/blocks/block-plan.schema.json",
+      "sha256": "8efe93c73d4f4e2e4eeace63fc604679bc5f66a04c9d9dc20f00dd27cc4a9ffa"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "sha256": "9bf3923feff6ca9095bc6ef7bcf9d3b6956c12bd5f1698b9a2939eed1414b53d"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/profiles/manuscript/composition-plan.schema.json",
+      "sha256": "127e45079281f19ef3a76902124a4985e950b48d145eb060c32134e5df62ceaa"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/profiles/media-preferences.schema.json",
+      "sha256": "19498fdbee3b8a38665994fa34f299cf283df6b44a6b085bf6493e82c6ec896a"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/profiles/media/basic-prompts.json",
+      "sha256": "da0b6808c2f89c626ae39e8a6b52708ab4d7778f217a0e7aa92b8d51111751f3"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/profiles/media/carousel.json",
+      "sha256": "ac5583068001890dce9d25e61f03fe33c061856039e0eb74926bb9350e5bce97"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/profiles/media/catalog.json",
+      "sha256": "07c280a60922ce4f24efa1967ab41b8af514173f320d8a146cb181184a01765a"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/profiles/media/marketing-base.json",
+      "sha256": "ec988bddfde1324fd047c6f74d5042d765360c6613822e59ea8ac80a6f74ee00"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/profiles/media/marketing-short-video.json",
+      "sha256": "279c037f56d479e2c50015ffd204921728f3c190da6baf403bfa98ec62f6bfe5"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/profiles/media/short-video.json",
+      "sha256": "80a4cb9c65d614f243614d2f77e569376e3746a6feef1a60bda9b4a6928b55bc"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/profiles/overrides.schema.json",
+      "sha256": "7840bef619ac2ebc450bb3c5b46f7342baf5b1ea3965301eb9c75913bbedf6b2"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/profiles/resolved.schema.json",
+      "sha256": "c8c8cfb7b10ef98ddab4470c40f1178c14b584f1853cd08812ea3e8118040f6a"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/profiles/selection.schema.json",
+      "sha256": "a926c9525f936dd90be2ac5c1855f835095adb6af16b703dce84be36fa0d1934"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/profiles/workspace-index.schema.json",
+      "sha256": "5361acca471ec95926d9c7de7bb9bd7ae39df921995a55de3d0d361d500afe4a"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-editorial-qa/SKILL.md",
+      "sha256": "8bcc96fdddcbb7ca83acb4c1faa33382ab65ed0e35f473fabc4352606317054f"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-editors/SKILL.md",
+      "sha256": "6962867273e389dcf086c113fecddf770ea5a98aaa3d99bb61cc9576387bd363"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-extension/SKILL.md",
+      "sha256": "bdaf13367401b46cb7576734013530e07e8678af76922aaedf25b6c76b301715"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-extension/references/version-guidance.md",
+      "sha256": "4d259dfc8173847ed985d1082ae8a09db54e6ca3ea37442e85ec35643377cc45"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-extension/references/windows-discovery.md",
+      "sha256": "13dd772c2863b5f867b8a6f6e976ae9914e091ba896fb1b41a9e7c445778127a"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-focus/SKILL.md",
+      "sha256": "9b24f2e1ee1222ac9069da80c87e37a01c475572fa00c1cd6fa777c32315a21c"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-materials/SKILL.md",
+      "sha256": "64200d0a5cb89716273e20b3ee39754e14ffe95f90e03349a268dde90003898d"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-onboard/SKILL.md",
+      "sha256": "a375e9d1b35ba29e35fe0cdbdd7f4aa9b306dfd2ea2705fe189ee662eac03799"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-recovery/SKILL.md",
+      "sha256": "c60679c2cc669eb329a328f3ad606b43fccca343fb6c44034a7af37efc98996f"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-repurpose/SKILL.md",
+      "sha256": "3786907d49bc25b3f6e4ae1b5be353c2304cfca93998893c675b38456a0bca6a"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/SKILL.md",
+      "sha256": "3ad7d1134e7751f954d911d12437ac2ed117cf10faf78ebbec89c5d56b70db7d"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/context/intake-v1.schema.json",
+      "sha256": "d900c10d3b7f7177b7ec43b5a90af0eb17fe95fb9f8b1d8006dc947b27376560"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/context/intake-v2.schema.json",
+      "sha256": "23f2d8f0ea16af828b4319bd91545bbe876c80caca30c0dabf943653e14396eb"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/context/intake.schema.json",
+      "sha256": "170916879c4aaf66b642ea17bf40a391f26375730d58cd123d9fbcfbfe629766"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/context/journey-v1.example.json",
+      "sha256": "70d5f10fd50989567cdf5941f0ed02c4951446a15f18be7cd638281061af2fdc"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/context/journey-v1.schema.json",
+      "sha256": "7b6616269aed94994bc4776fff6586b91d61069ffb1e2e6e0202d440b5fb036d"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/context/journey.example.json",
+      "sha256": "43aa7a67a380f649236fb9ec4f057ad5c8f315b930a6548e77ddef7532ee3c72"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/context/journey.schema.json",
+      "sha256": "a8f0b72521dad9a4e298b86c5d6685f16a4cde720a9bea2d4caa736fcad18a8f"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/context/operations/operation.schema.json",
+      "sha256": "40170a25396bb01c1dd2368dd1724152b0ecfd96145ef4d97459df2e525ee0ae"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/context/operations/readonly-probe.schema.json",
+      "sha256": "b4cfe7a54754cf2e2bf7f698cf4077768e377c2afb53b3413832ec7363ad76d1"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/context/planning/contracts.schema.json",
+      "sha256": "d4047d6b5f073786eca8929234e5bb77ebff18c0f30c3b04246c3fa3dc26d1f7"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/context/planning/media-scenes.schema.json",
+      "sha256": "261d60757fbb7a20190f994774101b9193e4f69fea63f2277920cb28a9a92388"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/context/planning/output.example.json",
+      "sha256": "f3a5fd527b24ff82c4439e4fb60b060e15826123d806b44f21cd18cf881818f8"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/context/planning/output.schema.json",
+      "sha256": "673c64e7dfb4bc8233d5430743c4d8de1e1cffc431538c4e68eff2f701c2fcc7"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/context/planning/plan.example.json",
+      "sha256": "73828af02a577c71ea822174be22b037c8dbaf68c8c172bbd95400e42731bf1e"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/context/planning/plan.schema.json",
+      "sha256": "03f7d2739cc96ce9c26ada6feab77c69055a10f44ba457d5e7f058667cfcaeca"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/context/planning/production.schema.json",
+      "sha256": "a6de428c60eea472dd956441dd49aaad341863f54a75682ad8e983c48b53e162"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/context/schema-registry.json",
+      "sha256": "59e2c42a88815be87aa1b5bc5963747925cd85a2dcfd1f0f20e02a3d20feb7c4"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/context/topic-ledger.schema.json",
+      "sha256": "de9be84539e38df101614a9e774feb90f2da6a6e4f3ef92e23b855e2c25cc807"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/intent.schema.json",
+      "sha256": "a96dd1c8f131737d6174126937c09a580b778e7400b2663f759b43365239c9be"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/run-v1.schema.json",
+      "sha256": "537ea3d6746357668581dedd001a291d99b4e9f9d71b64aa058a81c02a030c95"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/run-v2.schema.json",
+      "sha256": "202618dd0676984489dc04d3c02aeb5817a4988e26c6d6b76cedd3d687e65a55"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/run-v3.schema.json",
+      "sha256": "ac3b63c7fc00cc49634ef69761c84fbb10eb682183d439c6b1ac0befe6549839"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/run-v4.schema.json",
+      "sha256": "b5048c69ccaa4898ab0f5631444d40bd5bc0b9da047dde37110c1868cddde6b0"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-run/run.schema.json",
+      "sha256": "7f033f6ed8a6036cbfecfedc974d0d4d9eebd4cb35e227244ab1d0ec73d74f9a"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-visual-qa/SKILL.md",
+      "sha256": "e40fb6687a3b4c5da07c63fad4ae28f9de242187a565049bb5a81de661fe71c6"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/manifest.json",
+      "sha256": "2df2edc2c27865127ef816f901b858041bd82a3c399d88bedfd957d4d9d5a800"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-choice-key-1.webp",
+      "sha256": "b0ac3ce7612caebcc051d663ae6456e0497b0b26a788cf6ac7c3f9050b78cb99"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-choice-key-2.webp",
+      "sha256": "56c331d3cac756e7392e837b349675f304d5535f8bcc1186217b7ab10299f841"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-collection-index-1.webp",
+      "sha256": "96916e80b133c7329d728f72c41d14712e0662b1db4a1294ab3198cd66eaa972"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-collection-index-2.webp",
+      "sha256": "faf6c901c5f54f640eaf49e9c22854d0998aba3bafa38b2d4c91c8c603f15245"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-comparison-pair-1.webp",
+      "sha256": "3037b8c0cb472b6b081e7bf526828dd536d0b8b26854e0e8ec74c06f0c495c85"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-contact-sheet-1.webp",
+      "sha256": "5c7064207ebe1fdbe728272cf87394a9c30b50fc65f8bdc5498234aaed005daf"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-detail-focus-1.webp",
+      "sha256": "e82e6534ad4992ad0a6cd68684aa4fa6e931ab0f462821a5212efd7d6fc6ffd6"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-editorial-frame-1.webp",
+      "sha256": "fc572cd34edc7754f4a78bf0e617c08eed93c7556d9c61cfd227c2396c59bfe6"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-info-checkpoint-1.webp",
+      "sha256": "11b8cbd3d9cfb291f90f7bbd0c726794780e75868eda767328b17b5e60b6e45a"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-narrative-sequence-1.webp",
+      "sha256": "931f1abf700ee3c92ce8c2c2e83d7f649c2b8c53346246bdc0f82de995c133be"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-narrative-sequence-2.webp",
+      "sha256": "f6b12128e9c6cb444b0f3b2e5a55da10074aed9e2298b16135f7e68508ed27b4"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-panorama-swipe-1.webp",
+      "sha256": "9fab6b4bc5cc93d8226aada5a9b082f1cd0a0c227201a7967eb893d9066a787e"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-panorama-swipe-2.webp",
+      "sha256": "f281aced3005b5144dba64c22ba70467ce7e734b7e63c06cbbbbea90fbd4126c"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-people-story-1.webp",
+      "sha256": "e59b020a8061c96ddfa9303e20ff007853040afa9e4dba53b2c09b0aa4c2ebc7"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-photo-hero-1.webp",
+      "sha256": "a260c299b4dc94b5dccc2f09aac0ed20006137fd684b794270a0166ce0c45f19"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-spatial-locator-1.webp",
+      "sha256": "71ab9a3677781355e2a9bb6779b1845a312bc70871f6c5350cfaf7eaa853b116"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/manifest.json",
+      "sha256": "0d305d417c483e9fcfc6e86b0904036703bd96da48e36e1ff6546d222dce8f6a"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/short-video-r2/assets/short-video-action-step.webm",
+      "sha256": "bf200ff77733128257799842b3b9939c5be5adc967b72e1c7ebee9462d9cf084"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/short-video-r2/assets/short-video-archive-current.webm",
+      "sha256": "dc4b118223ed2b034ef9165e1f73412df7dff0b63f1cd8cbdcb13df6b96733e0"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/short-video-r2/assets/short-video-detail-reveal.webm",
+      "sha256": "fe9a421cf9192f819ff50a895836342fe3d6f6fa6f637700c3f4869345a41b9b"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/short-video-r2/assets/short-video-explain-cutaway.webm",
+      "sha256": "82fbdc04389b32ade22644662019b7d74965e4c0cd9fa1cbed07fd74fc084f72"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/short-video-r2/assets/short-video-immersive-scene.webm",
+      "sha256": "a919aa0531dee31deaf982e6b237044c591f7f21f3ef774ce1cd11e83097ed19"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/short-video-r2/assets/short-video-presenter-context.webm",
+      "sha256": "fe8fbc5be24ded4dc2a4ed6998871073701d49b2e9b38fc919d3aec1ac4a3b8f"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/short-video-r2/assets/short-video-reaction-countercut.webm",
+      "sha256": "818c4554dce3cd269da3a79d073f60fdcb6800fa047b1fbf0c1904f223a31063"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/short-video-r2/assets/short-video-recap-checkpoint.webm",
+      "sha256": "cee18dc4b70427c6b8193ed5bd54e46a0cc54ffc647764e50e6cf65dc53ec7e1"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/short-video-r2/assets/short-video-route-waypoints.webm",
+      "sha256": "1d56bee7d282cf1d1ac2c0808554252d572aa1d7a94e1e073eeed79d5dfe7533"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/short-video-r2/assets/short-video-same-axis-comparison.webm",
+      "sha256": "97de0e36effe4e5104a42d3bc0e4a8f6d20fc9cadbc6be73f53c1036d7230257"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/short-video-r2/assets/short-video-wide-context.webm",
+      "sha256": "a680845badcc28c68393ed6bb1a120b7b33d034a638bc627fbf07b3215b85e10"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples-v2/packs/short-video-r2/manifest.json",
+      "sha256": "e593ac451e06415625346baac9898a74b2a71729e3ef1f1048967c8619bb13a9"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples/carousel-comparison-pair-1.webp",
+      "sha256": "aa53bf53bc30505043d945668cae6dfd12aa6dc4273302a5345f008ab768e086"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples/carousel-comparison-pair-2.webp",
+      "sha256": "f8014a70b616fca5b4707a58b646f4610a8c2942c5f6406463dd8330587921b0"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples/carousel-contact-sheet-1.webp",
+      "sha256": "654fc1a5f81292f1c1eaba45f885be4ca720519c5e5dc683b2de6ede288f0779"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples/carousel-contact-sheet-2.webp",
+      "sha256": "23b25b7d7a76c2d8ace4c8166ced8a32c17a3994d3395ae397fb5056f6b74354"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples/carousel-detail-focus-1.webp",
+      "sha256": "aaea2b0b3f14f3eb28a2cab2baa8a0e7cab6952fb9ec36ed17c06f593d458227"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples/carousel-detail-focus-2.webp",
+      "sha256": "563d99d7c7940018d2eef880652b2107c5c935316e040028dc071ae16fd9aa97"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples/carousel-editorial-frame-1.webp",
+      "sha256": "8268cdc0c0385d27c2f5a185f4a15aea2dfc506d56010dca37eef0ce05be098f"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples/carousel-editorial-frame-2.webp",
+      "sha256": "1e5aaa0262f915eaf49527dc212f70a8b44637f693a197bda8a4bbcb6e0de23e"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples/carousel-info-checkpoint-1.webp",
+      "sha256": "5018af9c485cf88df72e363fcc8080b8927a8932d04f95fac5b105f1f0cb059f"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples/carousel-info-checkpoint-2.webp",
+      "sha256": "0c3f3f0cda71af7159c2d73b8d0e501788a0582ad92b0276c4d606cbdeaaf5f4"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples/carousel-narrative-sequence-1.webp",
+      "sha256": "fd477bf447d365b72236f8e892db9e68d0b1765a65f4d40652438a22c606f340"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples/carousel-narrative-sequence-2.webp",
+      "sha256": "8ce6a0f1db659e8249799f47b2a93a399fb55987053f01bf06bd8d19472d4f11"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples/carousel-people-story-1.webp",
+      "sha256": "99746696c6357140f6b022bb1a278aec03de4ed1ee9a4a6b9c6a31b170f580a6"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples/carousel-people-story-2.webp",
+      "sha256": "5eaefe68369d5275934ebe90047b6c35fd78b9decbb41ac8f33a24fad6c62bb2"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples/carousel-photo-hero-1.webp",
+      "sha256": "15b4b67fbb57a01a59ec0e741d0c196b7f0064e1cc72fa2d96306b9c542ed180"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples/carousel-photo-hero-2.webp",
+      "sha256": "a9be5c287b23e21482b73f674ce13f30b51aa592d9f8aa8242ec6ce0cad1fb7f"
+    },
+    {
+      "path": ".agents/skills/datalab-harness-config/assets/preset-samples/manifest.json",
+      "sha256": "a0472faa82cef3b7f595ebf32e72953ecd455997d8f598151a2309606c237971"
+    },
+    {
+      "path": "scripts/export-marketplace.mjs",
+      "sha256": "aa288a17ddc29749912eefe8804255ef3ff55dcef8345053b09cfa7f6f62c8a3"
+    },
+    {
+      "path": "scripts/preset-samples.mjs",
+      "sha256": "823af8be358a74291dbb952a49b51965e360e39f861d01f4adc6770cab7a7553"
+    },
+    {
+      "path": "scripts/marketplace-inputs.json",
+      "sha256": "f6298724cfbdac41f80906e51a98990c85062410e40967b467f362d5c57b49e7"
+    },
+    {
+      "path": "evals/marketplace-cases.json",
+      "sha256": "df5e936a81eb8b3d10be16b6b6a87f1ee5ced0b793ad59239b533b406b0949c8"
+    },
+    {
+      "path": "evals/journey-unit-cases.json",
+      "sha256": "383c2b92e0eba2d453d325a92e2f7277179021906327225d1723c21d3bd4ce77"
+    },
+    {
+      "path": "scripts/prepare-journey-evals.mjs",
+      "sha256": "036471add7a7df7e4ad6efb92572ee3bfea78bfeee8fc2f82257e28bddc942f7"
+    },
+    {
+      "path": "scripts/summarize-journey-evals.mjs",
+      "sha256": "dc0eaf983f3dcfa1b72b0b0d9d3c284d9fb59e33121dde951a84f154f5de8ddc"
+    },
+    {
+      "path": "evals/journey-unit-acceptance.json",
+      "sha256": "5dbc1b4035db785bdf87effe8a7bdf64794471b43de01d7a247ae2c79b724d9b"
+    },
+    {
+      "path": "evals/journey-conversation-acceptance.json",
+      "sha256": "b5e5f53e2be6860eb4b849ee16d199eff23eebe3e755e8a550576878b3b89bf5"
+    },
+    {
+      "path": "evals/journey-conversation-cases.json",
+      "sha256": "8b2df67f5cf2b92454e71d0da9411b6123dcef7742c77ae856b7693ef6f12584"
+    },
+    {
+      "path": "scripts/summarize-conversation-evals.mjs",
+      "sha256": "e52a2d98cb7670d1025780baa9c845595a8b50ae05a3da8e52f7bf3f86be1e78"
+    },
+    {
+      "path": "evals/journey-conversation-state-acceptance.json",
+      "sha256": "8353e901a2ab051045d58bc7cbd7ff13aef77746a3f726199b14769d7bd767e0"
+    },
+    {
+      "path": "evals/journey-conversation-state-cases.json",
+      "sha256": "99bb419f6b1f9a6a2eead23bca6e2301c145862114876f4a1a5d99516d7e7955"
+    },
+    {
+      "path": "scripts/journey-eval-audit.mjs",
+      "sha256": "8e934cff8e313c30fa339c70f5b849859e928abd396bbeefaa98d7f3f8c04976"
+    },
+    {
+      "path": "evals/journey-conversation-dialogue-acceptance.json",
+      "sha256": "7fc1eaa801f7a065c3381e1085be7fc56d27355fd0807a10e1f29f1456486e62"
+    },
+    {
+      "path": "scripts/summarize-dialogue-evals.mjs",
+      "sha256": "32fd460e7bb397ca83968cfdf63fdd79e0a90e48774104d95b871d4c3cce9112"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "b0061d80f6dccee943090db15c8f10c02a24f79c198edcf9bd245b40c6d80884"
+    },
+    {
+      "path": "evals/installation-acceptance.json",
+      "sha256": "30582e2b833e513f4efc67a57511e2f878b230972ab4bf7574c25cb41b3aef15"
+    },
+    {
+      "path": "evals/native-acceptance.json",
+      "sha256": "f075bea2858866c5c65acc7e14b7406591ce8db1d6483bab237465acd8f7f7cb"
+    },
+    {
+      "path": "evals/media-acceptance.json",
+      "sha256": "eace9f6c0d3b75cd500353cbc7d583c87bfb1b16cf2de4b379c84ad15a7e9943"
+    },
+    {
+      "path": "scripts/render-editor-eval-report.mjs",
+      "sha256": "166d38c454f6aeb1fad1e0ca2a834e5e738c4dc30cdd425da18a99276342f9ac"
+    },
+    {
+      "path": "scripts/manuscript-resource-selections.json",
+      "sha256": "2f332073d434ebb5a29ef3311b2163be02485f6531e5005f57e4cf01c4397b62"
+    },
+    {
+      "path": "scripts/validation/manuscript-catalog.mjs",
+      "sha256": "504ef4158904a9ee6abd7cd2efacdb6420c720b730ab883341f214c3ec1bf0ce"
+    },
+    {
+      "path": "evals/test_preset_consolidation.py",
+      "sha256": "1479ad35c0bef0418509f37b92a9620bbcc4d10d9cbd6f9b3d65dbc4e3c8ea4b"
+    },
+    {
+      "path": "evals/preset-consolidation-baseline.json",
+      "sha256": "32926e862a77f69ac3628daf8d88242324847be3476490b2ab8e2c962ccac30a"
+    },
+    {
+      "path": "evals/editor-acceptance-ledger.json",
+      "sha256": "e874f80787c1dcb74287edf137eba0b437d424907c8cad1de378f59426e4919f"
+    },
+    {
+      "path": "evals/editor-behavior-acceptance.json",
+      "sha256": "192fd017a2b43e57a56831257a23155de0ea6aefd25e34f8c6682fe36cdcc5a8"
+    },
+    {
+      "path": "evals/editor-targeted-acceptance.json",
+      "sha256": "344c97c8358cfab1a6d0f251e773709025d63284415ea191e8cd61bd4caa1157"
+    },
+    {
+      "path": "evals/editor-behavior-cases.json",
+      "sha256": "5ffa51bfe8df342530f5bc1a95b645e399224fdb228d8415a7d5c869db3f0bc7"
+    },
+    {
+      "path": "evals/editor-native-template-cases.json",
+      "sha256": "efd21cdb2aaa843934900038dbcf73684428545671ef8e9873308b5f69108bb8"
+    },
+    {
+      "path": "evals/editor-behavior-adjudications.json",
+      "sha256": "d073de1635ecf7794fff9dc066e634473a90e4bce8788630d90668ed20ff2ae5"
+    },
+    {
+      "path": "evals/editor-delivery-adjudications.json",
+      "sha256": "96aae8ba3f074688e03591f5f448599a26ebc677f74a922f255f8d577e3e4ffc"
+    },
+    {
+      "path": "evals/editor-export-adjudications.json",
+      "sha256": "599135849154cfa4e320e6ebc6115a8f486bd01190766b7210b422fd7e9c01b7"
+    },
+    {
+      "path": "evals/editor-timeline-adjudications.json",
+      "sha256": "30e38a842a35de2af78a3446e282a6684f53b205c5006b145eb68df9606772d6"
+    },
+    {
+      "path": "evals/editor-text-adjudications.json",
+      "sha256": "5c245b4b7dabe8043a50ef941c5fe660753ebbb90edc24d556a87cfb3c8702a7"
+    },
+    {
+      "path": "evals/editor-native-acceptance.json",
+      "sha256": "dfbe8222b6f7a82970b65f10684647c6abca5c5bd7a185e005d41b1832c13d6f"
+    },
+    {
+      "path": "evals/editor-native-coverage.json",
+      "sha256": "0739749bbe40db282150ca118bc25caebda9a46f743ddec72adbb066e35cf5e0"
+    }
+  ],
+  "files": [
+    {
+      "path": "references/agents/catalog.json",
+      "bytes": 1055,
+      "sha256": "f6f7a5d7bc2c2237087c3080b552637a984bb43302a8432cd1338866512a92b8"
+    },
+    {
+      "path": "references/agents/control/datalab-harness-agent-controller.md",
+      "bytes": 4478,
+      "sha256": "9d4e56496a8c43b1f6a531fdb9d0c1207b722de6ee88f6a665b080a09acbffae"
+    },
+    {
+      "path": "references/agents/editors/datalab-harness-agent-photo-editor.md",
+      "bytes": 1308,
+      "sha256": "cef42d47bef983ad5df52afea167c81f0145655d31d99e2d807cbe87d737113f"
+    },
+    {
+      "path": "references/agents/editors/datalab-harness-agent-smarteditor.md",
+      "bytes": 3400,
+      "sha256": "f10e6e468c213ef830a4720ae1e44c461bbbe29c0cbecad9520d5f0a2e39c498"
+    },
+    {
+      "path": "references/agents/editors/datalab-harness-agent-video-editor.md",
+      "bytes": 1360,
+      "sha256": "b5fed6757286c59c7f01b6c7588041ea6f269a0f0dfa855276a55c51a4406da1"
+    },
+    {
+      "path": "references/agents/review/datalab-harness-agent-reviewer.md",
+      "bytes": 4812,
+      "sha256": "d8318778203eaac10f328a353f3d96486ee3aa71ce58cf8381a99d5db7470ad0"
+    },
+    {
+      "path": "references/agents/setup/datalab-harness-agent-setup-helper.md",
+      "bytes": 1748,
+      "sha256": "9b410954e97faa992e6e2694dd49803e56606d852f7aeb014a84b775ce723a51"
+    },
+    {
+      "path": "references/agents/writing/datalab-harness-agent-writer.md",
+      "bytes": 3037,
+      "sha256": "9c4959e3e3c99c4c29c2a55ea4a1853fea544e61b2ce87f2d40c366e4b2ec254"
+    },
+    {
+      "path": "references/rules/datalab-harness-rule-safety.md",
+      "bytes": 2947,
+      "sha256": "896d84e394517bdb23b980afda830f6d5066bf9130a971054585d515d705f3c0"
+    },
+    {
+      "path": "references/rules/editorial/datalab-harness-rule-home-feed.md",
+      "bytes": 1087,
+      "sha256": "62f6fd1bda35e45767c11405ffa11f799f6203724df7c564b74014dd46e33acf"
+    },
+    {
+      "path": "references/rules/editorial/datalab-harness-rule-manuscript-layout.md",
+      "bytes": 8999,
+      "sha256": "1fb082f60e6b01bf1314eb7134bea5c9af9158009697d823ce03a1ebabbd9e0c"
+    },
+    {
+      "path": "references/rules/editorial/datalab-harness-rule-voice.md",
+      "bytes": 2624,
+      "sha256": "98888234378cb5cf36ba6a0bb3572eaf0e3263c6a0029ad0fd7529b7101bccad"
+    },
+    {
+      "path": "references/rules/editorial/layout/datalab-harness-rule-blocks.md",
+      "bytes": 7606,
+      "sha256": "73e6994f9637aac11a67228d34d09a554cc5bdfa4faed919474e9619c5e350ee"
+    },
+    {
+      "path": "references/rules/editorial/layout/datalab-harness-rule-expanded-compositions.md",
+      "bytes": 4816,
+      "sha256": "2302881cbf1a4e8a77d86c9d8092ad166a82d9db0d754da303c65f8ccded1afb"
+    },
+    {
+      "path": "references/rules/editorial/layout/datalab-harness-rule-preset-contract.md",
+      "bytes": 8912,
+      "sha256": "637e80659813eb59b62e3ff3ba20112656d1bd577de18fa6ff95f8fd149370ff"
+    },
+    {
+      "path": "references/rules/editorial/layout/datalab-harness-rule-preset-selection.md",
+      "bytes": 5625,
+      "sha256": "b6cf8aee483bfd4230285fd0e6a4d79958511ac983eb6e46514ec70cd4fa52c3"
+    },
+    {
+      "path": "references/rules/editorial/layout/datalab-harness-rule-record-rendering.md",
+      "bytes": 3135,
+      "sha256": "4da62acd3f6991f80189fd40220b6a5aaf396b212854e7acdc1ba399e82cad22"
+    },
+    {
+      "path": "references/rules/maintenance/datalab-harness-rule-acceptance-scope.md",
+      "bytes": 3212,
+      "sha256": "0670ed7a13b17e4b9c0078bfe06e806c637d0d33ad85e82efa55d5bb8cb1b355"
+    },
+    {
+      "path": "references/rules/media/datalab-harness-rule-composition.md",
+      "bytes": 4967,
+      "sha256": "971acca9226a99c25f365da07292376270f3c0f6cae0e2a75e48fad09504fc90"
+    },
+    {
+      "path": "references/rules/media/datalab-harness-rule-editors.md",
+      "bytes": 4010,
+      "sha256": "7e217a8c94f0e63b7d5517fda47cce9aa17da7bd5f100d1c3198032d8ee7793a"
+    },
+    {
+      "path": "references/rules/media/datalab-harness-rule-narration.md",
+      "bytes": 6857,
+      "sha256": "94447a2ea3035b9e2938931e0a29ec3107b015ed2183e4921a228cdc749f9a79"
+    },
+    {
+      "path": "references/rules/media/datalab-harness-rule-presets.md",
+      "bytes": 7060,
+      "sha256": "8cf1a65d05a17c5ac4424badd3c99f11e1e3eb9359dd9a6cebefe222747e11aa"
+    },
+    {
+      "path": "references/rules/media/datalab-harness-rule-qa.md",
+      "bytes": 5566,
+      "sha256": "fe0289ff120964bd165c6113720d59a1c1045f611798e2c58c07b9a14520af66"
+    },
+    {
+      "path": "references/rules/media/datalab-harness-rule-scene-presets.md",
+      "bytes": 12424,
+      "sha256": "f60e90fb05057c82df3382d1165c05b91a63ae40862fd06da4341ff1bb23e180"
+    },
+    {
+      "path": "references/rules/media/jobs/datalab-harness-rule-accepted-job-lifecycle.md",
+      "bytes": 2342,
+      "sha256": "34a1b20fff89e7010f314f3eda8a27a322cff1b03bc683ff101de7d70a4bd081"
+    },
+    {
+      "path": "references/rules/media/photo/datalab-harness-rule-photo-advanced.md",
+      "bytes": 8290,
+      "sha256": "0a81db6bf39350da040691858a1bc8835ea7799461acbfa27540447fc4bb1f1c"
+    },
+    {
+      "path": "references/rules/media/video/datalab-harness-rule-video-advanced.md",
+      "bytes": 11277,
+      "sha256": "99902e3f586849bef0176b74f255b1b48f6990b7dcd1f33517b2f949ff25c0c2"
+    },
+    {
+      "path": "references/rules/tools/datalab-harness-rule-discovery.md",
+      "bytes": 6441,
+      "sha256": "663ce18c85d6f91b53e22fe283b0001f64b3427368bfd486ab1f5cb6e23c290e"
+    },
+    {
+      "path": "references/rules/tools/datalab-harness-rule-mcp-installation.md",
+      "bytes": 6774,
+      "sha256": "ad694277f0025b57eab303a712da94604f395379a44ddfbb28e01b2b627fdeec"
+    },
+    {
+      "path": "references/rules/tools/datalab-harness-rule-media-installation.md",
+      "bytes": 5894,
+      "sha256": "d4f6cc98450742c4ac057b72a05fbceceed4caae5b2bf9c8684a585397d8d715"
+    },
+    {
+      "path": "references/rules/tools/editors/datalab-harness-rule-capture-diagnosis.md",
+      "bytes": 5092,
+      "sha256": "fb577a0a4ff286c9772b7eff12173f57a5df1ddaa577b618ff135e0899df1f93"
+    },
+    {
+      "path": "references/rules/tools/editors/datalab-harness-rule-editor-tools.md",
+      "bytes": 2685,
+      "sha256": "195a9d629e850de3e6d3511c93ddf87a13b5b563e559495502b1adaec2f68396"
+    },
+    {
+      "path": "references/rules/tools/editors/datalab-harness-rule-effective-typography.md",
+      "bytes": 5655,
+      "sha256": "08f4014a3dc9976ae46f8fd744635bcdb52604da91868650f49ce82ae4417b2f"
+    },
+    {
+      "path": "references/rules/tools/editors/datalab-harness-rule-focus-before-control.md",
+      "bytes": 1532,
+      "sha256": "8f4bf86dfa689fd7e51cf1c506f9ab6a16b3bdcf09db39a2122f17444afb0739"
+    },
+    {
+      "path": "references/rules/tools/editors/datalab-harness-rule-restore-popup.md",
+      "bytes": 3870,
+      "sha256": "fe7aac253d1fb163ed88dd157b21cf74162b9ebfe3213fde2555dbd7202b14b4"
+    },
+    {
+      "path": "references/rules/tools/editors/datalab-harness-rule-usage-discipline.md",
+      "bytes": 8613,
+      "sha256": "002271745609a6cb0ac07c20def4c2e58febea650945b20c9fd01c9a4b9714f3"
+    },
+    {
+      "path": "references/rules/tools/production/datalab-harness-rule-production-tools.md",
+      "bytes": 2912,
+      "sha256": "136d764c36d9911d234f9e4535085c2c7534b8a8a58acb4c2643c07f75329eb5"
+    },
+    {
+      "path": "references/rules/tools/research/datalab-harness-rule-research-tools.md",
+      "bytes": 3507,
+      "sha256": "802fb5419c3c15a297df950249543a4b266bf3007bd5a5e231086af8450ed59b"
+    },
+    {
+      "path": "references/rules/tools/restricted/datalab-harness-rule-restricted-tools.md",
+      "bytes": 1396,
+      "sha256": "8f65e6ca6fc2748a83b7f3819b881f4745864805cc9e340e25743133027b82bb"
+    },
+    {
+      "path": "references/rules/workflow/datalab-harness-rule-configuration.md",
+      "bytes": 3558,
+      "sha256": "31ae8e32226b50a5bdb39f2feecb1dfa79859fcbe1be749e89b7609d503a2aa3"
+    },
+    {
+      "path": "references/rules/workflow/datalab-harness-rule-journal.md",
+      "bytes": 10176,
+      "sha256": "6925b4d966e4c259d476ebf3a473f4a665775e0ecf3721687b51e2486f9536ab"
+    },
+    {
+      "path": "references/rules/workflow/datalab-harness-rule-preflight.md",
+      "bytes": 4847,
+      "sha256": "eeb9d77c833a376d66a75bbe301c0b157da245c5bedd78a3559f07ccc4d81341"
+    },
+    {
+      "path": "references/rules/workflow/datalab-harness-rule-research.md",
+      "bytes": 2337,
+      "sha256": "3a72004df83b0d058ff4a1da631e878e41816ec227eb07ea04ac5304da616e2a"
+    },
+    {
+      "path": "references/rules/workflow/datalab-harness-rule-setup.md",
+      "bytes": 6837,
+      "sha256": "21090f424c397433ca3fac5eeff0243980e36eba1e17bda01a601d689d81a927"
+    },
+    {
+      "path": "references/rules/workflow/journey/datalab-harness-rule-completion.md",
+      "bytes": 4267,
+      "sha256": "e639f8c43156c8b67f1adbf36c49a0c98f668ca67d4883e966415c9bbda43136"
+    },
+    {
+      "path": "references/rules/workflow/journey/datalab-harness-rule-context-boundary.md",
+      "bytes": 1751,
+      "sha256": "80dbca64c766f8aa72f4ca8a19bf2062c998026b2fc5c3e4b3c0a2261cf32bff"
+    },
+    {
+      "path": "references/rules/workflow/journey/datalab-harness-rule-contracts.md",
+      "bytes": 4811,
+      "sha256": "1a86e94fa6ec9c50583d59639d8b112bea0cb25e3825d22c7a43bd1e54150efa"
+    },
+    {
+      "path": "references/rules/workflow/journey/datalab-harness-rule-conversation-state.md",
+      "bytes": 5087,
+      "sha256": "6908c5b73bbc35d705d85c12d6802ee7d36a3c742042381a5695a406ab7932c2"
+    },
+    {
+      "path": "references/rules/workflow/journey/datalab-harness-rule-coverage.md",
+      "bytes": 7401,
+      "sha256": "950e9f38d09366ef4415ab3dc5eea9bcff1b4a0c8c62fbf80bd0dac766ad43c5"
+    },
+    {
+      "path": "references/rules/workflow/journey/datalab-harness-rule-delivery.md",
+      "bytes": 4267,
+      "sha256": "f0942544bf5bd040fee54267b4f7e286bd7ce5c3e008682dbc02fb794d1b68d8"
+    },
+    {
+      "path": "references/rules/workflow/journey/datalab-harness-rule-entry.md",
+      "bytes": 4226,
+      "sha256": "aa66d475703220f025d118776b650f948fc48c11a2ce06b2434da6a640e9f59e"
+    },
+    {
+      "path": "references/rules/workflow/journey/datalab-harness-rule-host-checks.md",
+      "bytes": 3269,
+      "sha256": "29fb564746769f098d8b6de7809e0bd7935adf9526a7de44a5b80cebd5537e78"
+    },
+    {
+      "path": "references/rules/workflow/journey/datalab-harness-rule-intake.md",
+      "bytes": 10813,
+      "sha256": "9314f1defa2346e3baa95a335a54153bd65f7e1249a8bd390eb96fa282545029"
+    },
+    {
+      "path": "references/rules/workflow/journey/datalab-harness-rule-production-contract.md",
+      "bytes": 7000,
+      "sha256": "5a596cdade6429f0dca2954aa91369702d2979fb195bfa8ec0d1263661ab04ed"
+    },
+    {
+      "path": "references/rules/workflow/journey/datalab-harness-rule-progress.md",
+      "bytes": 5281,
+      "sha256": "45102df69d81400c9f5831c1126567623b2a3b95da11f1570f1131d831e42e43"
+    },
+    {
+      "path": "references/rules/workflow/journey/datalab-harness-rule-references-and-images.md",
+      "bytes": 7292,
+      "sha256": "014b5c85bb06ec0c7cccc77c49f7765894027e9b4124071aee40f49dbc62d429"
+    },
+    {
+      "path": "references/rules/workflow/journey/datalab-harness-rule-resume.md",
+      "bytes": 6747,
+      "sha256": "1ec7de04afcafd701833db61fe0528036cbd2eea7ef6c7e8319966e2e3649518"
+    },
+    {
+      "path": "references/rules/workflow/journey/datalab-harness-rule-selection.md",
+      "bytes": 3891,
+      "sha256": "6d35102d47fd7de4532bb3cdcb3d198e9f0c06fc05db562cfb77a3e3fb02e6e2"
+    },
+    {
+      "path": "references/rules/workflow/journey/datalab-harness-rule-smarteditor-checkpoint.md",
+      "bytes": 5591,
+      "sha256": "a8dfb4b514606f42a0ead3487eaa7a174be0dcb0b6ec6cb9a55483c3adf8e083"
+    },
+    {
+      "path": "references/rules/workflow/profiles/datalab-harness-rule-blog-recommendation.md",
+      "bytes": 4999,
+      "sha256": "214de60f44c017d9a5df6651077b0ff4e2b824bbb11c568928dadbb16168367c"
+    },
+    {
+      "path": "references/rules/workflow/profiles/datalab-harness-rule-interview.md",
+      "bytes": 12462,
+      "sha256": "bd59f2774864cd45c9b1356e3eba7e2f819b7315d07287c06d5c0c8859dc66d9"
+    },
+    {
+      "path": "references/rules/workflow/profiles/datalab-harness-rule-lifecycle.md",
+      "bytes": 5254,
+      "sha256": "9fce995564d61e3a4fab6bef16c4cd396191c351f7c5524bbcb16d02c7c97a35"
+    },
+    {
+      "path": "references/rules/workflow/profiles/datalab-harness-rule-preset-preview.md",
+      "bytes": 8803,
+      "sha256": "4536794362a77c178db4a6f48b4dcc77ca2dfdd078a1a122ac0b1e4708b1e28c"
+    },
+    {
+      "path": "references/rules/workflow/profiles/datalab-harness-rule-provider-selection.md",
+      "bytes": 9033,
+      "sha256": "2bf1db2a7e9ccb561bccb4b37fbe8973823ab75e62753aa9d9e3b139a4c5f473"
+    },
+    {
+      "path": "references/rules/workflow/profiles/datalab-harness-rule-resolution.md",
+      "bytes": 7911,
+      "sha256": "5cd0d0d37ae7f5f62336297375ce6c078e5da5cee1e5ed94e5293390ed5abf07"
+    },
+    {
+      "path": "references/rules/workflow/profiles/datalab-harness-rule-revisions.md",
+      "bytes": 3865,
+      "sha256": "6c083558dbc8da38c66dcff888dabd214c50ed874f990a0f834a417711a1d898"
+    },
+    {
+      "path": "references/rules/workflow/profiles/datalab-harness-rule-storage.md",
+      "bytes": 5463,
+      "sha256": "478b2590cf7694dbcdc76ae798d8e20f2d43b900127636dc9b4a49589fdb6102"
+    },
+    {
+      "path": "references/modules/datalab-harness-capture.md",
+      "bytes": 4070,
+      "sha256": "cea119273120118d0381a0ba84513472615ed844d78b4d470bd03045255e0de2"
+    },
+    {
+      "path": "references/skills/datalab-harness-capture/inspection/css-metadata.json",
+      "bytes": 2984,
+      "sha256": "a9ebf667039483a840cdf058db5eb1e67711aba79271ab949d0633dd05109f8a"
+    },
+    {
+      "path": "references/skills/datalab-harness-capture/inspection/inline-css.json",
+      "bytes": 772,
+      "sha256": "824a3ff8629a29737691ff7d932eee28a662d0dc1e238fd3c826bf1e492994a1"
+    },
+    {
+      "path": "references/skills/datalab-harness-capture/inspection/text-styles.json",
+      "bytes": 1239,
+      "sha256": "1f848f92247838881f31516cb69454fc9580dff81e9c34708519f41999c46f54"
+    },
+    {
+      "path": "references/skills/datalab-harness-capture/references/evidence.md",
+      "bytes": 1905,
+      "sha256": "d8860b9f6f0d7f605c30debc1836b369315eb42d2f97a62926bdf7fc47555a48"
+    },
+    {
+      "path": "references/skills/datalab-harness-capture/references/extraction.md",
+      "bytes": 4743,
+      "sha256": "d6b616237d5bf203bbdad17c70e4aa4b90a91bfa28dd0cce43b6e704e0023d18"
+    },
+    {
+      "path": "references/skills/datalab-harness-capture/references/rendering.md",
+      "bytes": 4240,
+      "sha256": "d3833f28105e5ebcd3ab2a14cac9fe2d8d0b5992d566ad0c5ffcf6bb99004e5b"
+    },
+    {
+      "path": "scripts/render_snapshot.py",
+      "bytes": 9566,
+      "sha256": "b8e4d1e4dce069cc03d23f4c840364c5a9ed1eda2d70d6e5b42c182f289423f9"
+    },
+    {
+      "path": "scripts/rendering/assets.py",
+      "bytes": 6772,
+      "sha256": "652643ef495af28da09980e92fe1c335548650be5b2c55ed1e03dd444e85bab2"
+    },
+    {
+      "path": "scripts/rendering/browser.py",
+      "bytes": 3102,
+      "sha256": "0c34da53261dc613f2db512738f1d9d8f88bccdcb89091465b160a84e6baf7fc"
+    },
+    {
+      "path": "scripts/rendering/document.py",
+      "bytes": 6848,
+      "sha256": "8b28160ed525fd38c9a4faa269ac785e16cb8fa0089f66f1a17085534e244a10"
+    },
+    {
+      "path": "references/modules/datalab-harness-config.md",
+      "bytes": 10472,
+      "sha256": "b3eef01b83816719a07775da9543e36641b77328f3063fe71657372245a51b1f"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/profile.schema.json",
+      "bytes": 5938,
+      "sha256": "bbfa87598d33d8398017ec80a477c0385f252275848cc3a6aa5bf3c38df5c50b"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/profiles/defaults.json",
+      "bytes": 2298,
+      "sha256": "32a192048eb7351f538efca7623524286a22b0ed4229c150c47ed15003b8ed39"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/profiles/library.schema.json",
+      "bytes": 1292,
+      "sha256": "ff630d732160b3e05b0924ddb307883a10ada8c6f131a170a52a7b4fd32e1433"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/base-layout.json",
+      "bytes": 867,
+      "sha256": "afbb39f918350f4ab2fc885d735000a2cd658f92b616d45b1622a59f90d02842"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/blocks/block-plan.schema.json",
+      "bytes": 11954,
+      "sha256": "8efe93c73d4f4e2e4eeace63fc604679bc5f66a04c9d9dc20f00dd27cc4a9ffa"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "bytes": 67130,
+      "sha256": "9bf3923feff6ca9095bc6ef7bcf9d3b6956c12bd5f1698b9a2939eed1414b53d"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/composition-plan.schema.json",
+      "bytes": 4550,
+      "sha256": "127e45079281f19ef3a76902124a4985e950b48d145eb060c32134e5df62ceaa"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/profiles/media-preferences.schema.json",
+      "bytes": 11260,
+      "sha256": "19498fdbee3b8a38665994fa34f299cf283df6b44a6b085bf6493e82c6ec896a"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/profiles/media/basic-prompts.json",
+      "bytes": 4896,
+      "sha256": "da0b6808c2f89c626ae39e8a6b52708ab4d7778f217a0e7aa92b8d51111751f3"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/profiles/media/carousel.json",
+      "bytes": 11765,
+      "sha256": "ac5583068001890dce9d25e61f03fe33c061856039e0eb74926bb9350e5bce97"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/profiles/media/catalog.json",
+      "bytes": 4996,
+      "sha256": "07c280a60922ce4f24efa1967ab41b8af514173f320d8a146cb181184a01765a"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/profiles/media/marketing-base.json",
+      "bytes": 11024,
+      "sha256": "ec988bddfde1324fd047c6f74d5042d765360c6613822e59ea8ac80a6f74ee00"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/profiles/media/marketing-short-video.json",
+      "bytes": 11870,
+      "sha256": "279c037f56d479e2c50015ffd204921728f3c190da6baf403bfa98ec62f6bfe5"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/profiles/media/short-video.json",
+      "bytes": 11606,
+      "sha256": "80a4cb9c65d614f243614d2f77e569376e3746a6feef1a60bda9b4a6928b55bc"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/profiles/overrides.schema.json",
+      "bytes": 6074,
+      "sha256": "7840bef619ac2ebc450bb3c5b46f7342baf5b1ea3965301eb9c75913bbedf6b2"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/profiles/resolved.schema.json",
+      "bytes": 8442,
+      "sha256": "c8c8cfb7b10ef98ddab4470c40f1178c14b584f1853cd08812ea3e8118040f6a"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/profiles/selection.schema.json",
+      "bytes": 1148,
+      "sha256": "a926c9525f936dd90be2ac5c1855f835095adb6af16b703dce84be36fa0d1934"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/profiles/workspace-index.schema.json",
+      "bytes": 1813,
+      "sha256": "5361acca471ec95926d9c7de7bb9bd7ae39df921995a55de3d0d361d500afe4a"
+    },
+    {
+      "path": "references/modules/datalab-harness-editorial-qa.md",
+      "bytes": 9006,
+      "sha256": "dd02118e46f1c34a33f1eedba4550a9a69378138e89b549bae6f9ee335c390e8"
+    },
+    {
+      "path": "references/modules/datalab-harness-editors.md",
+      "bytes": 13974,
+      "sha256": "a09144863a23b42089c3f1ba4cb95784a3ec406221d0f8d230575926bbf84173"
+    },
+    {
+      "path": "references/modules/datalab-harness-extension.md",
+      "bytes": 5663,
+      "sha256": "dcdb00b6f66586d00fa6d104e218f8782d10df97a9f47b85e5d98b5877fcfb81"
+    },
+    {
+      "path": "references/skills/datalab-harness-extension/references/version-guidance.md",
+      "bytes": 3830,
+      "sha256": "4d259dfc8173847ed985d1082ae8a09db54e6ca3ea37442e85ec35643377cc45"
+    },
+    {
+      "path": "references/skills/datalab-harness-extension/references/windows-discovery.md",
+      "bytes": 6300,
+      "sha256": "cebe8fa4d4ab571417f28eaf3d3a10aafab12dd1563f6f4220a86abfdb6e9299"
+    },
+    {
+      "path": "references/modules/datalab-harness-focus.md",
+      "bytes": 3171,
+      "sha256": "0ec1b0f033faabbc965c5b7c8660c187917483fbc151feb785a926434c86bdf2"
+    },
+    {
+      "path": "references/modules/datalab-harness-materials.md",
+      "bytes": 5667,
+      "sha256": "619407c2b92055c661fccf3e6bbf09c8aae826d4cc67727649c3739f050e60fe"
+    },
+    {
+      "path": "references/modules/datalab-harness-onboard.md",
+      "bytes": 13862,
+      "sha256": "1fd57f9a9f2cd7505f46365932acb2b1352c5a45b8db4122aa13e38c6de33293"
+    },
+    {
+      "path": "references/modules/datalab-harness-recovery.md",
+      "bytes": 10073,
+      "sha256": "3caf0d00f9d29cd7cd644ee056d4a9898b3e41a88d44ef2831d5195d532482ab"
+    },
+    {
+      "path": "references/modules/datalab-harness-repurpose.md",
+      "bytes": 8561,
+      "sha256": "645914578e86c5c5162b6e757cd1520508b0edd9ba47b2eec5a7e9e45548d2b1"
+    },
+    {
+      "path": "references/modules/datalab-harness-run.md",
+      "bytes": 14448,
+      "sha256": "85c13111c8111c78b93b10ff053b28db488b7e62f6caffbca36c3150c3033546"
+    },
+    {
+      "path": "references/skills/datalab-harness-run/context/intake-v1.schema.json",
+      "bytes": 5933,
+      "sha256": "d900c10d3b7f7177b7ec43b5a90af0eb17fe95fb9f8b1d8006dc947b27376560"
+    },
+    {
+      "path": "references/skills/datalab-harness-run/context/intake-v2.schema.json",
+      "bytes": 5941,
+      "sha256": "23f2d8f0ea16af828b4319bd91545bbe876c80caca30c0dabf943653e14396eb"
+    },
+    {
+      "path": "references/skills/datalab-harness-run/context/intake.schema.json",
+      "bytes": 2906,
+      "sha256": "170916879c4aaf66b642ea17bf40a391f26375730d58cd123d9fbcfbfe629766"
+    },
+    {
+      "path": "references/skills/datalab-harness-run/context/journey-v1.example.json",
+      "bytes": 1220,
+      "sha256": "70d5f10fd50989567cdf5941f0ed02c4951446a15f18be7cd638281061af2fdc"
+    },
+    {
+      "path": "references/skills/datalab-harness-run/context/journey-v1.schema.json",
+      "bytes": 11716,
+      "sha256": "7b6616269aed94994bc4776fff6586b91d61069ffb1e2e6e0202d440b5fb036d"
+    },
+    {
+      "path": "references/skills/datalab-harness-run/context/journey.example.json",
+      "bytes": 1267,
+      "sha256": "43aa7a67a380f649236fb9ec4f057ad5c8f315b930a6548e77ddef7532ee3c72"
+    },
+    {
+      "path": "references/skills/datalab-harness-run/context/journey.schema.json",
+      "bytes": 10860,
+      "sha256": "a8f0b72521dad9a4e298b86c5d6685f16a4cde720a9bea2d4caa736fcad18a8f"
+    },
+    {
+      "path": "references/skills/datalab-harness-run/context/operations/operation.schema.json",
+      "bytes": 2486,
+      "sha256": "40170a25396bb01c1dd2368dd1724152b0ecfd96145ef4d97459df2e525ee0ae"
+    },
+    {
+      "path": "references/skills/datalab-harness-run/context/operations/readonly-probe.schema.json",
+      "bytes": 1770,
+      "sha256": "b4cfe7a54754cf2e2bf7f698cf4077768e377c2afb53b3413832ec7363ad76d1"
+    },
+    {
+      "path": "references/skills/datalab-harness-run/context/planning/contracts.schema.json",
+      "bytes": 769,
+      "sha256": "d4047d6b5f073786eca8929234e5bb77ebff18c0f30c3b04246c3fa3dc26d1f7"
+    },
+    {
+      "path": "references/skills/datalab-harness-run/context/planning/media-scenes.schema.json",
+      "bytes": 5148,
+      "sha256": "261d60757fbb7a20190f994774101b9193e4f69fea63f2277920cb28a9a92388"
+    },
+    {
+      "path": "references/skills/datalab-harness-run/context/planning/output.example.json",
+      "bytes": 1313,
+      "sha256": "f3a5fd527b24ff82c4439e4fb60b060e15826123d806b44f21cd18cf881818f8"
+    },
+    {
+      "path": "references/skills/datalab-harness-run/context/planning/output.schema.json",
+      "bytes": 11181,
+      "sha256": "673c64e7dfb4bc8233d5430743c4d8de1e1cffc431538c4e68eff2f701c2fcc7"
+    },
+    {
+      "path": "references/skills/datalab-harness-run/context/planning/plan.example.json",
+      "bytes": 357,
+      "sha256": "73828af02a577c71ea822174be22b037c8dbaf68c8c172bbd95400e42731bf1e"
+    },
+    {
+      "path": "references/skills/datalab-harness-run/context/planning/plan.schema.json",
+      "bytes": 3583,
+      "sha256": "03f7d2739cc96ce9c26ada6feab77c69055a10f44ba457d5e7f058667cfcaeca"
+    },
+    {
+      "path": "references/skills/datalab-harness-run/context/planning/production.schema.json",
+      "bytes": 5615,
+      "sha256": "a6de428c60eea472dd956441dd49aaad341863f54a75682ad8e983c48b53e162"
+    },
+    {
+      "path": "references/skills/datalab-harness-run/context/schema-registry.json",
+      "bytes": 2193,
+      "sha256": "58ed4e8d7a1633938d37d1d8e0468bd60b8592b4918900b1510af756146b0ca5"
+    },
+    {
+      "path": "references/skills/datalab-harness-run/context/topic-ledger.schema.json",
+      "bytes": 1026,
+      "sha256": "de9be84539e38df101614a9e774feb90f2da6a6e4f3ef92e23b855e2c25cc807"
+    },
+    {
+      "path": "references/skills/datalab-harness-run/intent.schema.json",
+      "bytes": 868,
+      "sha256": "a96dd1c8f131737d6174126937c09a580b778e7400b2663f759b43365239c9be"
+    },
+    {
+      "path": "references/skills/datalab-harness-run/run-v1.schema.json",
+      "bytes": 1726,
+      "sha256": "537ea3d6746357668581dedd001a291d99b4e9f9d71b64aa058a81c02a030c95"
+    },
+    {
+      "path": "references/skills/datalab-harness-run/run-v2.schema.json",
+      "bytes": 3745,
+      "sha256": "202618dd0676984489dc04d3c02aeb5817a4988e26c6d6b76cedd3d687e65a55"
+    },
+    {
+      "path": "references/skills/datalab-harness-run/run-v3.schema.json",
+      "bytes": 11342,
+      "sha256": "ac3b63c7fc00cc49634ef69761c84fbb10eb682183d439c6b1ac0befe6549839"
+    },
+    {
+      "path": "references/skills/datalab-harness-run/run-v4.schema.json",
+      "bytes": 11936,
+      "sha256": "b5048c69ccaa4898ab0f5631444d40bd5bc0b9da047dde37110c1868cddde6b0"
+    },
+    {
+      "path": "references/skills/datalab-harness-run/run.schema.json",
+      "bytes": 11263,
+      "sha256": "7f033f6ed8a6036cbfecfedc974d0d4d9eebd4cb35e227244ab1d0ec73d74f9a"
+    },
+    {
+      "path": "references/modules/datalab-harness-visual-qa.md",
+      "bytes": 9387,
+      "sha256": "6024731945ee03c0a1fa2a1267100ad0a7ddfbf8b63d7e1e27e1b0354c7c8ba3"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/manifest.json",
+      "bytes": 6996,
+      "sha256": "2df2edc2c27865127ef816f901b858041bd82a3c399d88bedfd957d4d9d5a800"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-choice-key-1.webp",
+      "bytes": 55114,
+      "sha256": "b0ac3ce7612caebcc051d663ae6456e0497b0b26a788cf6ac7c3f9050b78cb99"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-choice-key-2.webp",
+      "bytes": 40886,
+      "sha256": "56c331d3cac756e7392e837b349675f304d5535f8bcc1186217b7ab10299f841"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-collection-index-1.webp",
+      "bytes": 42942,
+      "sha256": "96916e80b133c7329d728f72c41d14712e0662b1db4a1294ab3198cd66eaa972"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-collection-index-2.webp",
+      "bytes": 31098,
+      "sha256": "faf6c901c5f54f640eaf49e9c22854d0998aba3bafa38b2d4c91c8c603f15245"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-comparison-pair-1.webp",
+      "bytes": 44256,
+      "sha256": "3037b8c0cb472b6b081e7bf526828dd536d0b8b26854e0e8ec74c06f0c495c85"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-contact-sheet-1.webp",
+      "bytes": 69018,
+      "sha256": "5c7064207ebe1fdbe728272cf87394a9c30b50fc65f8bdc5498234aaed005daf"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-detail-focus-1.webp",
+      "bytes": 40774,
+      "sha256": "e82e6534ad4992ad0a6cd68684aa4fa6e931ab0f462821a5212efd7d6fc6ffd6"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-editorial-frame-1.webp",
+      "bytes": 40952,
+      "sha256": "fc572cd34edc7754f4a78bf0e617c08eed93c7556d9c61cfd227c2396c59bfe6"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-info-checkpoint-1.webp",
+      "bytes": 17700,
+      "sha256": "11b8cbd3d9cfb291f90f7bbd0c726794780e75868eda767328b17b5e60b6e45a"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-narrative-sequence-1.webp",
+      "bytes": 44724,
+      "sha256": "931f1abf700ee3c92ce8c2c2e83d7f649c2b8c53346246bdc0f82de995c133be"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-narrative-sequence-2.webp",
+      "bytes": 57076,
+      "sha256": "f6b12128e9c6cb444b0f3b2e5a55da10074aed9e2298b16135f7e68508ed27b4"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-panorama-swipe-1.webp",
+      "bytes": 67234,
+      "sha256": "9fab6b4bc5cc93d8226aada5a9b082f1cd0a0c227201a7967eb893d9066a787e"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-panorama-swipe-2.webp",
+      "bytes": 51954,
+      "sha256": "f281aced3005b5144dba64c22ba70467ce7e734b7e63c06cbbbbea90fbd4126c"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-people-story-1.webp",
+      "bytes": 54760,
+      "sha256": "e59b020a8061c96ddfa9303e20ff007853040afa9e4dba53b2c09b0aa4c2ebc7"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-photo-hero-1.webp",
+      "bytes": 49276,
+      "sha256": "a260c299b4dc94b5dccc2f09aac0ed20006137fd684b794270a0166ce0c45f19"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/assets/carousel-spatial-locator-1.webp",
+      "bytes": 59094,
+      "sha256": "71ab9a3677781355e2a9bb6779b1845a312bc70871f6c5350cfaf7eaa853b116"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/carousel-r2/manifest.json",
+      "bytes": 13198,
+      "sha256": "0d305d417c483e9fcfc6e86b0904036703bd96da48e36e1ff6546d222dce8f6a"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/short-video-r2/assets/short-video-action-step.webm",
+      "bytes": 241197,
+      "sha256": "bf200ff77733128257799842b3b9939c5be5adc967b72e1c7ebee9462d9cf084"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/short-video-r2/assets/short-video-archive-current.webm",
+      "bytes": 223365,
+      "sha256": "dc4b118223ed2b034ef9165e1f73412df7dff0b63f1cd8cbdcb13df6b96733e0"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/short-video-r2/assets/short-video-detail-reveal.webm",
+      "bytes": 231917,
+      "sha256": "fe9a421cf9192f819ff50a895836342fe3d6f6fa6f637700c3f4869345a41b9b"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/short-video-r2/assets/short-video-explain-cutaway.webm",
+      "bytes": 214150,
+      "sha256": "82fbdc04389b32ade22644662019b7d74965e4c0cd9fa1cbed07fd74fc084f72"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/short-video-r2/assets/short-video-immersive-scene.webm",
+      "bytes": 255633,
+      "sha256": "a919aa0531dee31deaf982e6b237044c591f7f21f3ef774ce1cd11e83097ed19"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/short-video-r2/assets/short-video-presenter-context.webm",
+      "bytes": 244278,
+      "sha256": "fe8fbc5be24ded4dc2a4ed6998871073701d49b2e9b38fc919d3aec1ac4a3b8f"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/short-video-r2/assets/short-video-reaction-countercut.webm",
+      "bytes": 217452,
+      "sha256": "818c4554dce3cd269da3a79d073f60fdcb6800fa047b1fbf0c1904f223a31063"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/short-video-r2/assets/short-video-recap-checkpoint.webm",
+      "bytes": 147508,
+      "sha256": "cee18dc4b70427c6b8193ed5bd54e46a0cc54ffc647764e50e6cf65dc53ec7e1"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/short-video-r2/assets/short-video-route-waypoints.webm",
+      "bytes": 199942,
+      "sha256": "1d56bee7d282cf1d1ac2c0808554252d572aa1d7a94e1e073eeed79d5dfe7533"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/short-video-r2/assets/short-video-same-axis-comparison.webm",
+      "bytes": 119760,
+      "sha256": "97de0e36effe4e5104a42d3bc0e4a8f6d20fc9cadbc6be73f53c1036d7230257"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/short-video-r2/assets/short-video-wide-context.webm",
+      "bytes": 255463,
+      "sha256": "a680845badcc28c68393ed6bb1a120b7b33d034a638bc627fbf07b3215b85e10"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples-v2/packs/short-video-r2/manifest.json",
+      "bytes": 12782,
+      "sha256": "e593ac451e06415625346baac9898a74b2a71729e3ef1f1048967c8619bb13a9"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples/carousel-comparison-pair-1.webp",
+      "bytes": 37006,
+      "sha256": "aa53bf53bc30505043d945668cae6dfd12aa6dc4273302a5345f008ab768e086"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples/carousel-comparison-pair-2.webp",
+      "bytes": 28832,
+      "sha256": "f8014a70b616fca5b4707a58b646f4610a8c2942c5f6406463dd8330587921b0"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples/carousel-contact-sheet-1.webp",
+      "bytes": 58334,
+      "sha256": "654fc1a5f81292f1c1eaba45f885be4ca720519c5e5dc683b2de6ede288f0779"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples/carousel-contact-sheet-2.webp",
+      "bytes": 65668,
+      "sha256": "23b25b7d7a76c2d8ace4c8166ced8a32c17a3994d3395ae397fb5056f6b74354"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples/carousel-detail-focus-1.webp",
+      "bytes": 44438,
+      "sha256": "aaea2b0b3f14f3eb28a2cab2baa8a0e7cab6952fb9ec36ed17c06f593d458227"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples/carousel-detail-focus-2.webp",
+      "bytes": 31152,
+      "sha256": "563d99d7c7940018d2eef880652b2107c5c935316e040028dc071ae16fd9aa97"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples/carousel-editorial-frame-1.webp",
+      "bytes": 53222,
+      "sha256": "8268cdc0c0385d27c2f5a185f4a15aea2dfc506d56010dca37eef0ce05be098f"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples/carousel-editorial-frame-2.webp",
+      "bytes": 40864,
+      "sha256": "1e5aaa0262f915eaf49527dc212f70a8b44637f693a197bda8a4bbcb6e0de23e"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples/carousel-info-checkpoint-1.webp",
+      "bytes": 37962,
+      "sha256": "5018af9c485cf88df72e363fcc8080b8927a8932d04f95fac5b105f1f0cb059f"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples/carousel-info-checkpoint-2.webp",
+      "bytes": 10410,
+      "sha256": "0c3f3f0cda71af7159c2d73b8d0e501788a0582ad92b0276c4d606cbdeaaf5f4"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples/carousel-narrative-sequence-1.webp",
+      "bytes": 54510,
+      "sha256": "fd477bf447d365b72236f8e892db9e68d0b1765a65f4d40652438a22c606f340"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples/carousel-narrative-sequence-2.webp",
+      "bytes": 35806,
+      "sha256": "8ce6a0f1db659e8249799f47b2a93a399fb55987053f01bf06bd8d19472d4f11"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples/carousel-people-story-1.webp",
+      "bytes": 45588,
+      "sha256": "99746696c6357140f6b022bb1a278aec03de4ed1ee9a4a6b9c6a31b170f580a6"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples/carousel-people-story-2.webp",
+      "bytes": 31710,
+      "sha256": "5eaefe68369d5275934ebe90047b6c35fd78b9decbb41ac8f33a24fad6c62bb2"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples/carousel-photo-hero-1.webp",
+      "bytes": 70576,
+      "sha256": "15b4b67fbb57a01a59ec0e741d0c196b7f0064e1cc72fa2d96306b9c542ed180"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples/carousel-photo-hero-2.webp",
+      "bytes": 55372,
+      "sha256": "a9be5c287b23e21482b73f674ce13f30b51aa592d9f8aa8242ec6ce0cad1fb7f"
+    },
+    {
+      "path": "references/skills/datalab-harness-config/assets/preset-samples/manifest.json",
+      "bytes": 5810,
+      "sha256": "a0472faa82cef3b7f595ebf32e72953ecd455997d8f598151a2309606c237971"
+    },
+    {
+      "path": "references/entry.md",
+      "bytes": 12203,
+      "sha256": "c50b4840751bc23886aa7a934ef863b33273d31ae8bc2531227f24f726508243"
+    },
+    {
+      "path": "references/resource-index.json",
+      "bytes": 35130,
+      "sha256": "bbb7e98cecb772239b3d0ca3251d0ffeb93626db1fe91d217fe8e177f4b66724"
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 14352,
+      "sha256": "8a29856e841ccac344c77d2cc04f3b6a61dbffe48b76374b82a40cd31cf80e25"
+    }
+  ],
+  "resourceSelections": {
+    ".agents/skills/datalab-harness-config/profiles/manuscript/blocks/catalog.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/blocks"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/blocks/evidence/gallery-strip.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/blocks/gallery-strip"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/blocks/evidence/observation-entry.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/blocks/observation-entry"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/blocks/evidence/paired-evidence.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/blocks/paired-evidence"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/blocks/evidence/quote-comment.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/blocks/quote-comment"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/blocks/evidence/variant-delta.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/blocks/variant-delta"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/blocks/flow/caution-checkpoint.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/blocks/caution-checkpoint"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/blocks/flow/concept-action-check.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/blocks/concept-action-check"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/blocks/flow/qa-block.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/blocks/qa-block"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/blocks/flow/time-location-row.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/blocks/time-location-row"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/blocks/flow/update-navigation.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/blocks/update-navigation"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/blocks/information/data-table.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/blocks/data-table"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/blocks/information/lead-summary.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/blocks/lead-summary"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/blocks/information/linked-item-card.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/blocks/linked-item-card"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/blocks/information/materials-and-measures.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/blocks/materials-and-measures"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/blocks/information/scope-context.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/blocks/scope-context"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/checklist.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/presets/checklist"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/compact-reference.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/presets/compact-reference"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/comparison.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/presets/comparison"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/curated-roundup.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/presets/curated-roundup"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/data-recap.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/presets/data-recap"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/decision-guide.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/presets/decision-guide"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/itinerary.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/presets/itinerary"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/photo-essay.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/presets/photo-essay"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/preferences.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/preferences"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/preferences/interpretation.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/preferences/groups/interpretation"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/preferences/making.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/preferences/groups/making"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/preferences/observation.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/preferences/groups/observation"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/preferences/practice.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/preferences/groups/practice"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/preferences/work-life.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/preferences/groups/work-life"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/question-answer.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/presets/question-answer"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/reflective-commentary.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/presets/reflective-commentary"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/step-guide.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/presets/step-guide"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/story-review.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/presets/story-review"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/troubleshooting.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/presets/troubleshooting"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/variation-series.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/presets/variation-series"
+    },
+    ".agents/skills/datalab-harness-config/profiles/manuscript/worklog.json": {
+      "path": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+      "jsonPointer": "/presets/worklog"
+    }
+  },
+  "projection": {
+    "version": "consolidated-presets-v1",
+    "baseMarketplaceCommit": "a199a404bc4d94afaf328e50cea00f3697e9cfe9",
+    "distributionVersion": "4.0.0",
+    "catalogPath": "references/skills/datalab-harness-config/profiles/manuscript/catalog.json",
+    "removedFiles": [
+      "references/skills/datalab-harness-config/profiles/manuscript/blocks/catalog.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/preferences.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/photo-essay.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/step-guide.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/comparison.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/checklist.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/story-review.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/compact-reference.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/curated-roundup.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/troubleshooting.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/data-recap.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/worklog.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/itinerary.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/question-answer.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/reflective-commentary.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/decision-guide.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/variation-series.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/blocks/information/lead-summary.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/blocks/information/materials-and-measures.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/blocks/evidence/paired-evidence.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/blocks/evidence/gallery-strip.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/blocks/information/data-table.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/blocks/flow/time-location-row.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/blocks/flow/qa-block.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/blocks/evidence/quote-comment.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/blocks/flow/caution-checkpoint.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/blocks/information/linked-item-card.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/blocks/information/scope-context.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/blocks/flow/concept-action-check.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/blocks/evidence/variant-delta.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/blocks/evidence/observation-entry.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/blocks/flow/update-navigation.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/preferences/practice.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/preferences/observation.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/preferences/making.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/preferences/work-life.json",
+      "references/skills/datalab-harness-config/profiles/manuscript/preferences/interpretation.json"
+    ],
+    "canonicalSynchronization": "synchronized",
+    "transforms": ["inline-presets-blocks-preferences", "LF-before-hashing"]
+  }
+}

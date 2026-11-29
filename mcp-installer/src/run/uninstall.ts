@@ -3,7 +3,7 @@
  * and the person is told how to switch the browser side off as well.
  */
 import { uninstallGlobally } from "../global-install.js";
-import { catalogCommand } from "../hosts.js";
+import { catalogCommand, marketplaceCommand } from "../hosts.js";
 import {
   BROWSER_CARD,
   GLOBAL_UNINSTALLED,
@@ -23,6 +23,7 @@ import { removeCatalog } from "./catalog.js";
 import { detectHosts, filterByRequestedHosts } from "./detect.js";
 import { removeExtension } from "./extension.js";
 import { cleanupLegacySkills } from "./legacy-skills.js";
+import { removeMarketplace } from "./marketplace.js";
 import { hostReport, printHostReports, type Outcome } from "./report.js";
 
 export async function runUninstall(opts: RunOptions, io: Io): Promise<number> {
@@ -65,6 +66,8 @@ export async function runUninstall(opts: RunOptions, io: Io): Promise<number> {
   const reports = [];
   for (const host of hosts) {
     const outcomes: Outcome[] = [await removeExtension({ io, verbose }, host)];
+    const marketplace = await removeMarketplace(io, host);
+    if (marketplace !== null) outcomes.push(marketplace);
     const catalog =
       opts.skills === false ? null : await removeCatalog(io, host);
     if (catalog !== null) outcomes.push(catalog);
@@ -86,12 +89,14 @@ export async function runUninstall(opts: RunOptions, io: Io): Promise<number> {
   return failed ? 1 : 0;
 }
 
-/** The catalog is only ever written where its own command registered it. */
+/** Only CLI-managed marketplace and catalog entries are removed automatically. */
 function surfacesOf(hostId: string, skills: boolean | undefined): string {
-  if (skills === false || catalogCommand(hostId) === null) {
-    return UNINSTALL_SURFACES.extension;
-  }
-  return UNINSTALL_SURFACES.both;
+  const hasMarketplace = marketplaceCommand(hostId) !== null;
+  const hasCatalog = skills !== false && catalogCommand(hostId) !== null;
+  if (hasMarketplace && hasCatalog) return UNINSTALL_SURFACES.all;
+  if (hasMarketplace) return UNINSTALL_SURFACES.extensionAndMarketplace;
+  if (hasCatalog) return UNINSTALL_SURFACES.both;
+  return UNINSTALL_SURFACES.extension;
 }
 
 function closing(ui: Ui): void {

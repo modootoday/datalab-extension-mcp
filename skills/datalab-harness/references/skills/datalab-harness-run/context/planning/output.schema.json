@@ -1,0 +1,785 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:datalab:harness:production-output-v1",
+  "type": "object",
+  "required": [
+    "outputKey",
+    "outputKind",
+    "status",
+    "requiredRoles",
+    "artifactHashes",
+    "dependsOn",
+    "blockers",
+    "nextAction",
+    "files",
+    "acceptance",
+    "dependencyBindings",
+    "scopeExclusions"
+  ],
+  "properties": {
+    "outputKey": { "type": "string", "minLength": 1 },
+    "outputKind": {
+      "enum": ["draft", "clean-master", "carousel", "short-video"]
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "planned",
+        "running",
+        "saved",
+        "review",
+        "revise",
+        "blocked",
+        "completed",
+        "omitted"
+      ]
+    },
+    "requiredRoles": {
+      "type": "array",
+      "items": { "enum": ["primary", "subtitle", "preview"] },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "artifactHashes": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+    },
+    "dependsOn": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "reason",
+          "owner",
+          "message",
+          "nextAction",
+          "resumeCondition"
+        ],
+        "properties": {
+          "reason": {
+            "enum": [
+              "selection",
+              "input",
+              "login",
+              "entitlement",
+              "host-policy",
+              "host-tools",
+              "editor",
+              "job",
+              "review",
+              "uncertain",
+              "user-pause"
+            ]
+          },
+          "owner": {
+            "enum": ["user", "host", "panel", "editor", "controller"]
+          },
+          "message": { "type": "string", "minLength": 1 },
+          "nextAction": { "type": "string", "minLength": 1 },
+          "resumeCondition": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "nextAction": { "type": "string" },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["role", "path", "sha256", "evidence"],
+        "properties": {
+          "role": { "enum": ["primary", "subtitle", "preview"] },
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "evidence": {
+            "type": "object",
+            "required": ["path", "sha256"],
+            "properties": {
+              "path": { "type": "string", "minLength": 1 },
+              "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "required": ["decision", "evidence", "reason", "checks"],
+      "properties": {
+        "decision": { "enum": ["pending", "pass", "revise", "blocked"] },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": ["path", "sha256"],
+              "properties": {
+                "path": { "type": "string", "minLength": 1 },
+                "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+              },
+              "additionalProperties": false
+            },
+            { "type": "null" }
+          ]
+        },
+        "reason": { "type": "string", "minLength": 1 },
+        "checks": {
+          "type": "object",
+          "required": [
+            "research",
+            "assets",
+            "content",
+            "preset",
+            "native",
+            "export"
+          ],
+          "properties": {
+            "research": {
+              "type": "object",
+              "required": ["status", "evidence", "reason"],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "pending",
+                    "pass",
+                    "revise",
+                    "blocked",
+                    "unknown",
+                    "not-applicable"
+                  ]
+                },
+                "evidence": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "required": ["path", "sha256"],
+                      "properties": {
+                        "path": { "type": "string", "minLength": 1 },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    { "type": "null" }
+                  ]
+                },
+                "reason": { "type": "string", "minLength": 1 }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": { "properties": { "status": { "const": "pass" } } },
+                  "then": {
+                    "properties": {
+                      "evidence": {
+                        "type": "object",
+                        "required": ["path", "sha256"],
+                        "properties": {
+                          "path": { "type": "string", "minLength": 1 },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "assets": {
+              "type": "object",
+              "required": ["status", "evidence", "reason"],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "pending",
+                    "pass",
+                    "revise",
+                    "blocked",
+                    "unknown",
+                    "not-applicable"
+                  ]
+                },
+                "evidence": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "required": ["path", "sha256"],
+                      "properties": {
+                        "path": { "type": "string", "minLength": 1 },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    { "type": "null" }
+                  ]
+                },
+                "reason": { "type": "string", "minLength": 1 }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": { "properties": { "status": { "const": "pass" } } },
+                  "then": {
+                    "properties": {
+                      "evidence": {
+                        "type": "object",
+                        "required": ["path", "sha256"],
+                        "properties": {
+                          "path": { "type": "string", "minLength": 1 },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "content": {
+              "type": "object",
+              "required": ["status", "evidence", "reason"],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "pending",
+                    "pass",
+                    "revise",
+                    "blocked",
+                    "unknown",
+                    "not-applicable"
+                  ]
+                },
+                "evidence": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "required": ["path", "sha256"],
+                      "properties": {
+                        "path": { "type": "string", "minLength": 1 },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    { "type": "null" }
+                  ]
+                },
+                "reason": { "type": "string", "minLength": 1 }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": { "properties": { "status": { "const": "pass" } } },
+                  "then": {
+                    "properties": {
+                      "evidence": {
+                        "type": "object",
+                        "required": ["path", "sha256"],
+                        "properties": {
+                          "path": { "type": "string", "minLength": 1 },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "preset": {
+              "type": "object",
+              "required": ["status", "evidence", "reason"],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "pending",
+                    "pass",
+                    "revise",
+                    "blocked",
+                    "unknown",
+                    "not-applicable"
+                  ]
+                },
+                "evidence": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "required": ["path", "sha256"],
+                      "properties": {
+                        "path": { "type": "string", "minLength": 1 },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    { "type": "null" }
+                  ]
+                },
+                "reason": { "type": "string", "minLength": 1 }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": { "properties": { "status": { "const": "pass" } } },
+                  "then": {
+                    "properties": {
+                      "evidence": {
+                        "type": "object",
+                        "required": ["path", "sha256"],
+                        "properties": {
+                          "path": { "type": "string", "minLength": 1 },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "native": {
+              "type": "object",
+              "required": ["status", "evidence", "reason"],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "pending",
+                    "pass",
+                    "revise",
+                    "blocked",
+                    "unknown",
+                    "not-applicable"
+                  ]
+                },
+                "evidence": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "required": ["path", "sha256"],
+                      "properties": {
+                        "path": { "type": "string", "minLength": 1 },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    { "type": "null" }
+                  ]
+                },
+                "reason": { "type": "string", "minLength": 1 }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": { "properties": { "status": { "const": "pass" } } },
+                  "then": {
+                    "properties": {
+                      "evidence": {
+                        "type": "object",
+                        "required": ["path", "sha256"],
+                        "properties": {
+                          "path": { "type": "string", "minLength": 1 },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "export": {
+              "type": "object",
+              "required": ["status", "evidence", "reason"],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "pending",
+                    "pass",
+                    "revise",
+                    "blocked",
+                    "unknown",
+                    "not-applicable"
+                  ]
+                },
+                "evidence": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "required": ["path", "sha256"],
+                      "properties": {
+                        "path": { "type": "string", "minLength": 1 },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    { "type": "null" }
+                  ]
+                },
+                "reason": { "type": "string", "minLength": 1 }
+              },
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": { "properties": { "status": { "const": "pass" } } },
+                  "then": {
+                    "properties": {
+                      "evidence": {
+                        "type": "object",
+                        "required": ["path", "sha256"],
+                        "properties": {
+                          "path": { "type": "string", "minLength": 1 },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "dependencyBindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sourceOutputKey",
+          "source",
+          "sourceRevision",
+          "acceptedAspects",
+          "review"
+        ],
+        "properties": {
+          "sourceOutputKey": {
+            "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }]
+          },
+          "source": {
+            "type": "object",
+            "required": ["path", "sha256"],
+            "properties": {
+              "path": { "type": "string", "minLength": 1 },
+              "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+            },
+            "additionalProperties": false
+          },
+          "sourceRevision": { "type": "string", "minLength": 1 },
+          "acceptedAspects": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": ["content", "assets", "layout", "timing", "audio"]
+            }
+          },
+          "review": {
+            "type": "object",
+            "required": ["path", "sha256"],
+            "properties": {
+              "path": { "type": "string", "minLength": 1 },
+              "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "scopeExclusions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["role", "reason", "userEvidence"],
+        "properties": {
+          "role": { "enum": ["primary", "subtitle", "preview"] },
+          "reason": { "type": "string", "minLength": 1 },
+          "userEvidence": {
+            "type": "object",
+            "required": ["path", "sha256"],
+            "properties": {
+              "path": { "type": "string", "minLength": 1 },
+              "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "const": "completed" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "artifactHashes": { "type": "array", "minItems": 1 },
+          "files": { "type": "array", "minItems": 1 },
+          "acceptance": {
+            "type": "object",
+            "properties": {
+              "decision": { "const": "pass" },
+              "evidence": {
+                "type": "object",
+                "required": ["path", "sha256"],
+                "properties": {
+                  "path": { "type": "string", "minLength": 1 },
+                  "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+                },
+                "additionalProperties": false
+              },
+              "checks": {
+                "type": "object",
+                "properties": {
+                  "research": {
+                    "type": "object",
+                    "properties": {
+                      "status": { "enum": ["pass", "not-applicable"] }
+                    }
+                  },
+                  "assets": {
+                    "type": "object",
+                    "properties": {
+                      "status": { "enum": ["pass", "not-applicable"] }
+                    }
+                  },
+                  "content": {
+                    "type": "object",
+                    "properties": {
+                      "status": { "enum": ["pass", "not-applicable"] }
+                    }
+                  },
+                  "preset": {
+                    "type": "object",
+                    "properties": {
+                      "status": { "enum": ["pass", "not-applicable"] }
+                    }
+                  },
+                  "native": {
+                    "type": "object",
+                    "properties": {
+                      "status": { "enum": ["pass", "not-applicable"] }
+                    }
+                  },
+                  "export": {
+                    "type": "object",
+                    "properties": {
+                      "status": { "enum": ["pass", "not-applicable"] }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": { "const": "completed" },
+          "requiredRoles": {
+            "type": "array",
+            "contains": { "const": "primary" }
+          }
+        },
+        "required": ["status", "requiredRoles"]
+      },
+      "then": {
+        "properties": {
+          "files": {
+            "type": "array",
+            "contains": {
+              "type": "object",
+              "required": ["role"],
+              "properties": { "role": { "const": "primary" } }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": { "const": "completed" },
+          "requiredRoles": {
+            "type": "array",
+            "contains": { "const": "subtitle" }
+          }
+        },
+        "required": ["status", "requiredRoles"]
+      },
+      "then": {
+        "properties": {
+          "files": {
+            "type": "array",
+            "contains": {
+              "type": "object",
+              "required": ["role"],
+              "properties": { "role": { "const": "subtitle" } }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": { "const": "completed" },
+          "requiredRoles": {
+            "type": "array",
+            "contains": { "const": "preview" }
+          }
+        },
+        "required": ["status", "requiredRoles"]
+      },
+      "then": {
+        "properties": {
+          "files": {
+            "type": "array",
+            "contains": {
+              "type": "object",
+              "required": ["role"],
+              "properties": { "role": { "const": "preview" } }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "outputKind": { "const": "short-video" } },
+        "required": ["outputKind"]
+      },
+      "then": {
+        "anyOf": [
+          {
+            "properties": {
+              "requiredRoles": {
+                "type": "array",
+                "allOf": [
+                  { "contains": { "const": "primary" } },
+                  { "contains": { "const": "subtitle" } }
+                ]
+              }
+            }
+          },
+          {
+            "properties": {
+              "requiredRoles": {
+                "type": "array",
+                "contains": { "const": "primary" }
+              },
+              "scopeExclusions": {
+                "type": "array",
+                "contains": {
+                  "type": "object",
+                  "required": ["role"],
+                  "properties": { "role": { "const": "subtitle" } }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": { "status": { "const": "omitted" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": { "scopeExclusions": { "type": "array", "minItems": 1 } }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outputKind": { "enum": ["draft", "clean-master", "carousel"] }
+        },
+        "required": ["outputKind"]
+      },
+      "then": {
+        "properties": {
+          "requiredRoles": {
+            "type": "array",
+            "contains": { "const": "primary" }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outputKind": { "const": "draft" },
+          "status": { "const": "completed" }
+        },
+        "required": ["outputKind", "status"]
+      },
+      "then": {
+        "properties": {
+          "acceptance": {
+            "type": "object",
+            "properties": {
+              "checks": {
+                "type": "object",
+                "properties": {
+                  "preset": {
+                    "type": "object",
+                    "properties": { "status": { "const": "pass" } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

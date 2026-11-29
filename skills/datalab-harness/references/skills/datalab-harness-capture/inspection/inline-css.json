@@ -1,0 +1,15 @@
+{
+  "version": "read-only-css-inspection-v1",
+  "tool": "editor_debug",
+  "readOnly": true,
+  "maxChars": 100000,
+  "timeoutMs": 10000,
+  "substitution": {
+    "offsetToken": "OFFSET",
+    "endToken": "END",
+    "type": "nonnegative-integers",
+    "pageSize": 40,
+    "require": "END=OFFSET+40"
+  },
+  "code": "const rules=[];for(const s of document.styleSheets){if(s.href)continue;let rs;try{rs=Array.from(s.cssRules);}catch{continue;}for(const r of rs){const t=r.cssText;if(!(t.includes(\".se-\")||t.startsWith(\"@font-face\")))continue;if(r.style?.getPropertyValue(\"content\"))continue;rules.push(t);}}\nreturn {version:\"smarteditor-inline-css-v1\",readOnly:true,rules:rules.slice(OFFSET,END),total:rules.length,offset:OFFSET,limit:40,complete:rules.length<=END};"
+}

@@ -1,31 +1,19 @@
-import type { SkillPlacement, SnippetHost } from "./types.js";
+import type { FileHost, SkillPlacement } from "./types.js";
 import { resolveHostPath, type HostPathSpec } from "./paths.js";
-import { fileOrParentExists, jsonSnippet } from "./snippets.js";
 
-/** One path definition per host, so detect and detectedPath cannot diverge. */
 const LMSTUDIO_PATH: HostPathSpec = {
   kind: "home",
   segments: [".lmstudio", "mcp.json"],
 };
 
-export const lmstudioSnippetHost: SnippetHost = {
-  // Same entry shape, but the exact path is only medium-confidence, so it
-  // stays a snippet: a wrong detection costs a missing card, while a wrong
-  // auto-write would be a false success.
+export const lmstudioFileHost: FileHost = {
   id: "lmstudio",
-  tier: 3,
+  tier: 2,
   displayName: "LM Studio",
-  async detect(io) {
-    return fileOrParentExists(io, resolveHostPath(io, LMSTUDIO_PATH));
-  },
-  detectedPath(io) {
+  configKey: "mcpServers",
+  entryKind: "stdio",
+  configPath(io) {
     return resolveHostPath(io, LMSTUDIO_PATH);
-  },
-  reason: "설정 파일 경로가 공식적으로 확정되지 않아 자동 수정하지 않아요.",
-  pasteWhere:
-    '아래 내용을 설정 파일의 "mcpServers" 항목에 직접 붙여넣어 주세요.',
-  buildSnippet(opts, platform) {
-    return jsonSnippet("mcpServers", opts, platform);
   },
 };
 

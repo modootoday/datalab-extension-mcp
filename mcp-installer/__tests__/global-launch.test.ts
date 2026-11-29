@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { installGlobally } from "../src/global-install.js";
+import {
+  installGlobally,
+  resolveGlobalLaunch,
+  uninstallGlobally,
+} from "../src/global-install.js";
 import { buildFileEntry, launchArgv } from "../src/hosts/entries.js";
 import { claudeCliHost } from "../src/hosts/claude.js";
 import { geminiCliHost } from "../src/hosts/gemini.js";
@@ -191,5 +195,124 @@ describe("install flow with a global copy", () => {
     const loud = globalIo({ npm: false });
     await runInstall({ ...ENTRY, yes: true, verbose: true }, loud.io);
     expect(npmInstall(loud)?.inheritStdio).toBe(true);
+  });
+});
+
+describe("npm 12 redacted global root", () => {
+  const UUID = "12345678-1234-1234-1234-1234567890ab";
+
+  it("recovers a masked prefix from NPM_CONFIG_PREFIX", async () => {
+    const prefix = `/tmp/probe-${UUID}`;
+    const pkgDir = `${prefix}/lib/node_modules/@modootoday/datalab-extension-mcp`;
+    const cli = `${pkgDir}/dist/cli.js`;
+    const h = createMemIo({
+      platform: "linux",
+      home: "/home/user",
+      env: { NPM_CONFIG_PREFIX: `${prefix}/` },
+      files: {
+        [`${pkgDir}/package.json`]: JSON.stringify({ version: "1.18.7" }),
+        [cli]: "",
+      },
+    });
+    h.io.execPath = NODE;
+    h.io.npmRootGlobal = async () => "/tmp/probe-***/lib/node_modules";
+
+    await expect(resolveGlobalLaunch(h.io, "1.18.7")).resolves.toEqual({
+      ok: true,
+      launch: { node: NODE, cli },
+    });
+  });
+
+  it("recovers a masked user folder on Windows from homedir", async () => {
+    const home = `C:\\Users\\${UUID}`;
+    const pkgDir = `${home}\\AppData\\Roaming\\npm\\node_modules\\@modootoday\\datalab-extension-mcp`;
+    const cli = `${pkgDir}\\dist\\cli.js`;
+    const node = "C:\\Program Files\\nodejs\\node.exe";
+    const h = createMemIo({
+      platform: "win32",
+      home,
+      files: {
+        [`${pkgDir}\\package.json`]: JSON.stringify({ version: "1.18.7" }),
+        [cli]: "",
+      },
+    });
+    h.io.execPath = node;
+    h.io.npmRootGlobal = async () =>
+      "C:\\Users\\***\\AppData\\Roaming\\npm\\node_modules";
+
+    await expect(resolveGlobalLaunch(h.io, "1.18.7")).resolves.toEqual({
+      ok: true,
+      launch: { node, cli },
+    });
+  });
+
+  it("recovers a unique masked directory by scanning the parent when env and home do not cover it", async () => {
+    const pkgDir = `/opt/fnm/${UUID}/lib/node_modules/@modootoday/datalab-extension-mcp`;
+    const cli = `${pkgDir}/dist/cli.js`;
+    const h = createMemIo({
+      platform: "linux",
+      home: "/home/user",
+      files: {
+        "/opt/fnm/other-dir/lib/node_modules/keep": "",
+        [`${pkgDir}/package.json`]: JSON.stringify({ version: "1.18.7" }),
+        [cli]: "",
+      },
+    });
+    h.io.execPath = NODE;
+    h.io.npmRootGlobal = async () => "/opt/fnm/***/lib/node_modules";
+
+    await expect(resolveGlobalLaunch(h.io, "1.18.7")).resolves.toEqual({
+      ok: true,
+      launch: { node: NODE, cli },
+    });
+  });
+
+  it("refuses when a directory scan finds two copies at the same version", async () => {
+    const dirA =
+      "/opt/fnm/11111111-1111-1111-1111-111111111111/lib/node_modules/@modootoday/datalab-extension-mcp";
+    const dirB =
+      "/opt/fnm/22222222-2222-2222-2222-222222222222/lib/node_modules/@modootoday/datalab-extension-mcp";
+    const h = createMemIo({
+      platform: "linux",
+      home: "/home/user",
+      files: {
+        [`${dirA}/package.json`]: JSON.stringify({ version: "1.18.7" }),
+        [`${dirA}/dist/cli.js`]: "",
+        [`${dirB}/package.json`]: JSON.stringify({ version: "1.18.7" }),
+        [`${dirB}/dist/cli.js`]: "",
+      },
+    });
+    h.io.execPath = NODE;
+    h.io.npmRootGlobal = async () => "/opt/fnm/***/lib/node_modules";
+
+    await expect(resolveGlobalLaunch(h.io, "1.18.7")).resolves.toEqual({
+      ok: false,
+      reason: "not-found",
+    });
+  });
+
+  it("uninstalls globally even when npm root -g is masked", async () => {
+    const prefix = `/tmp/probe-${UUID}`;
+    const pkgDir = `${prefix}/lib/node_modules/@modootoday/datalab-extension-mcp`;
+    const h = createMemIo({
+      platform: "linux",
+      home: "/home/user",
+      cliBins: ["npm"],
+      env: { npm_config_prefix: prefix },
+      files: {
+        [`${pkgDir}/package.json`]: JSON.stringify({ version: "1.18.7" }),
+      },
+    });
+    h.io.npmRootGlobal = async () => "/tmp/probe-***/lib/node_modules";
+
+    await expect(
+      uninstallGlobally(h.io, { inheritStdio: false }),
+    ).resolves.toBe(true);
+    expect(h.spawns).toContainEqual({
+      command: "npm",
+      args: ["uninstall", "-g", "@modootoday/datalab-extension-mcp"],
+      shell: false,
+      inheritStdio: false,
+    });
   });
 });

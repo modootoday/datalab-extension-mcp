@@ -1,0 +1,393 @@
+{
+  "version": "preset-sample-pack-v1",
+  "id": "carousel-r2",
+  "assets": [
+    {
+      "id": "carousel-detail-focus-1",
+      "presetId": "detail-focus",
+      "family": "carousel",
+      "path": "assets/carousel-detail-focus-1.webp",
+      "sha256": "e82e6534ad4992ad0a6cd68684aa4fa6e931ab0f462821a5212efd7d6fc6ffd6",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 40774,
+      "sourceGeometry": [
+        {
+          "sha256": "42cfe25f89a8a82548e7490a655d74070cb4f05d60599790f4970e50c277fbae",
+          "width": 627,
+          "height": 627
+        }
+      ],
+      "provenanceSha256": "6368d8b4f6b53e4f1a1631d7a55f62238da96c4c7bcde65e514af9c900eceff9",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "7ed896e57a23bcd88e5afc2a87d9d67b508b7a0ccf5d177d9d4e3da7d2c796ac"
+      }
+    },
+    {
+      "id": "carousel-contact-sheet-1",
+      "presetId": "contact-sheet",
+      "family": "carousel",
+      "path": "assets/carousel-contact-sheet-1.webp",
+      "sha256": "5c7064207ebe1fdbe728272cf87394a9c30b50fc65f8bdc5498234aaed005daf",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 69018,
+      "sourceGeometry": [
+        {
+          "sha256": "a6054a0c90198e928460ce2191c1016fc276cd6d3b77ae81dc78dd9110a67cc0",
+          "width": 627,
+          "height": 627
+        },
+        {
+          "sha256": "63739661a838c1bf6f7ba8545ca73ef877a603a19c3d1ba2b288c36c5d68be42",
+          "width": 627,
+          "height": 627
+        },
+        {
+          "sha256": "42cfe25f89a8a82548e7490a655d74070cb4f05d60599790f4970e50c277fbae",
+          "width": 627,
+          "height": 627
+        }
+      ],
+      "provenanceSha256": "10b7c8783ca09abdf22aa9691ed1ba5e5737761fb53ca3c6ba2a6bd6cab797e8",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "9f3127d42ef647dec04189e4220de4fedfcd9ba4071241bd720b7353e40c654d"
+      }
+    },
+    {
+      "id": "carousel-info-checkpoint-1",
+      "presetId": "info-checkpoint",
+      "family": "carousel",
+      "path": "assets/carousel-info-checkpoint-1.webp",
+      "sha256": "11b8cbd3d9cfb291f90f7bbd0c726794780e75868eda767328b17b5e60b6e45a",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 17700,
+      "sourceGeometry": [],
+      "provenanceSha256": "71ce7644ca441d61e5e5500fad8a59a5b75a9be30f0ca8982ff8d1a8b1094e7e",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "2cc127627cecc138fca2e14d0b4fa8544b7714f93e75ad5f6dd0140b13de3427"
+      }
+    },
+    {
+      "id": "carousel-photo-hero-1",
+      "presetId": "photo-hero",
+      "family": "carousel",
+      "path": "assets/carousel-photo-hero-1.webp",
+      "sha256": "a260c299b4dc94b5dccc2f09aac0ed20006137fd684b794270a0166ce0c45f19",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 49276,
+      "sourceGeometry": [
+        {
+          "sha256": "f0620573ea34ab9c9e4aeb0a5fa06b718692ae52fe3538778c785b9c4bd54038",
+          "width": 941,
+          "height": 1672
+        }
+      ],
+      "provenanceSha256": "24b0a23b585b0d1ada429445fde9783d76e9dfa721eaf7f0f2fb701fa6f39176",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "e27c5f2aa929239987774c3297e7c8f41d2fbb9cfb7c353adff936403eb0adba"
+      }
+    },
+    {
+      "id": "carousel-editorial-frame-1",
+      "presetId": "editorial-frame",
+      "family": "carousel",
+      "path": "assets/carousel-editorial-frame-1.webp",
+      "sha256": "fc572cd34edc7754f4a78bf0e617c08eed93c7556d9c61cfd227c2396c59bfe6",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 40952,
+      "sourceGeometry": [
+        {
+          "sha256": "7625115253a1d4b662e8a545191fcdcf1d5f7e9c9f7b20e72d03dfb1fc5ae2c1",
+          "width": 1000,
+          "height": 664
+        }
+      ],
+      "provenanceSha256": "443106b237ce497e7c6f375711900e0b7f087e1c35816ac954ab1152ba8daacb",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "1fcce1cb34259dd126a42f1f6dc8f9dfb85c521747ed4ea080143a5c44fed24c"
+      }
+    },
+    {
+      "id": "carousel-comparison-pair-1",
+      "presetId": "comparison-pair",
+      "family": "carousel",
+      "path": "assets/carousel-comparison-pair-1.webp",
+      "sha256": "3037b8c0cb472b6b081e7bf526828dd536d0b8b26854e0e8ec74c06f0c495c85",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 44256,
+      "sourceGeometry": [
+        {
+          "sha256": "98fa324b0589be022bab9818550d61c551c4675bf9363c6aa68ba198fc9d8cb2",
+          "width": 2000,
+          "height": 2000
+        },
+        {
+          "sha256": "901c0c7d4122a30676da1f1d60981bad44d367397162173ca88cbe3f83281c78",
+          "width": 2000,
+          "height": 2000
+        }
+      ],
+      "provenanceSha256": "b8dd89d8547da6ef95a60cd61af7f836e0b9d94b6052a46abcca74f6490e9509",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "6323c4a4687c9b1060a533dd01976f3ed21d92fc51bf69bf42442edfa1a131fe"
+      }
+    },
+    {
+      "id": "carousel-narrative-sequence-1",
+      "presetId": "narrative-sequence",
+      "family": "carousel",
+      "path": "assets/carousel-narrative-sequence-1.webp",
+      "sha256": "931f1abf700ee3c92ce8c2c2e83d7f649c2b8c53346246bdc0f82de995c133be",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 44724,
+      "sourceGeometry": [
+        {
+          "sha256": "7625115253a1d4b662e8a545191fcdcf1d5f7e9c9f7b20e72d03dfb1fc5ae2c1",
+          "width": 1000,
+          "height": 664
+        }
+      ],
+      "provenanceSha256": "f4281388b5db290c88f63c904255b256a81f5ce666ea5519315a9f74d3f75461",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "f2f54691d7eacb9ad313ba9df372582f3507c1b9de21681258e1750e54ef38ce"
+      }
+    },
+    {
+      "id": "carousel-narrative-sequence-2",
+      "presetId": "narrative-sequence",
+      "family": "carousel",
+      "path": "assets/carousel-narrative-sequence-2.webp",
+      "sha256": "f6b12128e9c6cb444b0f3b2e5a55da10074aed9e2298b16135f7e68508ed27b4",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 57076,
+      "sourceGeometry": [
+        {
+          "sha256": "f6748445eed6e2229eacadd493a17309305d2e05d9ca2d3459a99038a46e78c2",
+          "width": 1000,
+          "height": 772
+        }
+      ],
+      "provenanceSha256": "2198e2a945a2e7d5f7cae07ffdd9beae45a09343750d22d2b7123d81adade343",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "aefff8ef13642fd6c769ea3d582c15ab08ce9ab503ac4281c51b414c4d22a023"
+      }
+    },
+    {
+      "id": "carousel-people-story-1",
+      "presetId": "people-story",
+      "family": "carousel",
+      "path": "assets/carousel-people-story-1.webp",
+      "sha256": "e59b020a8061c96ddfa9303e20ff007853040afa9e4dba53b2c09b0aa4c2ebc7",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 54760,
+      "sourceGeometry": [
+        {
+          "sha256": "c0286b1e040f3620526f1b37a4168281fdd2da16b106a3670440552b7c82e907",
+          "width": 1080,
+          "height": 1920
+        }
+      ],
+      "provenanceSha256": "7b730a2240cbbdc18ab3bd9cbdfd09f44b87dfa77d812071fe6bd58ce2144553",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "3642c6b53d9961f7aaf940dc81797b4663bc660964514d467d9b319213028537"
+      }
+    },
+    {
+      "id": "carousel-spatial-locator-1",
+      "presetId": "spatial-locator",
+      "family": "carousel",
+      "path": "assets/carousel-spatial-locator-1.webp",
+      "sha256": "71ab9a3677781355e2a9bb6779b1845a312bc70871f6c5350cfaf7eaa853b116",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 59094,
+      "sourceGeometry": [
+        {
+          "sha256": "901c0c7d4122a30676da1f1d60981bad44d367397162173ca88cbe3f83281c78",
+          "width": 2000,
+          "height": 2000
+        }
+      ],
+      "provenanceSha256": "3acb27613b86a5da18b625cb441d81e6caf2b447ea8db2b413066f4aa0bb59b0",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "2a8f017a60e72bb62c690d35bc54d5243da8a3aa21084a6129578912b39bbb96"
+      }
+    },
+    {
+      "id": "carousel-panorama-swipe-1",
+      "presetId": "panorama-swipe",
+      "family": "carousel",
+      "path": "assets/carousel-panorama-swipe-1.webp",
+      "sha256": "9fab6b4bc5cc93d8226aada5a9b082f1cd0a0c227201a7967eb893d9066a787e",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 67234,
+      "sourceGeometry": [
+        {
+          "sha256": "7625115253a1d4b662e8a545191fcdcf1d5f7e9c9f7b20e72d03dfb1fc5ae2c1",
+          "width": 1000,
+          "height": 664
+        }
+      ],
+      "provenanceSha256": "1047b088909d357206b78e8e81b8e01e02e16fc90f07d547746f135bf82f6e14",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "6be863e08781b931594a50c09398d33dc15123238e7b5dc6a7e5bb4e0610cf51"
+      }
+    },
+    {
+      "id": "carousel-panorama-swipe-2",
+      "presetId": "panorama-swipe",
+      "family": "carousel",
+      "path": "assets/carousel-panorama-swipe-2.webp",
+      "sha256": "f281aced3005b5144dba64c22ba70467ce7e734b7e63c06cbbbbea90fbd4126c",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 51954,
+      "sourceGeometry": [
+        {
+          "sha256": "7625115253a1d4b662e8a545191fcdcf1d5f7e9c9f7b20e72d03dfb1fc5ae2c1",
+          "width": 1000,
+          "height": 664
+        }
+      ],
+      "provenanceSha256": "32d5847ced8bbc57314396941010186d7ea6c8924e03fe0f6c35804e462874fd",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "6d56b9d8f26cc542e4ca45780b02eaea9161080da5ba385de8d2d6c3b057697a"
+      }
+    },
+    {
+      "id": "carousel-choice-key-1",
+      "presetId": "choice-key",
+      "family": "carousel",
+      "path": "assets/carousel-choice-key-1.webp",
+      "sha256": "b0ac3ce7612caebcc051d663ae6456e0497b0b26a788cf6ac7c3f9050b78cb99",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 55114,
+      "sourceGeometry": [
+        {
+          "sha256": "42cfe25f89a8a82548e7490a655d74070cb4f05d60599790f4970e50c277fbae",
+          "width": 627,
+          "height": 627
+        }
+      ],
+      "provenanceSha256": "5e926e312d7738f31dff292a454c86dc19a7c466dbc069f2b2ba97bac8824f51",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "8039e49287c2c03a5bb2c87c3748868e949f166be8f2e385a8d88b5ed71d32a0"
+      }
+    },
+    {
+      "id": "carousel-choice-key-2",
+      "presetId": "choice-key",
+      "family": "carousel",
+      "path": "assets/carousel-choice-key-2.webp",
+      "sha256": "56c331d3cac756e7392e837b349675f304d5535f8bcc1186217b7ab10299f841",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 40886,
+      "sourceGeometry": [
+        {
+          "sha256": "a6054a0c90198e928460ce2191c1016fc276cd6d3b77ae81dc78dd9110a67cc0",
+          "width": 627,
+          "height": 627
+        },
+        {
+          "sha256": "42cfe25f89a8a82548e7490a655d74070cb4f05d60599790f4970e50c277fbae",
+          "width": 627,
+          "height": 627
+        }
+      ],
+      "provenanceSha256": "056e6737e41d6095dee5eabdb0f5ec27d1028cfef882c4ec4a3f02740b9b1323",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "a1efb0373a34a0c760e198e0525fcbcd4ea1b926c4adf8f02d74b32428d0ef7a"
+      }
+    },
+    {
+      "id": "carousel-collection-index-1",
+      "presetId": "collection-index",
+      "family": "carousel",
+      "path": "assets/carousel-collection-index-1.webp",
+      "sha256": "96916e80b133c7329d728f72c41d14712e0662b1db4a1294ab3198cd66eaa972",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 42942,
+      "sourceGeometry": [
+        {
+          "sha256": "f6748445eed6e2229eacadd493a17309305d2e05d9ca2d3459a99038a46e78c2",
+          "width": 1000,
+          "height": 772
+        }
+      ],
+      "provenanceSha256": "10d9d2bf8985c76a4d33c2ae4771843906fee7f86a6f3b30068510b4190e641c",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "5a60341170bacddb5540a5d315764f8907bb16bbb325933c4ab88fee9ed0b113"
+      }
+    },
+    {
+      "id": "carousel-collection-index-2",
+      "presetId": "collection-index",
+      "family": "carousel",
+      "path": "assets/carousel-collection-index-2.webp",
+      "sha256": "faf6c901c5f54f640eaf49e9c22854d0998aba3bafa38b2d4c91c8c603f15245",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 31098,
+      "sourceGeometry": [
+        {
+          "sha256": "7625115253a1d4b662e8a545191fcdcf1d5f7e9c9f7b20e72d03dfb1fc5ae2c1",
+          "width": 1000,
+          "height": 664
+        },
+        {
+          "sha256": "f6748445eed6e2229eacadd493a17309305d2e05d9ca2d3459a99038a46e78c2",
+          "width": 1000,
+          "height": 772
+        }
+      ],
+      "provenanceSha256": "58077a1cf0cff37a60af2240321c8b7abcff8b529a3330770ca107e39df84a53",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "9b962b1b9344ce6acbdbc3ab4385ce4686b998884eaaf5985f01ab54849e3b95"
+      }
+    }
+  ]
+}

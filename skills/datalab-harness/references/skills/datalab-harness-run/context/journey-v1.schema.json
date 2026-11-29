@@ -1,0 +1,704 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:datalab:harness:journey-v1",
+  "type": "object",
+  "required": [
+    "version",
+    "lifecycle",
+    "goal",
+    "updatedAt",
+    "wait",
+    "outputs",
+    "pendingAction",
+    "pendingJobs",
+    "onboarding",
+    "hostChecks",
+    "receipt",
+    "context"
+  ],
+  "properties": {
+    "version": { "const": "journey-v1" },
+    "lifecycle": { "enum": ["active", "paused", "stopped"] },
+    "goal": { "type": "string", "minLength": 1 },
+    "updatedAt": { "type": "string", "minLength": 1 },
+    "wait": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "reason",
+            "owner",
+            "message",
+            "nextAction",
+            "resumeCondition"
+          ],
+          "properties": {
+            "reason": {
+              "enum": [
+                "selection",
+                "input",
+                "login",
+                "entitlement",
+                "host-policy",
+                "host-tools",
+                "editor",
+                "job",
+                "review",
+                "uncertain",
+                "user-pause"
+              ]
+            },
+            "owner": {
+              "enum": ["user", "host", "panel", "editor", "controller"]
+            },
+            "message": { "type": "string", "minLength": 1 },
+            "nextAction": { "type": "string", "minLength": 1 },
+            "resumeCondition": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        { "type": "null" }
+      ]
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "outputKey",
+          "outputKind",
+          "status",
+          "requiredRoles",
+          "artifactHashes",
+          "dependsOn",
+          "blockers",
+          "nextAction"
+        ],
+        "properties": {
+          "outputKey": { "type": "string", "minLength": 1 },
+          "outputKind": {
+            "enum": ["draft", "clean-master", "carousel", "short-video"]
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "planned",
+              "running",
+              "saved",
+              "review",
+              "revise",
+              "blocked",
+              "completed",
+              "omitted"
+            ]
+          },
+          "requiredRoles": {
+            "type": "array",
+            "items": { "enum": ["primary", "subtitle", "preview"] },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "artifactHashes": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+          },
+          "dependsOn": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true
+          },
+          "blockers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "reason",
+                "owner",
+                "message",
+                "nextAction",
+                "resumeCondition"
+              ],
+              "properties": {
+                "reason": {
+                  "enum": [
+                    "selection",
+                    "input",
+                    "login",
+                    "entitlement",
+                    "host-policy",
+                    "host-tools",
+                    "editor",
+                    "job",
+                    "review",
+                    "uncertain",
+                    "user-pause"
+                  ]
+                },
+                "owner": {
+                  "enum": ["user", "host", "panel", "editor", "controller"]
+                },
+                "message": { "type": "string", "minLength": 1 },
+                "nextAction": { "type": "string", "minLength": 1 },
+                "resumeCondition": { "type": "string", "minLength": 1 }
+              },
+              "additionalProperties": false
+            }
+          },
+          "nextAction": { "type": "string" }
+        },
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": { "status": { "const": "completed" } },
+              "required": ["status"],
+              "type": "object"
+            },
+            "then": {
+              "properties": {
+                "artifactHashes": { "minItems": 1, "type": "array" }
+              },
+              "type": "object"
+            }
+          }
+        ]
+      }
+    },
+    "pendingAction": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "actionId",
+            "kind",
+            "status",
+            "runId",
+            "blogId",
+            "payloadSha256",
+            "targetRevision",
+            "scriptSha256",
+            "provider",
+            "quote",
+            "requestedAt",
+            "expiresAt",
+            "consentEvidence"
+          ],
+          "properties": {
+            "actionId": { "type": "string", "minLength": 1 },
+            "kind": {
+              "enum": ["paid-narration", "profile-selection", "output-scope"]
+            },
+            "status": {
+              "enum": [
+                "pending",
+                "approved",
+                "running",
+                "done",
+                "rejected",
+                "expired",
+                "uncertain"
+              ]
+            },
+            "runId": { "type": "string", "minLength": 1 },
+            "blogId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+            },
+            "payloadSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "targetRevision": { "type": "string", "minLength": 1 },
+            "scriptSha256": {
+              "anyOf": [
+                { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+                { "type": "null" }
+              ]
+            },
+            "provider": {
+              "anyOf": [
+                { "type": "string", "minLength": 1 },
+                { "type": "null" }
+              ]
+            },
+            "quote": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "required": ["amount", "unit", "count", "expiresAt"],
+                  "properties": {
+                    "amount": { "type": "number", "minimum": 0 },
+                    "unit": { "type": "string", "minLength": 1 },
+                    "count": { "type": "integer", "minimum": 1 },
+                    "expiresAt": {
+                      "anyOf": [
+                        { "type": "string", "minLength": 1 },
+                        { "type": "null" }
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                { "type": "null" }
+              ]
+            },
+            "requestedAt": { "type": "string", "minLength": 1 },
+            "expiresAt": {
+              "anyOf": [
+                { "type": "string", "minLength": 1 },
+                { "type": "null" }
+              ]
+            },
+            "consentEvidence": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "required": ["path", "sha256"],
+                  "properties": {
+                    "path": { "type": "string", "minLength": 1 },
+                    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+                  },
+                  "additionalProperties": false
+                },
+                { "type": "null" }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": { "kind": { "const": "paid-narration" } },
+                "required": ["kind"],
+                "type": "object"
+              },
+              "then": {
+                "properties": {
+                  "quote": { "type": "object" },
+                  "provider": { "type": "string", "minLength": 1 },
+                  "scriptSha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "type": "object"
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": { "enum": ["approved", "running", "done"] }
+                },
+                "required": ["status"],
+                "type": "object"
+              },
+              "then": {
+                "properties": { "consentEvidence": { "type": "object" } },
+                "type": "object"
+              }
+            }
+          ]
+        },
+        { "type": "null" }
+      ]
+    },
+    "pendingJobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["jobId", "tool", "outputKey", "status"],
+        "properties": {
+          "jobId": { "type": "string", "minLength": 1 },
+          "tool": { "type": "string", "minLength": 1 },
+          "outputKey": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["running", "done", "failed", "unknown"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "onboarding": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "onboardingId",
+            "blogId",
+            "profileRevision",
+            "stage",
+            "confirmed",
+            "proposals",
+            "pendingQuestions",
+            "deferred",
+            "updatedAt"
+          ],
+          "properties": {
+            "onboardingId": { "type": "string", "minLength": 1 },
+            "blogId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+            },
+            "profileRevision": {
+              "anyOf": [
+                { "type": "string", "minLength": 1 },
+                { "type": "null" }
+              ]
+            },
+            "stage": {
+              "enum": [
+                "select",
+                "learn",
+                "interview",
+                "preview",
+                "saved",
+                "diagnose"
+              ]
+            },
+            "confirmed": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["field", "value", "origin", "source"],
+                "properties": {
+                  "field": { "type": "string", "minLength": 1 },
+                  "value": {},
+                  "origin": { "enum": ["user", "profile", "mcp"] },
+                  "source": { "type": "string", "minLength": 1 }
+                },
+                "additionalProperties": false
+              }
+            },
+            "proposals": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["field", "value", "source"],
+                "properties": {
+                  "field": { "type": "string", "minLength": 1 },
+                  "value": {},
+                  "source": { "type": "string", "minLength": 1 }
+                },
+                "additionalProperties": false
+              }
+            },
+            "pendingQuestions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["questionId", "field", "prompt"],
+                "properties": {
+                  "questionId": { "type": "string", "minLength": 1 },
+                  "field": { "type": "string", "minLength": 1 },
+                  "prompt": { "type": "string", "minLength": 1 }
+                },
+                "additionalProperties": false
+              }
+            },
+            "deferred": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "uniqueItems": true
+            },
+            "updatedAt": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        { "type": "null" }
+      ]
+    },
+    "hostChecks": {
+      "type": "object",
+      "required": [
+        "fileWrite",
+        "fileReread",
+        "byteSha256",
+        "jsonParse",
+        "schemaValidation",
+        "mediaProbe",
+        "mediaDecode"
+      ],
+      "properties": {
+        "fileWrite": {
+          "type": "object",
+          "required": ["status", "evidence"],
+          "properties": {
+            "status": { "enum": ["passed", "blocked", "not-tested"] },
+            "evidence": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "fileReread": {
+          "type": "object",
+          "required": ["status", "evidence"],
+          "properties": {
+            "status": { "enum": ["passed", "blocked", "not-tested"] },
+            "evidence": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "byteSha256": {
+          "type": "object",
+          "required": ["status", "evidence"],
+          "properties": {
+            "status": { "enum": ["passed", "blocked", "not-tested"] },
+            "evidence": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "jsonParse": {
+          "type": "object",
+          "required": ["status", "evidence"],
+          "properties": {
+            "status": { "enum": ["passed", "blocked", "not-tested"] },
+            "evidence": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "schemaValidation": {
+          "type": "object",
+          "required": ["status", "evidence"],
+          "properties": {
+            "status": { "enum": ["passed", "blocked", "not-tested"] },
+            "evidence": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "mediaProbe": {
+          "type": "object",
+          "required": ["status", "evidence"],
+          "properties": {
+            "status": { "enum": ["passed", "blocked", "not-tested"] },
+            "evidence": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "mediaDecode": {
+          "type": "object",
+          "required": ["status", "evidence"],
+          "properties": {
+            "status": { "enum": ["passed", "blocked", "not-tested"] },
+            "evidence": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "receipt": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": ["path", "sha256"],
+          "properties": {
+            "path": { "type": "string", "minLength": 1 },
+            "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+          },
+          "additionalProperties": false
+        },
+        { "type": "null" }
+      ]
+    },
+    "context": {
+      "type": "object",
+      "required": ["dataRoot", "index", "profileSelection"],
+      "properties": {
+        "dataRoot": { "type": "string", "minLength": 1 },
+        "index": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": ["path", "sha256"],
+              "properties": {
+                "path": { "type": "string", "minLength": 1 },
+                "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+              },
+              "additionalProperties": false
+            },
+            { "type": "null" }
+          ]
+        },
+        "profileSelection": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": ["path", "sha256"],
+              "properties": {
+                "path": { "type": "string", "minLength": 1 },
+                "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+              },
+              "additionalProperties": false
+            },
+            { "type": "null" }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "nativeCheckpoint": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": [
+            "surface",
+            "projectRef",
+            "documentHash",
+            "savedHash",
+            "persistedRevision",
+            "dirty",
+            "saving",
+            "observedAt",
+            "evidence"
+          ],
+          "properties": {
+            "surface": { "enum": ["photo", "video"] },
+            "projectRef": { "type": "string", "minLength": 1 },
+            "documentHash": {
+              "type": "string",
+              "pattern": "^sha256:[a-f0-9]{64}$"
+            },
+            "savedHash": {
+              "type": "string",
+              "pattern": "^sha256:[a-f0-9]{64}$"
+            },
+            "persistedRevision": { "type": "integer", "minimum": 1 },
+            "dirty": { "const": false },
+            "saving": { "const": false },
+            "observedAt": { "type": "string", "minLength": 1 },
+            "evidence": {
+              "type": "object",
+              "required": ["path", "sha256"],
+              "properties": {
+                "path": { "type": "string", "minLength": 1 },
+                "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "version",
+            "surface",
+            "blogId",
+            "browserId",
+            "draftId",
+            "title",
+            "editorSession",
+            "revision",
+            "savedRevision",
+            "dirty",
+            "complete",
+            "observedAt",
+            "documentEvidence",
+            "saveEvidence",
+            "listEvidence"
+          ],
+          "properties": {
+            "version": { "const": "smarteditor-draft-v1" },
+            "surface": { "const": "smarteditor" },
+            "blogId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+            },
+            "browserId": { "type": "string", "minLength": 1 },
+            "draftId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+            "title": { "type": "string", "minLength": 1 },
+            "editorSession": { "type": "string", "minLength": 1 },
+            "revision": { "type": "string", "minLength": 1 },
+            "savedRevision": { "type": "string", "minLength": 1 },
+            "dirty": { "const": false },
+            "complete": { "const": true },
+            "observedAt": { "type": "string", "minLength": 1 },
+            "documentEvidence": {
+              "type": "object",
+              "required": ["path", "sha256"],
+              "properties": {
+                "path": { "type": "string", "minLength": 1 },
+                "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+              },
+              "additionalProperties": false
+            },
+            "saveEvidence": {
+              "type": "object",
+              "required": ["path", "sha256"],
+              "properties": {
+                "path": { "type": "string", "minLength": 1 },
+                "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+              },
+              "additionalProperties": false
+            },
+            "listEvidence": {
+              "type": "object",
+              "required": ["path", "sha256"],
+              "properties": {
+                "path": { "type": "string", "minLength": 1 },
+                "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "intake": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["path", "sha256"],
+          "properties": {
+            "path": { "type": "string", "minLength": 1 },
+            "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "writeReady": {
+      "type": "object",
+      "required": ["hostChecks"],
+      "properties": {
+        "hostChecks": {
+          "type": "object",
+          "required": [
+            "fileWrite",
+            "fileReread",
+            "byteSha256",
+            "jsonParse",
+            "schemaValidation"
+          ],
+          "properties": {
+            "fileWrite": {
+              "type": "object",
+              "required": ["status"],
+              "properties": { "status": { "const": "passed" } }
+            },
+            "fileReread": {
+              "type": "object",
+              "required": ["status"],
+              "properties": { "status": { "const": "passed" } }
+            },
+            "byteSha256": {
+              "type": "object",
+              "required": ["status"],
+              "properties": { "status": { "const": "passed" } }
+            },
+            "jsonParse": {
+              "type": "object",
+              "required": ["status"],
+              "properties": { "status": { "const": "passed" } }
+            },
+            "schemaValidation": {
+              "type": "object",
+              "required": ["status"],
+              "properties": { "status": { "const": "passed" } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "version": "preset-samples-v1",
+  "status": "partial",
+  "reason": "Carousel samples passed independent visual review. Actual I2V source and native MP4 samples exist; video revisions and final WebM visual acceptance remain pending. No still-only substitute is accepted.",
+  "missing": [
+    "short-video-action-step.webm",
+    "short-video-archive-current.webm",
+    "short-video-detail-reveal.webm",
+    "short-video-explain-cutaway.webm",
+    "short-video-immersive-scene.webm",
+    "short-video-presenter-context.webm",
+    "short-video-recap-checkpoint.webm",
+    "short-video-wide-context.webm"
+  ],
+  "assets": [
+    {
+      "path": "carousel-comparison-pair-1.webp",
+      "presetId": "comparison-pair",
+      "family": "carousel",
+      "sha256": "aa53bf53bc30505043d945668cae6dfd12aa6dc4273302a5345f008ab768e086",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 37006
+    },
+    {
+      "path": "carousel-comparison-pair-2.webp",
+      "presetId": "comparison-pair",
+      "family": "carousel",
+      "sha256": "f8014a70b616fca5b4707a58b646f4610a8c2942c5f6406463dd8330587921b0",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 28832
+    },
+    {
+      "path": "carousel-contact-sheet-1.webp",
+      "presetId": "contact-sheet",
+      "family": "carousel",
+      "sha256": "654fc1a5f81292f1c1eaba45f885be4ca720519c5e5dc683b2de6ede288f0779",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 58334
+    },
+    {
+      "path": "carousel-contact-sheet-2.webp",
+      "presetId": "contact-sheet",
+      "family": "carousel",
+      "sha256": "23b25b7d7a76c2d8ace4c8166ced8a32c17a3994d3395ae397fb5056f6b74354",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 65668
+    },
+    {
+      "path": "carousel-detail-focus-1.webp",
+      "presetId": "detail-focus",
+      "family": "carousel",
+      "sha256": "aaea2b0b3f14f3eb28a2cab2baa8a0e7cab6952fb9ec36ed17c06f593d458227",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 44438
+    },
+    {
+      "path": "carousel-detail-focus-2.webp",
+      "presetId": "detail-focus",
+      "family": "carousel",
+      "sha256": "563d99d7c7940018d2eef880652b2107c5c935316e040028dc071ae16fd9aa97",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 31152
+    },
+    {
+      "path": "carousel-editorial-frame-1.webp",
+      "presetId": "editorial-frame",
+      "family": "carousel",
+      "sha256": "8268cdc0c0385d27c2f5a185f4a15aea2dfc506d56010dca37eef0ce05be098f",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 53222
+    },
+    {
+      "path": "carousel-editorial-frame-2.webp",
+      "presetId": "editorial-frame",
+      "family": "carousel",
+      "sha256": "1e5aaa0262f915eaf49527dc212f70a8b44637f693a197bda8a4bbcb6e0de23e",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 40864
+    },
+    {
+      "path": "carousel-info-checkpoint-1.webp",
+      "presetId": "info-checkpoint",
+      "family": "carousel",
+      "sha256": "5018af9c485cf88df72e363fcc8080b8927a8932d04f95fac5b105f1f0cb059f",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 37962
+    },
+    {
+      "path": "carousel-info-checkpoint-2.webp",
+      "presetId": "info-checkpoint",
+      "family": "carousel",
+      "sha256": "0c3f3f0cda71af7159c2d73b8d0e501788a0582ad92b0276c4d606cbdeaaf5f4",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 10410
+    },
+    {
+      "path": "carousel-narrative-sequence-1.webp",
+      "presetId": "narrative-sequence",
+      "family": "carousel",
+      "sha256": "fd477bf447d365b72236f8e892db9e68d0b1765a65f4d40652438a22c606f340",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 54510
+    },
+    {
+      "path": "carousel-narrative-sequence-2.webp",
+      "presetId": "narrative-sequence",
+      "family": "carousel",
+      "sha256": "8ce6a0f1db659e8249799f47b2a93a399fb55987053f01bf06bd8d19472d4f11",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 35806
+    },
+    {
+      "path": "carousel-people-story-1.webp",
+      "presetId": "people-story",
+      "family": "carousel",
+      "sha256": "99746696c6357140f6b022bb1a278aec03de4ed1ee9a4a6b9c6a31b170f580a6",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 45588
+    },
+    {
+      "path": "carousel-people-story-2.webp",
+      "presetId": "people-story",
+      "family": "carousel",
+      "sha256": "5eaefe68369d5275934ebe90047b6c35fd78b9decbb41ac8f33a24fad6c62bb2",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 31710
+    },
+    {
+      "path": "carousel-photo-hero-1.webp",
+      "presetId": "photo-hero",
+      "family": "carousel",
+      "sha256": "15b4b67fbb57a01a59ec0e741d0c196b7f0064e1cc72fa2d96306b9c542ed180",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 70576
+    },
+    {
+      "path": "carousel-photo-hero-2.webp",
+      "presetId": "photo-hero",
+      "family": "carousel",
+      "sha256": "a9be5c287b23e21482b73f674ce13f30b51aa592d9f8aa8242ec6ce0cad1fb7f",
+      "mime": "image/webp",
+      "width": 480,
+      "height": 600,
+      "bytes": 55372
+    }
+  ],
+  "carouselReview": {
+    "decision": "pass",
+    "reviewer": "gpt-6-astra",
+    "date": "2026-11-06",
+    "pages": 16,
+    "presets": 8,
+    "reportSha256": "3de2d79ea7a3424ddd2dadc530da780a3a7c9ea355a2913dc439d58b1786bb47",
+    "scope": "Exact shipped WebP hashes; 15 identical to accepted v2 and one corrected label reviewed at original and reduced sizes. Sample geometry is not preset authority."
+  }
+}

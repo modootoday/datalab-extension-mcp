@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:datalab:harness:media-scene-plan-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "outputKind",
+    "catalogSha256",
+    "selection",
+    "guidance",
+    "scenes"
+  ],
+  "properties": {
+    "version": {
+      "const": "media-scene-plan-v1"
+    },
+    "outputKind": {
+      "enum": ["carousel", "short-video"]
+    },
+    "catalogSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "preferredIds"],
+      "properties": {
+        "mode": {
+          "enum": ["auto", "preferred"]
+        },
+        "preferredIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "guidance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "loadedSkills"],
+      "properties": {
+        "mode": {
+          "enum": ["modoo-skills", "builtin-restricted"]
+        },
+        "loadedSkills": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "sourceRefs",
+          "observations",
+          "presetId",
+          "rationale",
+          "composition",
+          "subtitle",
+          "narration",
+          "assemblyProvider"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sourceRefs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "observations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "presetId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "composition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "durationMs": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "subtitle": {
+            "type": "string"
+          },
+          "narration": {
+            "type": "string"
+          },
+          "assemblyProvider": {
+            "const": "datalab"
+          },
+          "sceneAssetProviders": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "authorizationIds": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "compositionRefs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^(carousel|short-video):[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "sha256", "width", "height"],
+        "properties": {
+          "ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "orientation": {
+            "enum": ["landscape", "portrait", "square"]
+          }
+        }
+      },
+      "description": "Observed original dimensions after orientation metadata is applied; not preview or destination dimensions. Optional for historical plan compatibility."
+    },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "description": "Actual chosen destination canvas; independent of input source aspect and onboarding preview size."
+    }
+  }
+}

@@ -31,7 +31,11 @@ export type {
   SnippetHost,
 } from "./types.js";
 
-import { antigravityFileHost, antigravitySkills } from "./antigravity.js";
+import {
+  antigravityCliHost,
+  antigravityFileHost,
+  antigravitySkills,
+} from "./antigravity.js";
 import { claudeCliHost, claudeInstallable, claudeSkills } from "./claude.js";
 import {
   claudeDesktopCodeFileHost,
@@ -54,9 +58,9 @@ import { cursorFileHost, cursorSkills } from "./cursor.js";
 import { geminiCliHost, geminiInstallable, geminiSkills } from "./gemini.js";
 import { junieFileHost, junieSkills } from "./junie.js";
 import { kiroFileHost, kiroSkills } from "./kiro.js";
-import { lmstudioSkills, lmstudioSnippetHost } from "./lmstudio.js";
+import { lmstudioFileHost, lmstudioSkills } from "./lmstudio.js";
 import { opencodeSkills, opencodeSnippetHost } from "./opencode.js";
-import { vscodeSkills, vscodeSnippetHost } from "./vscode.js";
+import { vscodeCliHost, vscodeSkills, vscodeSnippetHost } from "./vscode.js";
 import { warpSkills, warpSnippetHost } from "./warp.js";
 import { windsurfFileHost, windsurfSkills } from "./windsurf.js";
 import { zedSkills, zedSnippetHost } from "./zed.js";
@@ -71,6 +75,8 @@ export const CLI_HOSTS: CliHost[] = [
   claudeCliHost,
   codexCliHost,
   geminiCliHost,
+  antigravityCliHost,
+  vscodeCliHost,
 ];
 
 // ---------------------------------------------------------------------------
@@ -96,6 +102,7 @@ export const FILE_HOSTS: FileHost[] = [
   junieFileHost,
   kiroFileHost,
   antigravityFileHost,
+  lmstudioFileHost,
 ];
 
 /** The config entry a Tier-2 host receives, chosen by its entryKind. */
@@ -119,7 +126,6 @@ export const SNIPPET_HOSTS: SnippetHost[] = [
   opencodeSnippetHost,
   zedSnippetHost,
   clineSnippetHost,
-  lmstudioSnippetHost,
   warpSnippetHost,
   claudeDesktopLinuxSnippetHost,
   codexConfigOnlySnippetHost,
@@ -210,8 +216,8 @@ export const SKILL_HOSTS: ReadonlyArray<HostDescriptor> = [
     skills: clineSkills,
   },
   {
-    id: lmstudioSnippetHost.id,
-    displayName: lmstudioSnippetHost.displayName,
+    id: lmstudioFileHost.id,
+    displayName: lmstudioFileHost.displayName,
     skills: lmstudioSkills,
   },
   {

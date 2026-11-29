@@ -1,7 +1,29 @@
-import type { SkillPlacement, SnippetHost } from "./types.js";
+import { buildEnv, launchArgv, SERVER_NAME } from "./entries.js";
+import type { CliHost, SkillPlacement, SnippetHost } from "./types.js";
 import { joinPath, resolveHostPath, type PathIo } from "./paths.js";
 import { agentsSkillsDir } from "./skills-dir.js";
 import { fileOrParentExists, jsonSnippet } from "./snippets.js";
+
+export const vscodeCliHost: CliHost = {
+  // JSON payload passed through argv; restricted to POSIX where no cmd.exe
+  // quoting layer can mangle embedded double quotes. Windows uses the snippet host.
+  id: "vscode",
+  tier: 1,
+  displayName: "VS Code",
+  bin: "code",
+  platforms: ["darwin", "linux"],
+  buildAddArgs(opts) {
+    const [command, ...args] = launchArgv(opts);
+    const payload = JSON.stringify({
+      name: SERVER_NAME,
+      type: "stdio",
+      command,
+      args,
+      env: buildEnv(opts),
+    });
+    return ["--add-mcp", payload];
+  },
+};
 
 /**
  * The editor's per-user data directory. Only the stable variant is resolved;
@@ -25,7 +47,10 @@ export const vscodeSnippetHost: SnippetHost = {
   id: "vscode",
   tier: 3,
   displayName: "VS Code",
-  async detect(io) {
+  async detect(io, ctx) {
+    if (ctx.cliDetected.has("vscode")) {
+      return false;
+    }
     const path = vscodeConfigPath(io);
     if (path === null) {
       return false;

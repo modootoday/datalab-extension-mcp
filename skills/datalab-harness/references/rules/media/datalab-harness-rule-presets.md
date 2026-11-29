@@ -1,0 +1,35 @@
+# Native presets, transitions and redaction
+
+Read current schemas through [datalab-harness-rule-discovery](../tools/datalab-harness-rule-discovery.md) (read `references/rules/tools/datalab-harness-rule-discovery.md`). These are optional composition choices, not automatic production steps. The selected blog's resolved design and source content decide which to use. Read actual preset expansion, measurements and pixels; a preset name is not QA evidence.
+
+Native preset expansion is a starting proposal. The reusable family constrains purpose, hierarchy, protected evidence and allowed variants; actual crop, placement, scale, text wrapping, timing, transitions and motion require source-specific visual correction under [photo geometry](photo/datalab-harness-rule-photo-advanced.md) (read `references/rules/media/photo/datalab-harness-rule-photo-advanced.md`) and [video scene control](video/datalab-harness-rule-video-advanced.md) (read `references/rules/media/video/datalab-harness-rule-video-advanced.md`). Never treat demonstration coordinates or durations as fixed preset requirements.
+
+## Opening and geometry
+
+When no editor tab exists, inspect needs_editor.action.reasonCode/deeplink. Only write-tier tools auto-open managed photo/video tabs. Read-tier tools, including preview, export and job_status, do not; export still requires a journal job-start intent. To read first use discovered tab_open on the exact returned DataLab editor URL, then read project_get and the canvas/timeline. Do not repeat a failed write to open a tab. BRIDGE_TIMEOUT/PAGE_NOT_LISTENING with an existing tab requires bounded read-only recovery, not a duplicate tab. SmartEditor uses editor_open_window with the explicit cancellation policy in [restore popup](../tools/editors/datalab-harness-rule-restore-popup.md) (read `references/rules/tools/editors/datalab-harness-rule-restore-popup.md`). Request restorePopup:cancel for authorized fresh opening/new-document transitions, verify the outcome, and keep an unknown existing/restored document protected.
+
+Canvas resize accepts preset OR explicit width/height, never both. Native thumbnail safeAreas are normalized guidance rectangles, not export crops or a guarantee that content fits. Check the selected page and actual export dimensions. Portrait video is 1080x1350; shorts remains 1080x1920.
+
+## Transitions and captions
+
+Discover supported effects, including iris/blinds/dip, whip directions and zoom-punch-in. Read diagnostics:true for the actual transition window/rendersAs. Use that window, not a fixed 500ms assumption, to choose frame-grid samples before, midway and after. transition_ms alone changes an existing transition and must fail when none exists. Photo slideshow transitions need their own readback; still exports do not prove slideshow playback.
+
+Native subtitle presets expand through video_subtitle_style_set; an explicit style overrides preset fields. Inspect all resolved subtitleStyle fields, wrapping and actual shadow/outline/background rendering. Keep cue changes independent of the picture/overlay transition; dip must not cover subtitles. Retain final subtitleCues as concise screen-caption evidence. Delivered SRT follows the detailed narration and actual speech timing under [narration policy](datalab-harness-rule-narration.md) (read `references/rules/media/datalab-harness-rule-narration.md`). Background-image fixtures distinguish masks and trails more reliably than coincident text on flat colors. A transient outgoing/incoming overlay overlap is judged against the transition intent.
+
+## Redaction and looks
+
+photo_redact_add uses page pixels; video_redact_add uses canvas pixels and timeline milliseconds, with optional linear keyframes. Always state the page/scene and intended interval. Re-read r- nodes after mode/strength updates. Inspect exact exported pixels at start/middle/end, moving bounds and edges; a successful call alone does not prove sensitive content is unreadable. Blur is not certified anonymization. Photo SVG export must fail when the page contains redaction.
+
+For pixel containment comparisons, first stabilize requested fonts/images and save a measured baseline. If pixels outside the box differ, locate the changes before blaming redaction; an unchanged documentHash does not prove font pixels are stable. Preserve both baseline exports. Lossy MP4/JPEG comparisons require codec-aware review, not an exact-zero threshold.
+
+food-_, product-white and film-_ are looks, not recovered detail or background removal. Synthetic charts can test plumbing, not whether a real meal/product looks natural. Do not infer video scene look support from photo filter enums.
+
+## Automatic edit and undo
+
+video_auto_edit accepts optional style packs and selected stages. The style contract is one history step for changed content, zero for no change, reported as data.undoSteps when style is supplied. The internal executor detail is flattened into MCP data; do not read data.detail.undoSteps or require this field when style is omitted. Native reacceptance verified repeated reframe/minimal returns commands:0/undoSteps:0 at the same documentHash; one freshly targeted undo restores H0 and retains prior text. A subsequent stages-only no-op preserved redo back to H1. Runtime revision may still increase, so always re-read target identity; never replay an old revision or equate revision movement with content/history change. Numeric history depth was not exposed; functional undo/redo is evidence, not a measured depth counter. After EACH authorized undo stop when the baseline returns. Do not use old two-undo advice, keep undoing unrelated edits, or auto-edit simply because a pack exists. Exact motion intensity is unverified when readback exposes only its name.
+
+## First font render
+
+Global fontsReady does not certify every character subset, stylesheet declaration or actual rendered font. CSS-wait reacceptance passed all six combinations of grouped/non-grouped Nanum Brush Script and Pretendard on active/all exports: cold first PNGs before preview/measurement matched prepared PNG bytes/pixels, with the intended typography visibly present. The corrected server contract waits for stylesheet load/error and probes actual canvas glyph rendering within the existing four-second deadline. Do not retain unconditional warmup/re-export as a production requirement after this acceptance.
+
+This is acceptance on the observed normal connection, not a slow-network guarantee. The server may continue with fallback when its deadline expires. Preserve first output during font regression tests; neither pixel equality alone (both could be fallback) nor global fontsReady proves success. Inspect the actual intended font, lines and file-bound measurements. Wrong/fallback output remains revise; use prepared export as a separately reviewed recovery when needed. Do not blame grouping or cache for the previous CSS-registration race; the server corrected that causal explanation. No fixed sleep, deadline extension, network-policy change or blanket approval follows from this fix.

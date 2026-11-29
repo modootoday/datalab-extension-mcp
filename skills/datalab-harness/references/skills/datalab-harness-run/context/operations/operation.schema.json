@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:datalab:harness:operation-v2",
+  "type": "object",
+  "required": ["operationId", "operationKind", "tool", "args", "status"],
+  "properties": {
+    "operationId": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "operationKind": {
+      "enum": ["read", "mutation", "job-start", "artifact-save"]
+    },
+    "tool": { "type": "string", "minLength": 1 },
+    "args": { "type": "object" },
+    "status": {
+      "enum": ["not-started", "in-flight", "confirmed", "uncertain", "rejected"]
+    },
+    "browser": { "type": "string", "minLength": 1 },
+    "target": { "type": "object", "minProperties": 1 },
+    "intentFile": { "type": "string", "minLength": 1 },
+    "intentHash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "phase": { "enum": ["preparation", "assets", "content", "export"] },
+    "registeredProbe": { "const": "smarteditor-theme-sources-v1" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "operationKind": {
+            "enum": ["mutation", "job-start", "artifact-save"]
+          }
+        },
+        "required": ["operationKind"],
+        "type": "object"
+      },
+      "then": {
+        "required": ["browser", "target", "intentFile", "intentHash", "phase"],
+        "properties": {
+          "browser": { "type": "string", "minLength": 1 },
+          "target": {
+            "type": "object",
+            "required": ["runId", "blogId", "native"],
+            "properties": {
+              "runId": { "type": "string", "minLength": 1 },
+              "blogId": { "type": "string", "minLength": 1 },
+              "native": { "type": "object", "minProperties": 1 }
+            },
+            "additionalProperties": false
+          },
+          "intentFile": { "type": "string", "minLength": 1 },
+          "intentHash": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "phase": { "enum": ["preparation", "assets", "content", "export"] }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "if": {
+        "properties": { "phase": { "const": "preparation" } },
+        "required": ["phase"]
+      },
+      "then": {
+        "properties": {
+          "tool": {
+            "enum": [
+              "tab_list",
+              "tab_focus",
+              "tab_open",
+              "editor_open_window",
+              "editor_debug"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["registeredProbe"],
+        "properties": { "registeredProbe": {} }
+      },
+      "then": {
+        "required": ["registeredProbe", "phase", "operationKind"],
+        "properties": {
+          "tool": { "const": "editor_debug" },
+          "phase": { "const": "preparation" },
+          "operationKind": { "const": "mutation" },
+          "args": {
+            "$ref": "urn:datalab:harness:readonly-theme-probe-args-v1"
+          },
+          "registeredProbe": { "const": "smarteditor-theme-sources-v1" }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["tool", "phase"],
+        "properties": {
+          "tool": { "const": "editor_debug" },
+          "phase": { "const": "preparation" }
+        }
+      },
+      "then": {
+        "required": ["registeredProbe", "phase", "operationKind"],
+        "properties": {
+          "tool": { "const": "editor_debug" },
+          "phase": { "const": "preparation" },
+          "operationKind": { "const": "mutation" },
+          "args": {
+            "$ref": "urn:datalab:harness:readonly-theme-probe-args-v1"
+          },
+          "registeredProbe": { "const": "smarteditor-theme-sources-v1" }
+        }
+      }
+    }
+  ]
+}

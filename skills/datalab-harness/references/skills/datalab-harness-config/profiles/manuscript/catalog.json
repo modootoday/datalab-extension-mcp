@@ -1,0 +1,2098 @@
+{
+  "version": "manuscript-presets-v4",
+  "presets": {
+    "photo-essay": {
+      "id": "photo-essay",
+      "label": "사진 에세이형",
+      "layout": {
+        "alignment": "center",
+        "sentenceBreaks": "meaning",
+        "blankLinesBetweenBlocks": 2,
+        "headings": {
+          "enabled": true,
+          "kind": "sectionTitle",
+          "numbered": false
+        },
+        "dividers": {
+          "placement": "between-sections",
+          "design": "default"
+        },
+        "images": {
+          "scope": "semantic-section",
+          "minPerSection": 1,
+          "placement": "interleaved",
+          "allowRepeated": false,
+          "acceptedKinds": [
+            "photo",
+            "video-frame",
+            "screenshot",
+            "diagram",
+            "illustration"
+          ]
+        },
+        "typography": {
+          "roles": {
+            "body": {
+              "font": "nanumgothic",
+              "size": 16,
+              "lineHeight": 1.8
+            },
+            "heading": {
+              "font": "nanumgothic",
+              "size": 19,
+              "lineHeight": 1.8
+            },
+            "quote": {
+              "font": "nanummyeongjo",
+              "size": 19,
+              "lineHeight": 1.8
+            }
+          }
+        }
+      },
+      "structureGuidance": "장면 사진 → 짧은 관찰·감정 → 다음 장면. 시간·장소 전환은 사진과 여백으로 연결한다.",
+      "research": {
+        "sampleUrls": [
+          "https://m.blog.naver.com/rich1000ceo/224453709720",
+          "https://m.blog.naver.com/lilylilyou/224460983267",
+          "https://m.blog.naver.com/yujinchoe0818/224462361546",
+          "https://m.blog.naver.com/hellomee7/224454231218"
+        ],
+        "basis": "Observed structure across a small purposive sample; authored reusable synthesis, not copied templates, a prevalence estimate or ranking proof."
+      },
+      "composition": {
+        "requiredBlocks": ["gallery-strip"],
+        "optionalBlocks": [
+          "lead-summary",
+          "scope-context",
+          "observation-entry"
+        ],
+        "requiredInputs": ["scenes", "sources"],
+        "orderedStages": ["opening", "scene-sequence", "closing"],
+        "completion": "Every required input/block must be present in a bound plan and verified natively; missing data is revise, never invented."
+      }
+    },
+    "step-guide": {
+      "id": "step-guide",
+      "label": "단계 안내형",
+      "layout": {
+        "alignment": "left",
+        "sentenceBreaks": "sentence",
+        "blankLinesBetweenBlocks": 1,
+        "headings": {
+          "enabled": true,
+          "kind": "sectionTitle",
+          "numbered": true
+        },
+        "dividers": {
+          "placement": "between-sections",
+          "design": "default"
+        },
+        "images": {
+          "scope": "semantic-section",
+          "minPerSection": 1,
+          "placement": "after-step",
+          "allowRepeated": false,
+          "acceptedKinds": [
+            "photo",
+            "video-frame",
+            "screenshot",
+            "diagram",
+            "illustration"
+          ]
+        },
+        "typography": {
+          "roles": {
+            "body": {
+              "font": "nanumgothic",
+              "size": 16,
+              "lineHeight": 1.8
+            },
+            "heading": {
+              "font": "nanumgothic",
+              "size": 19,
+              "lineHeight": 1.8
+            },
+            "quote": {
+              "font": "nanummyeongjo",
+              "size": 19,
+              "lineHeight": 1.8
+            }
+          }
+        }
+      },
+      "structureGuidance": "목표/준비 → 번호 붙인 동작 → 단계별 결과 이미지 → 오류·마무리. 코드·URL·명령과 표는 문장 개행에서 제외한다.",
+      "research": {
+        "sampleUrls": [
+          "https://m.blog.naver.com/yupicklog/224461090849",
+          "https://m.blog.naver.com/younani46/224451132028",
+          "https://m.blog.naver.com/knowhowseller/224455879874"
+        ],
+        "basis": "Observed structure across a small purposive sample; authored reusable synthesis, not copied templates, a prevalence estimate or ranking proof."
+      },
+      "composition": {
+        "requiredBlocks": ["materials-and-measures", "caution-checkpoint"],
+        "optionalBlocks": [
+          "data-table",
+          "scope-context",
+          "concept-action-check",
+          "update-navigation"
+        ],
+        "requiredInputs": ["orderedSteps", "observedResults"],
+        "orderedStages": ["goal", "preparation", "steps", "verification"],
+        "completion": "Every required input/block must be present in a bound plan and verified natively; missing data is revise, never invented."
+      }
+    },
+    "comparison": {
+      "id": "comparison",
+      "label": "비교형",
+      "layout": {
+        "alignment": "left",
+        "sentenceBreaks": "paragraph",
+        "blankLinesBetweenBlocks": 1,
+        "headings": {
+          "enabled": true,
+          "kind": "sectionTitle",
+          "numbered": true
+        },
+        "dividers": {
+          "placement": "between-sections",
+          "design": "default"
+        },
+        "images": {
+          "scope": "semantic-section",
+          "minPerSection": 1,
+          "placement": "interleaved",
+          "allowRepeated": false,
+          "acceptedKinds": [
+            "photo",
+            "video-frame",
+            "screenshot",
+            "diagram",
+            "illustration"
+          ]
+        },
+        "typography": {
+          "roles": {
+            "body": {
+              "font": "nanumgothic",
+              "size": 16,
+              "lineHeight": 1.8
+            },
+            "heading": {
+              "font": "nanumgothic",
+              "size": 19,
+              "lineHeight": 1.8
+            },
+            "quote": {
+              "font": "nanummyeongjo",
+              "size": 19,
+              "lineHeight": 1.8
+            }
+          }
+        }
+      },
+      "structureGuidance": "같은 기준의 A/B 또는 전후 이미지와 짧은 해설 → 차이와 선택. 실제 동일 대상·조건을 확인하며 가짜 전후·성능 수치를 만들지 않는다.",
+      "research": {
+        "sampleUrls": [
+          "https://m.blog.naver.com/yupicklog/224461090849",
+          "https://m.blog.naver.com/lilylilyou/224460983267",
+          "https://m.blog.naver.com/jdy765/224448320899"
+        ],
+        "basis": "Observed structure across a small purposive sample; authored reusable synthesis, not copied templates, a prevalence estimate or ranking proof."
+      },
+      "composition": {
+        "requiredBlocks": ["paired-evidence"],
+        "optionalBlocks": ["data-table", "caution-checkpoint", "scope-context"],
+        "requiredInputs": ["criteria", "leftSource", "rightSource"],
+        "orderedStages": ["context", "same-axis-comparison", "selection"],
+        "completion": "Every required input/block must be present in a bound plan and verified natively; missing data is revise, never invented."
+      }
+    },
+    "checklist": {
+      "id": "checklist",
+      "label": "체크리스트형",
+      "layout": {
+        "alignment": "left",
+        "sentenceBreaks": "sentence",
+        "blankLinesBetweenBlocks": 1,
+        "headings": {
+          "enabled": true,
+          "kind": "sectionTitle",
+          "numbered": true
+        },
+        "dividers": {
+          "placement": "between-sections",
+          "design": "default"
+        },
+        "images": {
+          "scope": "semantic-section",
+          "minPerSection": 1,
+          "placement": "section-start",
+          "allowRepeated": false,
+          "acceptedKinds": [
+            "photo",
+            "video-frame",
+            "screenshot",
+            "diagram",
+            "illustration"
+          ]
+        },
+        "typography": {
+          "roles": {
+            "body": {
+              "font": "nanumgothic",
+              "size": 16,
+              "lineHeight": 1.8
+            },
+            "heading": {
+              "font": "nanumgothic",
+              "size": 19,
+              "lineHeight": 1.8
+            },
+            "quote": {
+              "font": "nanummyeongjo",
+              "size": 19,
+              "lineHeight": 1.8
+            }
+          }
+        }
+      },
+      "structureGuidance": "출발/실행 전 상황 → 범주별 소제목과 체크 항목 → 요약. 각 범주에 관련 시각 자료를 배치하되 항목 한 줄마다 장식 이미지를 반복하지 않는다.",
+      "research": {
+        "sampleUrls": [
+          "https://m.blog.naver.com/mindharmony/224460617905",
+          "https://m.blog.naver.com/rich1000ceo/224453709720",
+          "https://m.blog.naver.com/iih7105/224445579127"
+        ],
+        "basis": "Observed structure across a small purposive sample; authored reusable synthesis, not copied templates, a prevalence estimate or ranking proof."
+      },
+      "composition": {
+        "requiredBlocks": ["materials-and-measures"],
+        "optionalBlocks": [
+          "caution-checkpoint",
+          "scope-context",
+          "concept-action-check"
+        ],
+        "requiredInputs": ["groups", "items"],
+        "orderedStages": ["purpose", "grouped-checks", "summary"],
+        "completion": "Every required input/block must be present in a bound plan and verified natively; missing data is revise, never invented."
+      }
+    },
+    "story-review": {
+      "id": "story-review",
+      "label": "후기 흐름형",
+      "layout": {
+        "alignment": "center",
+        "sentenceBreaks": "meaning",
+        "blankLinesBetweenBlocks": 2,
+        "headings": {
+          "enabled": true,
+          "kind": "sectionTitle",
+          "numbered": false
+        },
+        "dividers": {
+          "placement": "between-sections",
+          "design": "default"
+        },
+        "images": {
+          "scope": "semantic-section",
+          "minPerSection": 1,
+          "placement": "interleaved",
+          "allowRepeated": false,
+          "acceptedKinds": [
+            "photo",
+            "video-frame",
+            "screenshot",
+            "diagram",
+            "illustration"
+          ]
+        },
+        "typography": {
+          "roles": {
+            "body": {
+              "font": "nanumgothic",
+              "size": 16,
+              "lineHeight": 1.8
+            },
+            "heading": {
+              "font": "nanumgothic",
+              "size": 19,
+              "lineHeight": 1.8
+            },
+            "quote": {
+              "font": "nanummyeongjo",
+              "size": 19,
+              "lineHeight": 1.8
+            }
+          }
+        }
+      },
+      "structureGuidance": "처음의 기대/불편 → 실제 장면별 사진과 관찰 → 좋았던 점·아쉬움·개인 취향. 방문·구매 사실은 별도 사실 규칙을 따른다.",
+      "research": {
+        "sampleUrls": [
+          "https://m.blog.naver.com/jdy765/224448320899",
+          "https://m.blog.naver.com/kimraaaaaaa/224463633855",
+          "https://m.blog.naver.com/yujinchoe0818/224462361546",
+          "https://m.blog.naver.com/hellomee7/224454231218"
+        ],
+        "basis": "Observed structure across a small purposive sample; authored reusable synthesis, not copied templates, a prevalence estimate or ranking proof."
+      },
+      "composition": {
+        "requiredBlocks": ["lead-summary"],
+        "optionalBlocks": [
+          "paired-evidence",
+          "quote-comment",
+          "scope-context",
+          "observation-entry"
+        ],
+        "requiredInputs": ["observations", "sources"],
+        "orderedStages": ["expectation", "observed-scenes", "reflection"],
+        "completion": "Every required input/block must be present in a bound plan and verified natively; missing data is revise, never invented."
+      }
+    },
+    "compact-reference": {
+      "id": "compact-reference",
+      "label": "정보 요약형",
+      "layout": {
+        "alignment": "left",
+        "sentenceBreaks": "paragraph",
+        "blankLinesBetweenBlocks": 1,
+        "headings": {
+          "enabled": true,
+          "kind": "sectionTitle",
+          "numbered": true
+        },
+        "dividers": {
+          "placement": "between-sections",
+          "design": "default"
+        },
+        "images": {
+          "scope": "semantic-section",
+          "minPerSection": 1,
+          "placement": "section-start",
+          "allowRepeated": false,
+          "acceptedKinds": [
+            "photo",
+            "video-frame",
+            "screenshot",
+            "diagram",
+            "illustration"
+          ]
+        },
+        "typography": {
+          "roles": {
+            "body": {
+              "font": "nanumgothic",
+              "size": 16,
+              "lineHeight": 1.8
+            },
+            "heading": {
+              "font": "nanumgothic",
+              "size": 19,
+              "lineHeight": 1.8
+            },
+            "quote": {
+              "font": "nanummyeongjo",
+              "size": 19,
+              "lineHeight": 1.8
+            }
+          }
+        }
+      },
+      "structureGuidance": "핵심 답 → 항목별 설명·표/도식·스크린샷 → 필요한 주의점. 순위·공식 요건을 추측하지 않고 긴 설명은 작은 정보 단위로 나눈다.",
+      "research": {
+        "sampleUrls": [
+          "https://m.blog.naver.com/mindharmony/224460617905",
+          "https://m.blog.naver.com/knowhowseller/224455879874",
+          "https://m.blog.naver.com/iih7105/224445579127"
+        ],
+        "basis": "Observed structure across a small purposive sample; authored reusable synthesis, not copied templates, a prevalence estimate or ranking proof."
+      },
+      "composition": {
+        "requiredBlocks": ["lead-summary", "data-table"],
+        "optionalBlocks": ["linked-item-card"],
+        "requiredInputs": ["confirmedFacts", "units"],
+        "orderedStages": ["answer", "reference-details", "limits"],
+        "completion": "Every required input/block must be present in a bound plan and verified natively; missing data is revise, never invented."
+      }
+    },
+    "curated-roundup": {
+      "id": "curated-roundup",
+      "label": "항목 모음형",
+      "layout": {
+        "alignment": "left",
+        "sentenceBreaks": "paragraph",
+        "blankLinesBetweenBlocks": 1,
+        "headings": {
+          "enabled": true,
+          "kind": "sectionTitle",
+          "numbered": true
+        },
+        "dividers": {
+          "placement": "between-sections",
+          "design": "default"
+        },
+        "images": {
+          "scope": "semantic-section",
+          "minPerSection": 1,
+          "placement": "interleaved",
+          "allowRepeated": false,
+          "acceptedKinds": [
+            "photo",
+            "video-frame",
+            "screenshot",
+            "diagram",
+            "illustration"
+          ]
+        },
+        "typography": {
+          "roles": {
+            "body": {
+              "font": "nanumgothic",
+              "size": 16,
+              "lineHeight": 1.8
+            },
+            "heading": {
+              "font": "nanumgothic",
+              "size": 19,
+              "lineHeight": 1.8
+            },
+            "quote": {
+              "font": "nanummyeongjo",
+              "size": 19,
+              "lineHeight": 1.8
+            }
+          }
+        }
+      },
+      "structureGuidance": "index → repeated-item-fields → selection-help",
+      "research": {
+        "sampleUrls": [
+          "https://m.blog.naver.com/nicenalee/224457868230",
+          "https://m.blog.naver.com/benefit_note/224461870209",
+          "https://m.blog.naver.com/swcf_kr/224447451142",
+          "https://m.blog.naver.com/nowgoyang/224453337432"
+        ],
+        "basis": "Common cross-category synthesis from observed structure; authored defaults, not copied content."
+      },
+      "composition": {
+        "requiredBlocks": ["lead-summary", "linked-item-card"],
+        "optionalBlocks": [
+          "data-table",
+          "gallery-strip",
+          "scope-context",
+          "variant-delta"
+        ],
+        "requiredInputs": ["items", "confirmedLinks"],
+        "orderedStages": ["index", "repeated-item-fields", "selection-help"],
+        "completion": "Every required input/block must be present in a bound plan and verified natively; missing data is revise, never invented."
+      }
+    },
+    "troubleshooting": {
+      "id": "troubleshooting",
+      "label": "분기 진단형",
+      "layout": {
+        "alignment": "left",
+        "sentenceBreaks": "paragraph",
+        "blankLinesBetweenBlocks": 1,
+        "headings": {
+          "enabled": true,
+          "kind": "sectionTitle",
+          "numbered": true
+        },
+        "dividers": {
+          "placement": "between-sections",
+          "design": "default"
+        },
+        "images": {
+          "scope": "semantic-section",
+          "minPerSection": 1,
+          "placement": "interleaved",
+          "allowRepeated": false,
+          "acceptedKinds": [
+            "photo",
+            "video-frame",
+            "screenshot",
+            "diagram",
+            "illustration"
+          ]
+        },
+        "typography": {
+          "roles": {
+            "body": {
+              "font": "nanumgothic",
+              "size": 16,
+              "lineHeight": 1.8
+            },
+            "heading": {
+              "font": "nanumgothic",
+              "size": 19,
+              "lineHeight": 1.8
+            },
+            "quote": {
+              "font": "nanummyeongjo",
+              "size": 19,
+              "lineHeight": 1.8
+            }
+          }
+        }
+      },
+      "structureGuidance": "symptom → condition → next-action → verification",
+      "research": {
+        "sampleUrls": [
+          "https://m.blog.naver.com/mi4217/224426015584",
+          "https://m.blog.naver.com/kan4304/224460049723",
+          "https://m.blog.naver.com/naeagit/224439301807"
+        ],
+        "basis": "Common cross-category synthesis from observed structure; authored defaults, not copied content."
+      },
+      "composition": {
+        "requiredBlocks": ["caution-checkpoint"],
+        "optionalBlocks": ["data-table", "qa-block"],
+        "requiredInputs": ["symptoms", "branches", "observedOutcomes"],
+        "orderedStages": [
+          "symptom",
+          "condition",
+          "next-action",
+          "verification"
+        ],
+        "completion": "Every required input/block must be present in a bound plan and verified natively; missing data is revise, never invented."
+      }
+    },
+    "data-recap": {
+      "id": "data-recap",
+      "label": "기록 결산형",
+      "layout": {
+        "alignment": "left",
+        "sentenceBreaks": "paragraph",
+        "blankLinesBetweenBlocks": 1,
+        "headings": {
+          "enabled": true,
+          "kind": "sectionTitle",
+          "numbered": false
+        },
+        "dividers": {
+          "placement": "between-sections",
+          "design": "default"
+        },
+        "images": {
+          "scope": "semantic-section",
+          "minPerSection": 1,
+          "placement": "interleaved",
+          "allowRepeated": false,
+          "acceptedKinds": [
+            "photo",
+            "video-frame",
+            "screenshot",
+            "diagram",
+            "illustration"
+          ]
+        },
+        "typography": {
+          "roles": {
+            "body": {
+              "font": "nanumgothic",
+              "size": 16,
+              "lineHeight": 1.8
+            },
+            "heading": {
+              "font": "nanumgothic",
+              "size": 19,
+              "lineHeight": 1.8
+            },
+            "quote": {
+              "font": "nanummyeongjo",
+              "size": 19,
+              "lineHeight": 1.8
+            }
+          }
+        }
+      },
+      "structureGuidance": "scope → target-actual → difference → next-action",
+      "research": {
+        "sampleUrls": [
+          "https://m.blog.naver.com/hey_joo_/224454216432",
+          "https://m.blog.naver.com/dia_note0829/224439470256",
+          "https://m.blog.naver.com/mnj_kim/224462137141"
+        ],
+        "basis": "Common cross-category synthesis from observed structure; authored defaults, not copied content."
+      },
+      "composition": {
+        "requiredBlocks": ["data-table", "lead-summary"],
+        "optionalBlocks": ["caution-checkpoint"],
+        "requiredInputs": [
+          "period",
+          "originalRecords",
+          "unit",
+          "missingValues"
+        ],
+        "orderedStages": [
+          "scope",
+          "target-actual",
+          "difference",
+          "next-action"
+        ],
+        "completion": "Every required input/block must be present in a bound plan and verified natively; missing data is revise, never invented."
+      }
+    },
+    "worklog": {
+      "id": "worklog",
+      "label": "작업 일지형",
+      "layout": {
+        "alignment": "center",
+        "sentenceBreaks": "meaning",
+        "blankLinesBetweenBlocks": 2,
+        "headings": {
+          "enabled": true,
+          "kind": "sectionTitle",
+          "numbered": false
+        },
+        "dividers": {
+          "placement": "between-sections",
+          "design": "default"
+        },
+        "images": {
+          "scope": "semantic-section",
+          "minPerSection": 1,
+          "placement": "interleaved",
+          "allowRepeated": false,
+          "acceptedKinds": [
+            "photo",
+            "video-frame",
+            "screenshot",
+            "diagram",
+            "illustration"
+          ]
+        },
+        "typography": {
+          "roles": {
+            "body": {
+              "font": "nanumgothic",
+              "size": 16,
+              "lineHeight": 1.8
+            },
+            "heading": {
+              "font": "nanumgothic",
+              "size": 19,
+              "lineHeight": 1.8
+            },
+            "quote": {
+              "font": "nanummyeongjo",
+              "size": 19,
+              "lineHeight": 1.8
+            }
+          }
+        }
+      },
+      "structureGuidance": "start → attempt → obstacle-change → result-next",
+      "research": {
+        "sampleUrls": [
+          "https://m.blog.naver.com/holloknit/224454450322",
+          "https://m.blog.naver.com/kkkn0350/224455701560"
+        ],
+        "basis": "Common cross-category synthesis from observed structure; authored defaults, not copied content."
+      },
+      "composition": {
+        "requiredBlocks": ["time-location-row", "gallery-strip"],
+        "optionalBlocks": [
+          "caution-checkpoint",
+          "scope-context",
+          "observation-entry",
+          "concept-action-check",
+          "update-navigation"
+        ],
+        "requiredInputs": ["chronology", "attempts", "changes", "sources"],
+        "orderedStages": ["start", "attempt", "obstacle-change", "result-next"],
+        "completion": "Every required input/block must be present in a bound plan and verified natively; missing data is revise, never invented."
+      }
+    },
+    "itinerary": {
+      "id": "itinerary",
+      "label": "일정 동선형",
+      "layout": {
+        "alignment": "left",
+        "sentenceBreaks": "paragraph",
+        "blankLinesBetweenBlocks": 1,
+        "headings": {
+          "enabled": true,
+          "kind": "sectionTitle",
+          "numbered": true
+        },
+        "dividers": {
+          "placement": "between-sections",
+          "design": "default"
+        },
+        "images": {
+          "scope": "semantic-section",
+          "minPerSection": 1,
+          "placement": "interleaved",
+          "allowRepeated": false,
+          "acceptedKinds": [
+            "photo",
+            "video-frame",
+            "screenshot",
+            "diagram",
+            "illustration"
+          ]
+        },
+        "typography": {
+          "roles": {
+            "body": {
+              "font": "nanumgothic",
+              "size": 16,
+              "lineHeight": 1.8
+            },
+            "heading": {
+              "font": "nanumgothic",
+              "size": 19,
+              "lineHeight": 1.8
+            },
+            "quote": {
+              "font": "nanummyeongjo",
+              "size": 19,
+              "lineHeight": 1.8
+            }
+          }
+        }
+      },
+      "structureGuidance": "overview → ordered-segments → alternatives",
+      "research": {
+        "sampleUrls": [
+          "https://m.blog.naver.com/cm157/224461098365",
+          "https://m.blog.naver.com/wergerver/224444862399",
+          "https://m.blog.naver.com/climaxna/224402436025"
+        ],
+        "basis": "Common cross-category synthesis from observed structure; authored defaults, not copied content."
+      },
+      "composition": {
+        "requiredBlocks": ["time-location-row", "data-table"],
+        "optionalBlocks": [
+          "linked-item-card",
+          "caution-checkpoint",
+          "scope-context",
+          "observation-entry",
+          "update-navigation"
+        ],
+        "requiredInputs": [
+          "dates",
+          "orderedLocations",
+          "travelConditions",
+          "plannedOrObserved"
+        ],
+        "orderedStages": ["overview", "ordered-segments", "alternatives"],
+        "completion": "Every required input/block must be present in a bound plan and verified natively; missing data is revise, never invented."
+      }
+    },
+    "question-answer": {
+      "id": "question-answer",
+      "label": "문답형",
+      "layout": {
+        "alignment": "left",
+        "sentenceBreaks": "paragraph",
+        "blankLinesBetweenBlocks": 1,
+        "headings": {
+          "enabled": true,
+          "kind": "sectionTitle",
+          "numbered": false
+        },
+        "dividers": {
+          "placement": "between-sections",
+          "design": "default"
+        },
+        "images": {
+          "scope": "semantic-section",
+          "minPerSection": 1,
+          "placement": "interleaved",
+          "allowRepeated": false,
+          "acceptedKinds": [
+            "photo",
+            "video-frame",
+            "screenshot",
+            "diagram",
+            "illustration"
+          ]
+        },
+        "typography": {
+          "roles": {
+            "body": {
+              "font": "nanumgothic",
+              "size": 16,
+              "lineHeight": 1.8
+            },
+            "heading": {
+              "font": "nanumgothic",
+              "size": 19,
+              "lineHeight": 1.8
+            },
+            "quote": {
+              "font": "nanummyeongjo",
+              "size": 19,
+              "lineHeight": 1.8
+            }
+          }
+        }
+      },
+      "structureGuidance": "question-index → answer-pairs → supplement",
+      "research": {
+        "sampleUrls": [
+          "https://m.blog.naver.com/to_sy86/224427000536",
+          "https://m.blog.naver.com/beemeal0601/223957700104",
+          "https://m.blog.naver.com/ybm_teacher/224451370293",
+          "https://m.blog.naver.com/ksockeut/224104934685"
+        ],
+        "basis": "Common cross-category synthesis from observed structure; authored defaults, not copied content."
+      },
+      "composition": {
+        "requiredBlocks": ["qa-block"],
+        "optionalBlocks": ["lead-summary", "data-table"],
+        "requiredInputs": [
+          "questions",
+          "confirmedAnswers",
+          "speakerSourceIfTranscript"
+        ],
+        "orderedStages": ["question-index", "answer-pairs", "supplement"],
+        "completion": "Every required input/block must be present in a bound plan and verified natively; missing data is revise, never invented."
+      }
+    },
+    "reflective-commentary": {
+      "id": "reflective-commentary",
+      "label": "인용 해설형",
+      "layout": {
+        "alignment": "center",
+        "sentenceBreaks": "meaning",
+        "blankLinesBetweenBlocks": 2,
+        "headings": {
+          "enabled": true,
+          "kind": "sectionTitle",
+          "numbered": false
+        },
+        "dividers": {
+          "placement": "between-sections",
+          "design": "default"
+        },
+        "images": {
+          "scope": "semantic-section",
+          "minPerSection": 1,
+          "placement": "interleaved",
+          "allowRepeated": false,
+          "acceptedKinds": [
+            "photo",
+            "video-frame",
+            "screenshot",
+            "diagram",
+            "illustration"
+          ]
+        },
+        "typography": {
+          "roles": {
+            "body": {
+              "font": "nanumgothic",
+              "size": 16,
+              "lineHeight": 1.8
+            },
+            "heading": {
+              "font": "nanumgothic",
+              "size": 19,
+              "lineHeight": 1.8
+            },
+            "quote": {
+              "font": "nanummyeongjo",
+              "size": 19,
+              "lineHeight": 1.8
+            }
+          }
+        }
+      },
+      "structureGuidance": "selected-element → owner-interpretation → related-scene-question",
+      "research": {
+        "sampleUrls": [
+          "https://m.blog.naver.com/gritmans/224448956675",
+          "https://m.blog.naver.com/kangkang0422/224463745154",
+          "https://m.blog.naver.com/wocks020725/224455919261",
+          "https://m.blog.naver.com/jongwony26/224461678681"
+        ],
+        "basis": "Common cross-category synthesis from observed structure; authored defaults, not copied content."
+      },
+      "composition": {
+        "requiredBlocks": ["quote-comment"],
+        "optionalBlocks": ["gallery-strip", "linked-item-card"],
+        "requiredInputs": [
+          "actualQuoteOrWork",
+          "ownerComment",
+          "rightsAndSourceIfExternal"
+        ],
+        "orderedStages": [
+          "selected-element",
+          "owner-interpretation",
+          "related-scene-question"
+        ],
+        "completion": "Every required input/block must be present in a bound plan and verified natively; missing data is revise, never invented."
+      }
+    },
+    "decision-guide": {
+      "id": "decision-guide",
+      "label": "조건별 선택형",
+      "layout": {
+        "alignment": "left",
+        "sentenceBreaks": "paragraph",
+        "blankLinesBetweenBlocks": 1,
+        "headings": {
+          "enabled": true,
+          "kind": "sectionTitle",
+          "numbered": true
+        },
+        "dividers": {
+          "placement": "between-sections",
+          "design": "default"
+        },
+        "images": {
+          "scope": "semantic-section",
+          "minPerSection": 1,
+          "placement": "interleaved",
+          "allowRepeated": false,
+          "acceptedKinds": [
+            "photo",
+            "video-frame",
+            "screenshot",
+            "diagram",
+            "illustration"
+          ]
+        },
+        "typography": {
+          "roles": {
+            "body": {
+              "font": "nanumgothic",
+              "size": 16,
+              "lineHeight": 1.8
+            },
+            "heading": {
+              "font": "nanumgothic",
+              "size": 19,
+              "lineHeight": 1.8
+            },
+            "quote": {
+              "font": "nanummyeongjo",
+              "size": 19,
+              "lineHeight": 1.8
+            }
+          }
+        }
+      },
+      "structureGuidance": "goal → constraints → eligible-options → choice-and-reason → exceptions",
+      "research": {
+        "sampleUrls": [
+          "https://m.blog.naver.com/water2wheel/224431885234",
+          "https://m.blog.naver.com/blackstone031/224453576080",
+          "https://m.blog.naver.com/maier7/224450647768"
+        ],
+        "basis": "Synthesis from 80 additional public posts in 36 base contexts; common reader task, never a field-owned template. Native visual acceptance remains separate."
+      },
+      "composition": {
+        "requiredBlocks": ["scope-context", "caution-checkpoint"],
+        "optionalBlocks": [
+          "lead-summary",
+          "data-table",
+          "gallery-strip",
+          "concept-action-check"
+        ],
+        "requiredInputs": ["readerGoal", "constraints", "options"],
+        "orderedStages": [
+          "goal",
+          "constraints",
+          "eligible-options",
+          "choice-and-reason",
+          "exceptions"
+        ],
+        "completion": "Bind actual inputs and per-image captions/anchors; verify constraint outcomes or each variant base/delta natively. No invented observed outcomes."
+      }
+    },
+    "variation-series": {
+      "id": "variation-series",
+      "label": "고정 기반 응용형",
+      "layout": {
+        "alignment": "left",
+        "sentenceBreaks": "paragraph",
+        "blankLinesBetweenBlocks": 1,
+        "headings": {
+          "enabled": true,
+          "kind": "sectionTitle",
+          "numbered": true
+        },
+        "dividers": {
+          "placement": "between-sections",
+          "design": "default"
+        },
+        "images": {
+          "scope": "semantic-section",
+          "minPerSection": 1,
+          "placement": "interleaved",
+          "allowRepeated": false,
+          "acceptedKinds": [
+            "photo",
+            "video-frame",
+            "screenshot",
+            "diagram",
+            "illustration"
+          ]
+        },
+        "typography": {
+          "roles": {
+            "body": {
+              "font": "nanumgothic",
+              "size": 16,
+              "lineHeight": 1.8
+            },
+            "heading": {
+              "font": "nanumgothic",
+              "size": 19,
+              "lineHeight": 1.8
+            },
+            "quote": {
+              "font": "nanummyeongjo",
+              "size": 19,
+              "lineHeight": 1.8
+            }
+          }
+        }
+      },
+      "structureGuidance": "shared-base → changeable-fields → repeated-variants → use-and-limits",
+      "research": {
+        "sampleUrls": [
+          "https://m.blog.naver.com/susu_jy/224462284621",
+          "https://m.blog.naver.com/piece017/224462373595",
+          "https://m.blog.naver.com/xaris00/224453919520"
+        ],
+        "basis": "Synthesis from 80 additional public posts in 36 base contexts; common reader task, never a field-owned template. Native visual acceptance remains separate."
+      },
+      "composition": {
+        "requiredBlocks": ["scope-context", "variant-delta"],
+        "optionalBlocks": [
+          "materials-and-measures",
+          "gallery-strip",
+          "data-table",
+          "observation-entry",
+          "update-navigation"
+        ],
+        "requiredInputs": ["sharedBase", "variants"],
+        "orderedStages": [
+          "shared-base",
+          "changeable-fields",
+          "repeated-variants",
+          "use-and-limits"
+        ],
+        "completion": "Bind actual inputs and per-image captions/anchors; verify constraint outcomes or each variant base/delta natively. No invented observed outcomes."
+      }
+    }
+  },
+  "blocks": {
+    "lead-summary": {
+      "id": "lead-summary",
+      "requiredPayloadFields": ["answer", "scope"],
+      "nativeTools": ["editor_insert_draft"],
+      "acceptance": "No invented answer; summary promise must match body.",
+      "imageCredit": "A block/table/link thumbnail does not automatically satisfy a section image slot."
+    },
+    "materials-and-measures": {
+      "id": "materials-and-measures",
+      "requiredPayloadFields": ["items"],
+      "nativeTools": ["editor_insert_draft"],
+      "acceptance": "Items name, quantity, unit and required flag; absent quantity stays unknown.",
+      "imageCredit": "A block/table/link thumbnail does not automatically satisfy a section image slot."
+    },
+    "paired-evidence": {
+      "id": "paired-evidence",
+      "requiredPayloadFields": ["criterion", "left", "right"],
+      "nativeTools": ["editor_insert_image", "editor_move_component"],
+      "acceptance": "Both sources and same comparison criterion required; no fabricated before/after.",
+      "imageCredit": "A block/table/link thumbnail does not automatically satisfy a section image slot."
+    },
+    "gallery-strip": {
+      "id": "gallery-strip",
+      "requiredPayloadFields": ["images", "nativeMode"],
+      "nativeTools": [
+        "editor_insert_image",
+        "editor_move_component",
+        "editor_set_image_layout"
+      ],
+      "acceptance": "nativeMode sequential is supported fallback; native-strip requires explicit live capability acceptance. A static collage is one source component.",
+      "imageCredit": "A block/table/link thumbnail does not automatically satisfy a section image slot."
+    },
+    "data-table": {
+      "id": "data-table",
+      "requiredPayloadFields": ["columns", "rows", "unit", "missingValue"],
+      "nativeTools": ["editor_insert_draft", "editor_read_document"],
+      "acceptance": "Default native-table requires native table readback. Explicit labelled-records requires renderingReason and nativeRequired=false; preserve every column label, row order, value, unit and missingValue in paragraph records. This is an alternate presentation, never native table formatting acceptance.",
+      "imageCredit": "A block/table/link thumbnail does not automatically satisfy a section image slot."
+    },
+    "time-location-row": {
+      "id": "time-location-row",
+      "requiredPayloadFields": ["when", "place", "state", "detail"],
+      "nativeTools": ["editor_insert_draft"],
+      "acceptance": "state planned or observed; do not rewrite planned as a completed visit. Optional choices/interventions/maintenance triggers preserve selected/excluded/pending, observed/expected and unresolved states.",
+      "imageCredit": "A block/table/link thumbnail does not automatically satisfy a section image slot."
+    },
+    "qa-block": {
+      "id": "qa-block",
+      "requiredPayloadFields": ["question", "answer", "speaker", "kind"],
+      "nativeTools": ["editor_insert_draft"],
+      "acceptance": "kind faq or transcript; transcript needs actual source and speaker.",
+      "imageCredit": "A block/table/link thumbnail does not automatically satisfy a section image slot."
+    },
+    "quote-comment": {
+      "id": "quote-comment",
+      "requiredPayloadFields": ["quote", "comment", "source", "kind"],
+      "nativeTools": [
+        "editor_insert_component",
+        "editor_insert_draft",
+        "editor_apply_styles",
+        "editor_set_paragraph_styles"
+      ],
+      "acceptance": "kind owner or external; external requires source; quote remains separate from owner comment.",
+      "imageCredit": "A block/table/link thumbnail does not automatically satisfy a section image slot.",
+      "nativeLimits": "Native quotation cannot set fontFamily or paragraph alignment directly. If exact role typography is required, plan styled-text explicitly and record it; never claim it is a native quotation."
+    },
+    "caution-checkpoint": {
+      "id": "caution-checkpoint",
+      "requiredPayloadFields": ["condition", "action", "expectedResult"],
+      "nativeTools": ["editor_insert_draft"],
+      "acceptance": "Explicit condition/result, no unsupported guarantee. Optional choices/interventions/maintenance triggers preserve selected/excluded/pending, observed/expected and unresolved states.",
+      "imageCredit": "A block/table/link thumbnail does not automatically satisfy a section image slot."
+    },
+    "linked-item-card": {
+      "id": "linked-item-card",
+      "requiredPayloadFields": ["label", "url", "verifiedAt", "fields"],
+      "nativeTools": ["editor_insert_draft", "editor_insert_link_card"],
+      "acceptance": "Use confirmed URL and item metadata; card is content structure, not assumed native component.",
+      "imageCredit": "A block/table/link thumbnail does not automatically satisfy a section image slot."
+    },
+    "scope-context": {
+      "id": "scope-context",
+      "requiredPayloadFields": ["perspective", "asOf", "conditions"],
+      "nativeTools": ["editor_insert_draft", "editor_read_document"],
+      "acceptance": "Model/version/time/perspective remain distinct; unknown condition stays null, not invented.",
+      "imageCredit": "A text block is not an image slot. Bind images/captions separately."
+    },
+    "concept-action-check": {
+      "id": "concept-action-check",
+      "requiredPayloadFields": ["concept", "action", "check"],
+      "nativeTools": ["editor_insert_draft", "editor_read_document"],
+      "acceptance": "Concept, action and observable check are separate. Expected result is not an observed pass; not-run stays null.",
+      "imageCredit": "A text block is not an image slot. Bind images/captions separately."
+    },
+    "variant-delta": {
+      "id": "variant-delta",
+      "requiredPayloadFields": [
+        "baseId",
+        "label",
+        "unchanged",
+        "changes",
+        "result",
+        "state"
+      ],
+      "nativeTools": ["editor_insert_draft", "editor_read_document"],
+      "acceptance": "baseId resolves to one declared shared base. Unchanged fields really stay fixed; only declared changes vary. State and images match actual authored variant.",
+      "imageCredit": "A text block is not an image slot. Bind images/captions separately."
+    },
+    "observation-entry": {
+      "id": "observation-entry",
+      "requiredPayloadFields": [
+        "when",
+        "conditions",
+        "observation",
+        "nextAction",
+        "state"
+      ],
+      "nativeTools": ["editor_insert_draft", "editor_read_document"],
+      "acceptance": "Dated qualitative observations are sufficient; planned/observed and next action stay distinct. No fabricated metrics or extra owner diary required.",
+      "imageCredit": "A text block is not an image slot. Bind images/captions separately."
+    },
+    "update-navigation": {
+      "id": "update-navigation",
+      "requiredPayloadFields": ["current", "previous", "next", "changes"],
+      "nativeTools": ["editor_insert_draft", "editor_read_document"],
+      "acceptance": "Verify actual URLs and timestamps; unavailable future items remain unavailable. Another item completion never completes this run.",
+      "imageCredit": "A text block is not an image slot. Bind images/captions separately."
+    }
+  },
+  "baseLayout": "base-layout.json",
+  "preferences": {
+    "version": "manuscript-preferences-v2",
+    "categories": {
+      "travel": [
+        "itinerary",
+        "photo-essay",
+        "decision-guide",
+        "step-guide",
+        "comparison",
+        "checklist",
+        "story-review",
+        "compact-reference",
+        "curated-roundup",
+        "troubleshooting",
+        "data-recap",
+        "worklog",
+        "question-answer",
+        "reflective-commentary",
+        "variation-series"
+      ],
+      "living": [
+        "story-review",
+        "checklist",
+        "decision-guide",
+        "photo-essay",
+        "step-guide",
+        "comparison",
+        "compact-reference",
+        "curated-roundup",
+        "troubleshooting",
+        "data-recap",
+        "worklog",
+        "itinerary",
+        "question-answer",
+        "reflective-commentary",
+        "variation-series"
+      ],
+      "product": [
+        "comparison",
+        "decision-guide",
+        "story-review",
+        "photo-essay",
+        "step-guide",
+        "checklist",
+        "compact-reference",
+        "curated-roundup",
+        "troubleshooting",
+        "data-recap",
+        "worklog",
+        "itinerary",
+        "question-answer",
+        "reflective-commentary",
+        "variation-series"
+      ],
+      "food": [
+        "story-review",
+        "step-guide",
+        "variation-series",
+        "photo-essay",
+        "comparison",
+        "checklist",
+        "compact-reference",
+        "curated-roundup",
+        "troubleshooting",
+        "data-recap",
+        "worklog",
+        "itinerary",
+        "question-answer",
+        "reflective-commentary",
+        "decision-guide"
+      ],
+      "it": [
+        "step-guide",
+        "troubleshooting",
+        "decision-guide",
+        "photo-essay",
+        "comparison",
+        "checklist",
+        "story-review",
+        "compact-reference",
+        "curated-roundup",
+        "data-recap",
+        "worklog",
+        "itinerary",
+        "question-answer",
+        "reflective-commentary",
+        "variation-series"
+      ],
+      "culture": [
+        "photo-essay",
+        "story-review",
+        "compact-reference",
+        "checklist",
+        "step-guide",
+        "comparison",
+        "curated-roundup",
+        "itinerary",
+        "reflective-commentary",
+        "question-answer",
+        "worklog",
+        "data-recap",
+        "troubleshooting",
+        "decision-guide",
+        "variation-series"
+      ],
+      "recipe": [
+        "step-guide",
+        "variation-series",
+        "photo-essay",
+        "comparison",
+        "checklist",
+        "story-review",
+        "compact-reference",
+        "curated-roundup",
+        "troubleshooting",
+        "data-recap",
+        "worklog",
+        "itinerary",
+        "question-answer",
+        "reflective-commentary",
+        "decision-guide"
+      ],
+      "craft": [
+        "worklog",
+        "step-guide",
+        "variation-series",
+        "photo-essay",
+        "comparison",
+        "checklist",
+        "story-review",
+        "compact-reference",
+        "curated-roundup",
+        "troubleshooting",
+        "data-recap",
+        "itinerary",
+        "question-answer",
+        "reflective-commentary",
+        "decision-guide"
+      ],
+      "gardening": [
+        "worklog",
+        "troubleshooting",
+        "photo-essay",
+        "step-guide",
+        "comparison",
+        "checklist",
+        "story-review",
+        "compact-reference",
+        "curated-roundup",
+        "data-recap",
+        "itinerary",
+        "question-answer",
+        "reflective-commentary",
+        "decision-guide",
+        "variation-series"
+      ],
+      "training": [
+        "worklog",
+        "data-recap",
+        "photo-essay",
+        "step-guide",
+        "comparison",
+        "checklist",
+        "story-review",
+        "compact-reference",
+        "curated-roundup",
+        "troubleshooting",
+        "itinerary",
+        "question-answer",
+        "reflective-commentary",
+        "decision-guide",
+        "variation-series"
+      ],
+      "books": [
+        "reflective-commentary",
+        "story-review",
+        "photo-essay",
+        "step-guide",
+        "comparison",
+        "checklist",
+        "compact-reference",
+        "curated-roundup",
+        "troubleshooting",
+        "data-recap",
+        "worklog",
+        "itinerary",
+        "question-answer",
+        "decision-guide",
+        "variation-series"
+      ],
+      "education": [
+        "step-guide",
+        "question-answer",
+        "photo-essay",
+        "comparison",
+        "checklist",
+        "story-review",
+        "compact-reference",
+        "curated-roundup",
+        "troubleshooting",
+        "data-recap",
+        "worklog",
+        "itinerary",
+        "reflective-commentary",
+        "decision-guide",
+        "variation-series"
+      ],
+      "beauty": [
+        "comparison",
+        "story-review",
+        "photo-essay",
+        "step-guide",
+        "checklist",
+        "compact-reference",
+        "curated-roundup",
+        "troubleshooting",
+        "data-recap",
+        "worklog",
+        "itinerary",
+        "question-answer",
+        "reflective-commentary",
+        "decision-guide",
+        "variation-series"
+      ],
+      "pets": [
+        "photo-essay",
+        "worklog",
+        "step-guide",
+        "comparison",
+        "checklist",
+        "story-review",
+        "compact-reference",
+        "curated-roundup",
+        "troubleshooting",
+        "data-recap",
+        "itinerary",
+        "question-answer",
+        "reflective-commentary",
+        "decision-guide",
+        "variation-series"
+      ],
+      "events": [
+        "curated-roundup",
+        "itinerary",
+        "photo-essay",
+        "step-guide",
+        "comparison",
+        "checklist",
+        "story-review",
+        "compact-reference",
+        "troubleshooting",
+        "data-recap",
+        "worklog",
+        "question-answer",
+        "reflective-commentary",
+        "decision-guide",
+        "variation-series"
+      ],
+      "administration": [
+        "step-guide",
+        "question-answer",
+        "photo-essay",
+        "comparison",
+        "checklist",
+        "story-review",
+        "compact-reference",
+        "curated-roundup",
+        "troubleshooting",
+        "data-recap",
+        "worklog",
+        "itinerary",
+        "reflective-commentary",
+        "decision-guide",
+        "variation-series"
+      ]
+    },
+    "selection": "Ranked preference is a tie-breaker after objective and actual materials suitability; every preset is shared by all categories.",
+    "groups": {
+      "practice": {
+        "categories": {
+          "music": [
+            "worklog",
+            "photo-essay",
+            "step-guide",
+            "comparison",
+            "checklist",
+            "story-review",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ],
+          "dance": [
+            "story-review",
+            "decision-guide",
+            "photo-essay",
+            "step-guide",
+            "comparison",
+            "checklist",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "worklog",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "variation-series"
+          ],
+          "language": [
+            "worklog",
+            "step-guide",
+            "photo-essay",
+            "comparison",
+            "checklist",
+            "story-review",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ],
+          "study": [
+            "worklog",
+            "step-guide",
+            "photo-essay",
+            "comparison",
+            "checklist",
+            "story-review",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ]
+        }
+      },
+      "observation": {
+        "categories": {
+          "astronomy": [
+            "worklog",
+            "photo-essay",
+            "step-guide",
+            "comparison",
+            "checklist",
+            "story-review",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ],
+          "birdwatch": [
+            "photo-essay",
+            "worklog",
+            "step-guide",
+            "comparison",
+            "checklist",
+            "story-review",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ],
+          "aquarium": [
+            "step-guide",
+            "worklog",
+            "photo-essay",
+            "comparison",
+            "checklist",
+            "story-review",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ],
+          "fishing": [
+            "photo-essay",
+            "itinerary",
+            "step-guide",
+            "comparison",
+            "checklist",
+            "story-review",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "worklog",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ],
+          "hiking": [
+            "itinerary",
+            "photo-essay",
+            "step-guide",
+            "comparison",
+            "checklist",
+            "story-review",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "worklog",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ],
+          "agriculture": [
+            "worklog",
+            "itinerary",
+            "photo-essay",
+            "step-guide",
+            "comparison",
+            "checklist",
+            "story-review",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ]
+        }
+      },
+      "making": {
+        "categories": {
+          "sewing": [
+            "worklog",
+            "step-guide",
+            "variation-series",
+            "photo-essay",
+            "comparison",
+            "checklist",
+            "story-review",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide"
+          ],
+          "ceramics": [
+            "worklog",
+            "photo-essay",
+            "step-guide",
+            "comparison",
+            "checklist",
+            "story-review",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ],
+          "fermentation": [
+            "worklog",
+            "troubleshooting",
+            "photo-essay",
+            "step-guide",
+            "comparison",
+            "checklist",
+            "story-review",
+            "compact-reference",
+            "curated-roundup",
+            "data-recap",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ],
+          "collecting": [
+            "story-review",
+            "worklog",
+            "photo-essay",
+            "step-guide",
+            "comparison",
+            "checklist",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ],
+          "carcare": [
+            "step-guide",
+            "checklist",
+            "photo-essay",
+            "comparison",
+            "story-review",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "worklog",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ],
+          "repair": [
+            "troubleshooting",
+            "worklog",
+            "photo-essay",
+            "step-guide",
+            "comparison",
+            "checklist",
+            "story-review",
+            "compact-reference",
+            "curated-roundup",
+            "data-recap",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ],
+          "coffee": [
+            "story-review",
+            "step-guide",
+            "comparison",
+            "photo-essay",
+            "checklist",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "worklog",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ]
+        }
+      },
+      "work-life": {
+        "categories": {
+          "career": [
+            "worklog",
+            "story-review",
+            "photo-essay",
+            "step-guide",
+            "comparison",
+            "checklist",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ],
+          "wedding": [
+            "checklist",
+            "decision-guide",
+            "itinerary",
+            "photo-essay",
+            "step-guide",
+            "comparison",
+            "story-review",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "worklog",
+            "question-answer",
+            "reflective-commentary",
+            "variation-series"
+          ],
+          "moving": [
+            "checklist",
+            "itinerary",
+            "photo-essay",
+            "step-guide",
+            "comparison",
+            "story-review",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "worklog",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ],
+          "smallbusiness": [
+            "step-guide",
+            "decision-guide",
+            "photo-essay",
+            "comparison",
+            "checklist",
+            "story-review",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "worklog",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "variation-series"
+          ],
+          "volunteering": [
+            "worklog",
+            "photo-essay",
+            "step-guide",
+            "comparison",
+            "checklist",
+            "story-review",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ],
+          "accessibility": [
+            "itinerary",
+            "decision-guide",
+            "photo-essay",
+            "step-guide",
+            "comparison",
+            "checklist",
+            "story-review",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "worklog",
+            "question-answer",
+            "reflective-commentary",
+            "variation-series"
+          ]
+        }
+      },
+      "interpretation": {
+        "categories": {
+          "film": [
+            "photo-essay",
+            "comparison",
+            "step-guide",
+            "checklist",
+            "story-review",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "worklog",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ],
+          "perfumery": [
+            "comparison",
+            "story-review",
+            "photo-essay",
+            "step-guide",
+            "checklist",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "worklog",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ],
+          "fashion": [
+            "variation-series",
+            "story-review",
+            "photo-essay",
+            "step-guide",
+            "comparison",
+            "checklist",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "worklog",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide"
+          ],
+          "stationery": [
+            "comparison",
+            "decision-guide",
+            "photo-essay",
+            "step-guide",
+            "checklist",
+            "story-review",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "worklog",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "variation-series"
+          ],
+          "history": [
+            "photo-essay",
+            "reflective-commentary",
+            "step-guide",
+            "comparison",
+            "checklist",
+            "story-review",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "worklog",
+            "itinerary",
+            "question-answer",
+            "decision-guide",
+            "variation-series"
+          ],
+          "architecture": [
+            "photo-essay",
+            "reflective-commentary",
+            "step-guide",
+            "comparison",
+            "checklist",
+            "story-review",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "worklog",
+            "itinerary",
+            "question-answer",
+            "decision-guide",
+            "variation-series"
+          ],
+          "skincarelog": [
+            "worklog",
+            "story-review",
+            "photo-essay",
+            "step-guide",
+            "comparison",
+            "checklist",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ],
+          "homelab": [
+            "step-guide",
+            "troubleshooting",
+            "photo-essay",
+            "comparison",
+            "checklist",
+            "story-review",
+            "compact-reference",
+            "curated-roundup",
+            "data-recap",
+            "worklog",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ],
+          "boardgames": [
+            "step-guide",
+            "story-review",
+            "photo-essay",
+            "comparison",
+            "checklist",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "worklog",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ],
+          "gaming": [
+            "step-guide",
+            "compact-reference",
+            "photo-essay",
+            "comparison",
+            "checklist",
+            "story-review",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "worklog",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ],
+          "zerowaste": [
+            "story-review",
+            "step-guide",
+            "photo-essay",
+            "comparison",
+            "checklist",
+            "compact-reference",
+            "curated-roundup",
+            "troubleshooting",
+            "data-recap",
+            "worklog",
+            "itinerary",
+            "question-answer",
+            "reflective-commentary",
+            "decision-guide",
+            "variation-series"
+          ]
+        }
+      }
+    }
+  },
+  "blockVersion": "manuscript-blocks-v2"
+}

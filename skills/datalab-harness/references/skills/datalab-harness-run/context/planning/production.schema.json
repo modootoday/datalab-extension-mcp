@@ -1,0 +1,400 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:datalab:harness:production-guards-v1",
+  "type": "object",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "purpose": { "const": "production" },
+          "operations": {
+            "type": "array",
+            "contains": {
+              "type": "object",
+              "required": ["operationKind", "phase"],
+              "properties": {
+                "operationKind": {
+                  "enum": ["mutation", "job-start", "artifact-save"]
+                },
+                "phase": { "enum": ["assets", "content", "export"] }
+              }
+            }
+          }
+        },
+        "required": ["purpose", "operations"]
+      },
+      "then": {
+        "properties": {
+          "journey": {
+            "type": "object",
+            "properties": {
+              "intake": {
+                "type": "object",
+                "required": ["path", "sha256"],
+                "properties": {
+                  "path": { "type": "string", "minLength": 1 },
+                  "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+                },
+                "additionalProperties": false
+              },
+              "context": {
+                "type": "object",
+                "properties": {
+                  "contractSnapshot": {
+                    "type": "object",
+                    "required": ["path", "sha256"],
+                    "properties": {
+                      "path": { "type": "string", "minLength": 1 },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "planning": {
+                "type": "object",
+                "properties": {
+                  "stage": { "enum": ["planned", "assets-ready", "reviewed"] }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "purpose": { "const": "production" },
+          "operations": {
+            "type": "array",
+            "contains": {
+              "type": "object",
+              "required": ["operationKind", "phase"],
+              "properties": {
+                "operationKind": {
+                  "enum": ["mutation", "job-start", "artifact-save"]
+                },
+                "phase": { "enum": ["content", "export"] }
+              }
+            }
+          }
+        },
+        "required": ["purpose", "operations"]
+      },
+      "then": {
+        "properties": {
+          "journey": {
+            "type": "object",
+            "properties": {
+              "intake": {
+                "type": "object",
+                "required": ["path", "sha256"],
+                "properties": {
+                  "path": { "type": "string", "minLength": 1 },
+                  "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+                },
+                "additionalProperties": false
+              },
+              "context": {
+                "type": "object",
+                "properties": {
+                  "contractSnapshot": {
+                    "type": "object",
+                    "required": ["path", "sha256"],
+                    "properties": {
+                      "path": { "type": "string", "minLength": 1 },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "planning": {
+                "type": "object",
+                "properties": {
+                  "stage": { "enum": ["assets-ready", "reviewed"] }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "purpose": { "const": "production" },
+          "state": {
+            "enum": [
+              "authored",
+              "native-execution",
+              "measured-review",
+              "export-review"
+            ]
+          }
+        },
+        "required": ["purpose", "state"]
+      },
+      "then": {
+        "properties": {
+          "journey": {
+            "type": "object",
+            "properties": {
+              "intake": {
+                "type": "object",
+                "required": ["path", "sha256"],
+                "properties": {
+                  "path": { "type": "string", "minLength": 1 },
+                  "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+                },
+                "additionalProperties": false
+              },
+              "context": {
+                "type": "object",
+                "properties": {
+                  "contractSnapshot": {
+                    "type": "object",
+                    "required": ["path", "sha256"],
+                    "properties": {
+                      "path": { "type": "string", "minLength": 1 },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "planning": {
+                "type": "object",
+                "properties": {
+                  "stage": { "enum": ["assets-ready", "reviewed"] }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "purpose": { "const": "production" },
+          "state": { "const": "completed" }
+        },
+        "required": ["purpose", "state"]
+      },
+      "then": {
+        "properties": {
+          "journey": {
+            "type": "object",
+            "properties": {
+              "intake": {
+                "type": "object",
+                "required": ["path", "sha256"],
+                "properties": {
+                  "path": { "type": "string", "minLength": 1 },
+                  "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+                },
+                "additionalProperties": false
+              },
+              "context": {
+                "type": "object",
+                "properties": {
+                  "contractSnapshot": {
+                    "type": "object",
+                    "required": ["path", "sha256"],
+                    "properties": {
+                      "path": { "type": "string", "minLength": 1 },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "planning": {
+                "type": "object",
+                "properties": { "stage": { "enum": ["reviewed"] } }
+              },
+              "pendingJobs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": { "status": { "enum": ["done", "failed"] } }
+                }
+              },
+              "pendingAction": {
+                "anyOf": [
+                  { "type": "null" },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "status": { "enum": ["done", "rejected", "expired"] }
+                    }
+                  }
+                ]
+              }
+            },
+            "$ref": "urn:datalab:harness:journey-v2#/$defs/writeReady"
+          },
+          "operations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "operationKind": {
+                        "enum": ["mutation", "job-start", "artifact-save"]
+                      }
+                    },
+                    "required": ["operationKind"]
+                  },
+                  "then": {
+                    "properties": {
+                      "status": { "enum": ["confirmed", "rejected"] }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "purpose": { "const": "production" },
+              "operations": {
+                "type": "array",
+                "contains": {
+                  "type": "object",
+                  "required": ["operationKind", "phase"],
+                  "properties": {
+                    "operationKind": {
+                      "enum": ["mutation", "job-start", "artifact-save"]
+                    },
+                    "phase": { "enum": ["assets", "content", "export"] }
+                  }
+                }
+              }
+            },
+            "required": ["purpose", "operations"]
+          },
+          {
+            "properties": {
+              "requestedOutputs": {
+                "type": "array",
+                "contains": { "const": "draft" }
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "journey": {
+            "type": "object",
+            "properties": {
+              "intake": {
+                "type": "object",
+                "required": ["path", "sha256"],
+                "properties": {
+                  "path": { "type": "string", "minLength": 1 },
+                  "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+                },
+                "additionalProperties": false
+              },
+              "context": {
+                "type": "object",
+                "properties": {
+                  "contractSnapshot": {
+                    "type": "object",
+                    "required": ["path", "sha256"],
+                    "properties": {
+                      "path": { "type": "string", "minLength": 1 },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "planning": {
+                "type": "object",
+                "properties": {
+                  "stage": { "enum": ["planned", "assets-ready", "reviewed"] },
+                  "references": {
+                    "type": "object",
+                    "properties": {
+                      "layoutPlan": {
+                        "type": "object",
+                        "required": ["path", "sha256"],
+                        "properties": {
+                          "path": { "type": "string", "minLength": 1 },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "purpose": { "const": "production" },
+          "state": { "const": "completed" },
+          "requestedOutputs": {
+            "type": "array",
+            "contains": { "const": "draft" }
+          }
+        },
+        "required": ["purpose", "state", "requestedOutputs"]
+      },
+      "then": {
+        "properties": {
+          "journey": {
+            "type": "object",
+            "properties": {
+              "planning": {
+                "type": "object",
+                "properties": {
+                  "references": {
+                    "type": "object",
+                    "properties": { "layoutPlan": { "type": "object" } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

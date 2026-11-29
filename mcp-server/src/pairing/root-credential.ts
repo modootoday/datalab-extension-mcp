@@ -56,7 +56,10 @@ export interface RootCredential {
   readonly source: "environment" | "side_panel";
 }
 
-/** A credential given up front; it never changes and never adds a profile. */
+/**
+ * Embedders and tests only; the daemon never reaches fixedRoot from its
+ * environment. Fixed up front, never changes and never adds a profile.
+ */
 export function fixedRoot(token: string): RootCredential {
   const matches = (presented: string): boolean =>
     checkToken(presented, token).ok;

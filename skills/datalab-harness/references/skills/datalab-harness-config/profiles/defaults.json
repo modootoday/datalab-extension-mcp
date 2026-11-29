@@ -1,0 +1,93 @@
+{
+  "profileVersion": 2,
+  "platform": "naver-blog",
+  "greeting": "",
+  "forbiddenExpressions": [],
+  "editorial": {
+    "audience": "",
+    "topics": [],
+    "toneGuidance": "Natural owner-perspective Korean; choose endings by scene and intent.",
+    "titleGuidance": "Five distinct candidates whose promise the body delivers.",
+    "openingGuidance": "Concrete scene and useful reason to continue.",
+    "lockedFacts": []
+  },
+  "imagery": {
+    "peopleMode": "no-people",
+    "constraints": []
+  },
+  "design": {
+    "palette": [],
+    "preferredFonts": [],
+    "textAlignment": "center",
+    "carouselPreset": "",
+    "shortVideoPreset": "",
+    "captionStyle": {}
+  },
+  "workflow": {
+    "defaultOutputs": ["draft"],
+    "needMinutes": 240,
+    "topicPolicy": "review"
+  },
+  "manuscript": {
+    "preset": "auto",
+    "categoryPreferences": {},
+    "overrides": {}
+  },
+  "mediaPreferences": {
+    "version": "media-preferences-v1",
+    "presets": {
+      "manuscript": {
+        "mode": "auto",
+        "preferredIds": [],
+        "selectionSource": "default"
+      },
+      "carousel": {
+        "mode": "auto",
+        "preferredIds": [],
+        "selectionSource": "default"
+      },
+      "shortVideo": {
+        "mode": "auto",
+        "preferredIds": [],
+        "selectionSource": "default"
+      }
+    },
+    "tts": {
+      "state": "ask",
+      "provider": null,
+      "voice": null,
+      "model": null,
+      "styleGuidance": "",
+      "capabilityEvidence": null
+    },
+    "narration": {
+      "mode": null,
+      "subtitleGuidance": "Concise on-screen meaning; retain factual qualifiers.",
+      "narrationGuidance": "Detailed spoken explanation with the same facts; never invent owner testimony.",
+      "srtSource": "narration"
+    },
+    "motion": {
+      "use": "ask",
+      "provider": null,
+      "capabilityId": null,
+      "connectionLabel": null,
+      "model": null,
+      "capabilityEvidence": null
+    },
+    "productionProviders": {
+      "imageGeneration": {
+        "state": "ask",
+        "provider": null,
+        "capabilityId": null,
+        "connectionLabel": null,
+        "model": null,
+        "capabilityEvidence": null
+      }
+    },
+    "standingAuthorizations": [],
+    "textTone": {
+      "mode": null,
+      "overrides": {}
+    }
+  }
+}

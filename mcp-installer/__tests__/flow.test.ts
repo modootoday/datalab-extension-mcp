@@ -96,16 +96,19 @@ describe("install flow", () => {
       expect(text).toContain(heading);
     }
     const claude = harness.out.indexOf("  Claude Code");
-    expect(harness.out.slice(claude, claude + 3)).toEqual([
+    expect(harness.out.slice(claude, claude + 4)).toEqual([
       "  Claude Code",
       "    완료  데이터랩툴즈 확장",
+      "    완료  데이터랩툴즈 마켓플레이스",
       "    완료  스킬 카탈로그",
     ]);
     const cursor = harness.out.indexOf("  Cursor");
-    expect(harness.out.slice(cursor, cursor + 5)).toEqual([
+    expect(harness.out.slice(cursor, cursor + 7)).toEqual([
       "  Cursor",
       "    완료  데이터랩툴즈 확장",
       "          설정 파일을 바꾸기 전에 백업했어요.",
+      "    직접  데이터랩툴즈 마켓플레이스",
+      "          (아래 안내)",
       "    직접  스킬 카탈로그",
       "          (아래 안내)",
     ]);

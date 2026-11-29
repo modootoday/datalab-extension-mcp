@@ -2,23 +2,42 @@ import type { SkillPlacement, SnippetHost } from "./types.js";
 import { resolveHostPath, type HostPathSpec } from "./paths.js";
 import { fileOrParentExists, jsonSnippet } from "./snippets.js";
 
-/** The only path the vendor documentation states. */
-const CLINE_PATH: HostPathSpec = {
+const CLINE_LEGACY_PATH: HostPathSpec = {
   kind: "home",
   segments: [".cline", "mcp.json"],
 };
 
+const CLINE_CLI_PATH: HostPathSpec = {
+  kind: "home",
+  segments: [".cline", "data", "settings", "cline_mcp_settings.json"],
+};
+
+const CLINE_VSCODE_PATH: HostPathSpec = {
+  kind: "appData",
+  segments: [
+    "Code",
+    "User",
+    "globalStorage",
+    "saoudrizwan.claude-dev",
+    "settings",
+    "cline_mcp_settings.json",
+  ],
+};
+
 export const clineSnippetHost: SnippetHost = {
-  // One documented path only. An unverified path from a third-party table
-  // would have the user paste into a file nothing reads.
   id: "cline",
   tier: 3,
   displayName: "Cline",
   async detect(io) {
-    return fileOrParentExists(io, resolveHostPath(io, CLINE_PATH));
+    for (const spec of [CLINE_CLI_PATH, CLINE_VSCODE_PATH, CLINE_LEGACY_PATH]) {
+      if (await fileOrParentExists(io, resolveHostPath(io, spec))) {
+        return true;
+      }
+    }
+    return false;
   },
   detectedPath(io) {
-    return resolveHostPath(io, CLINE_PATH);
+    return resolveHostPath(io, CLINE_CLI_PATH);
   },
   reason: "설정 파일을 자동 수정하지 않아요.",
   pasteWhere:

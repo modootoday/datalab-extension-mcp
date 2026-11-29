@@ -1,0 +1,388 @@
+{
+  "version": "preset-sample-pack-v1",
+  "id": "short-video-r2",
+  "assets": [
+    {
+      "id": "short-video-immersive-scene",
+      "family": "short-video",
+      "presetId": "immersive-scene",
+      "path": "assets/short-video-immersive-scene.webm",
+      "mime": "video/webm",
+      "width": 480,
+      "height": 854,
+      "durationSeconds": 8,
+      "bytes": 255633,
+      "sha256": "a919aa0531dee31deaf982e6b237044c591f7f21f3ef774ce1cd11e83097ed19",
+      "sourceGeometry": [
+        {
+          "sha256": "4a98a8dd846bb1652faf5798f2665fcc59d8e1a23736479006d653dc1db7332c",
+          "width": 1080,
+          "height": 1920
+        }
+      ],
+      "provenanceSha256": "08637625e326bd58c06477cf8f2ffc7b83c4d8d8e3a03d3f53e95b65d98ea9b1",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "7396cbeeba9096d09bf99dee4628b9a75786b598259fb0f0aa1d6f98683d4de2"
+      },
+      "attribution": {
+        "sources": [
+          {
+            "credit": "NASA’s Goddard Space Flight Center",
+            "sourceUrl": "https://svs.gsfc.nasa.gov/14409/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "short-video-action-step",
+      "family": "short-video",
+      "presetId": "action-step",
+      "path": "assets/short-video-action-step.webm",
+      "mime": "video/webm",
+      "width": 480,
+      "height": 854,
+      "durationSeconds": 8,
+      "bytes": 241197,
+      "sha256": "bf200ff77733128257799842b3b9939c5be5adc967b72e1c7ebee9462d9cf084",
+      "sourceGeometry": [
+        {
+          "sha256": "d20a0b52db57b9f27fbe99e3a87a5f382f3805a690146fd6047db5a114e3670b",
+          "width": 480,
+          "height": 832
+        }
+      ],
+      "provenanceSha256": "5856f19cd42a271916764a76bea9c8efe06c825cef881b155d6c0fc68f6e3a34",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "2b369a4fc3a4ad2cfc3bdf57ee69a8e9f7e6c78524914668830c1237250fdbf4"
+      },
+      "attribution": {
+        "sources": [
+          {
+            "credit": "AI 생성 영상 또는 해당 영상에서 발췌한 스틸",
+            "sourceType": "AI-generated video"
+          }
+        ]
+      }
+    },
+    {
+      "id": "short-video-detail-reveal",
+      "family": "short-video",
+      "presetId": "detail-reveal",
+      "path": "assets/short-video-detail-reveal.webm",
+      "mime": "video/webm",
+      "width": 480,
+      "height": 854,
+      "durationSeconds": 8,
+      "bytes": 231917,
+      "sha256": "fe9a421cf9192f819ff50a895836342fe3d6f6fa6f637700c3f4869345a41b9b",
+      "sourceGeometry": [
+        {
+          "sha256": "4a98a8dd846bb1652faf5798f2665fcc59d8e1a23736479006d653dc1db7332c",
+          "width": 1080,
+          "height": 1920
+        }
+      ],
+      "provenanceSha256": "a558f06f190cf09483a74362b25516b515259227ecfc3331fb9878ad6164b636",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "e2081781b1f0548be30d0906a8be322b74c4dde9eca65669cd713aba3f6d173e"
+      },
+      "attribution": {
+        "sources": [
+          {
+            "credit": "NASA’s Goddard Space Flight Center",
+            "sourceUrl": "https://svs.gsfc.nasa.gov/14409/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "short-video-presenter-context",
+      "family": "short-video",
+      "presetId": "presenter-context",
+      "path": "assets/short-video-presenter-context.webm",
+      "mime": "video/webm",
+      "width": 480,
+      "height": 854,
+      "durationSeconds": 8,
+      "bytes": 244278,
+      "sha256": "fe8fbc5be24ded4dc2a4ed6998871073701d49b2e9b38fc919d3aec1ac4a3b8f",
+      "sourceGeometry": [
+        {
+          "sha256": "bd23f9a7c4b22008fba567fe18f3d33d9398901d6cdebbb67610d952fcb67569",
+          "width": 1080,
+          "height": 1920
+        }
+      ],
+      "provenanceSha256": "0cd0a9487a4ddbe4a16ca2c623e027aa80f010f226df40319a37b331812e2e7a",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "1d0834437f6d35ac821f283330055d40a23fe70b7d3f06eb683b9579f369949c"
+      },
+      "attribution": {
+        "sources": [
+          {
+            "credit": "NASA’s Goddard Space Flight Center / Greg Shirah",
+            "sourceUrl": "https://svs.gsfc.nasa.gov/14278/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "short-video-wide-context",
+      "family": "short-video",
+      "presetId": "wide-context",
+      "path": "assets/short-video-wide-context.webm",
+      "mime": "video/webm",
+      "width": 480,
+      "height": 854,
+      "durationSeconds": 8,
+      "bytes": 255463,
+      "sha256": "a680845badcc28c68393ed6bb1a120b7b33d034a638bc627fbf07b3215b85e10",
+      "sourceGeometry": [
+        {
+          "sha256": "4309a3b2f1d76521da2bbb7876ded12615aab1525421ff145b4f60db8ae35e41",
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "provenanceSha256": "421db38a687d1a550b872e9beb0db2d022f886d6cf693a748502107584942697",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "ce1773bbc14b3a5ef0850e6a2b540d0a4184471cbfb80326455dbdeacad6a2e9"
+      },
+      "attribution": {
+        "sources": [
+          {
+            "credit": "NASA’s Goddard Space Flight Center",
+            "sourceUrl": "https://svs.gsfc.nasa.gov/14409/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "short-video-explain-cutaway",
+      "family": "short-video",
+      "presetId": "explain-cutaway",
+      "path": "assets/short-video-explain-cutaway.webm",
+      "mime": "video/webm",
+      "width": 480,
+      "height": 854,
+      "durationSeconds": 8,
+      "bytes": 214150,
+      "sha256": "82fbdc04389b32ade22644662019b7d74965e4c0cd9fa1cbed07fd74fc084f72",
+      "sourceGeometry": [
+        {
+          "sha256": "4309a3b2f1d76521da2bbb7876ded12615aab1525421ff145b4f60db8ae35e41",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "sha256": "4a98a8dd846bb1652faf5798f2665fcc59d8e1a23736479006d653dc1db7332c",
+          "width": 1080,
+          "height": 1920
+        }
+      ],
+      "provenanceSha256": "0ec998fd236662c32d956df9c7a83b01eacb71c253b92dc163a1d52ca1b624ae",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "da8659e5031f4358ce93c0b13462b4ad9d6c69a79219a1cb5b366b1c30213e5e"
+      },
+      "attribution": {
+        "sources": [
+          {
+            "credit": "NASA’s Goddard Space Flight Center",
+            "sourceUrl": "https://svs.gsfc.nasa.gov/14409/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "short-video-archive-current",
+      "family": "short-video",
+      "presetId": "archive-current",
+      "path": "assets/short-video-archive-current.webm",
+      "mime": "video/webm",
+      "width": 480,
+      "height": 854,
+      "durationSeconds": 8,
+      "bytes": 223365,
+      "sha256": "dc4b118223ed2b034ef9165e1f73412df7dff0b63f1cd8cbdcb13df6b96733e0",
+      "sourceGeometry": [
+        {
+          "sha256": "98fa324b0589be022bab9818550d61c551c4675bf9363c6aa68ba198fc9d8cb2",
+          "width": 2000,
+          "height": 2000
+        },
+        {
+          "sha256": "901c0c7d4122a30676da1f1d60981bad44d367397162173ca88cbe3f83281c78",
+          "width": 2000,
+          "height": 2000
+        }
+      ],
+      "provenanceSha256": "72433b13040a0d4effe7538062d23475fec6a619372f490517af6da7e158ed5b",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "f5e5064c540695d88062d83633bdfc2c720895de5def27e32ad74ba15da89046"
+      },
+      "attribution": {
+        "sources": [
+          {
+            "credit": "NASA Earth Observatory / Jesse Allen · LAADS",
+            "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/the-aral-sea-loses-its-eastern-lobe-84437/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "short-video-recap-checkpoint",
+      "family": "short-video",
+      "presetId": "recap-checkpoint",
+      "path": "assets/short-video-recap-checkpoint.webm",
+      "mime": "video/webm",
+      "width": 480,
+      "height": 854,
+      "durationSeconds": 8,
+      "bytes": 147508,
+      "sha256": "cee18dc4b70427c6b8193ed5bd54e46a0cc54ffc647764e50e6cf65dc53ec7e1",
+      "sourceGeometry": [
+        {
+          "sha256": "d20a0b52db57b9f27fbe99e3a87a5f382f3805a690146fd6047db5a114e3670b",
+          "width": 480,
+          "height": 832
+        },
+        {
+          "sha256": "27e604894b76a22d36efe2ba22ed8d9cdfc052556e33110c4729f08c172728f6",
+          "width": 480,
+          "height": 832
+        }
+      ],
+      "provenanceSha256": "39ee41ce5c950f39e90ce1245ec7644b0081f7de807b13872ed53d42dba4d856",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "2b268236e0e30d46ea61b1726a30ad196e851a3cb3628ba0b22947855cd4e9b4"
+      },
+      "attribution": {
+        "sources": [
+          {
+            "credit": "AI 생성 영상 또는 해당 영상에서 발췌한 스틸",
+            "sourceType": "AI-generated video"
+          }
+        ]
+      }
+    },
+    {
+      "id": "short-video-route-waypoints",
+      "family": "short-video",
+      "presetId": "route-waypoints",
+      "path": "assets/short-video-route-waypoints.webm",
+      "mime": "video/webm",
+      "width": 480,
+      "height": 854,
+      "durationSeconds": 8,
+      "bytes": 199942,
+      "sha256": "1d56bee7d282cf1d1ac2c0808554252d572aa1d7a94e1e073eeed79d5dfe7533",
+      "sourceGeometry": [
+        {
+          "sha256": "7625115253a1d4b662e8a545191fcdcf1d5f7e9c9f7b20e72d03dfb1fc5ae2c1",
+          "width": 1000,
+          "height": 664
+        },
+        {
+          "sha256": "f6748445eed6e2229eacadd493a17309305d2e05d9ca2d3459a99038a46e78c2",
+          "width": 1000,
+          "height": 772
+        }
+      ],
+      "provenanceSha256": "0086e1f0dd8550f38cf9d5d891540927b7591ce46abd4f714c9d23565390ddf5",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "646a294e75a6efd33a1c217ef3d33ee7440e0387f8c3999f22ab4eab63844b26"
+      },
+      "attribution": {
+        "sources": [
+          {
+            "credit": "NPS / Neal Herbert",
+            "sourceUrl": "https://npgallery.nps.gov/AssetDetail/2067b33e-9f3c-4ce8-90c8-d54b53be6c66"
+          },
+          {
+            "credit": "NPS / Neal Herbert",
+            "sourceUrl": "https://npgallery.nps.gov/AssetDetail/26804909-155d-451f-671d-047b2f70d54b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "short-video-reaction-countercut",
+      "family": "short-video",
+      "presetId": "reaction-countercut",
+      "path": "assets/short-video-reaction-countercut.webm",
+      "mime": "video/webm",
+      "width": 480,
+      "height": 854,
+      "durationSeconds": 8,
+      "bytes": 217452,
+      "sha256": "818c4554dce3cd269da3a79d073f60fdcb6800fa047b1fbf0c1904f223a31063",
+      "sourceGeometry": [
+        {
+          "sha256": "03f1ff9933cc6c65755c4a130bd5666bcd04e3c662f400ca683707843f53a7c8",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "provenanceSha256": "f536ffe0463477a70339b1d18aaa5427eb7705616ce41fb7553a622e9734c1d9",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "aec1031f93fda402d0cc58563964b686ee893c6ebe07decad7a1b440b07d05d5"
+      },
+      "attribution": {
+        "title": "Big Buck Bunny",
+        "artist": "Blender Foundation",
+        "copyright": "(c) copyright 2008, Blender Foundation / www.bigbuckbunny.org",
+        "license": "CC BY 3.0 Unported",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "creatorUrl": "https://peach.blender.org/about/",
+        "adaptation": "Trimmed, reframed within a vertical layout, audio removed. Compact WebM encoding of the authorized native MP4."
+      }
+    },
+    {
+      "id": "short-video-same-axis-comparison",
+      "family": "short-video",
+      "presetId": "same-axis-comparison",
+      "path": "assets/short-video-same-axis-comparison.webm",
+      "mime": "video/webm",
+      "width": 480,
+      "height": 854,
+      "durationSeconds": 8,
+      "bytes": 119760,
+      "sha256": "97de0e36effe4e5104a42d3bc0e4a8f6d20fc9cadbc6be73f53c1036d7230257",
+      "sourceGeometry": [
+        {
+          "sha256": "c908ca98ebb17df4bd37182aeaef538fa81e5ac04968b3f325a54d41817c35b8",
+          "width": 480,
+          "height": 832
+        },
+        {
+          "sha256": "27e604894b76a22d36efe2ba22ed8d9cdfc052556e33110c4729f08c172728f6",
+          "width": 480,
+          "height": 832
+        }
+      ],
+      "provenanceSha256": "fddb39377a93ea88f59cf3362f957938e054351e9dc86543bad0d0eb61ce0c5e",
+      "review": {
+        "decision": "pass",
+        "evidenceSha256": "3dcb5789d3ada1763cd17b0f47891bfba6b202148158fa474b92e54e486cf51a"
+      },
+      "attribution": {
+        "sources": [
+          {
+            "credit": "AI 생성 영상 또는 해당 영상에서 발췌한 스틸",
+            "sourceType": "AI-generated video"
+          }
+        ]
+      }
+    }
+  ]
+}

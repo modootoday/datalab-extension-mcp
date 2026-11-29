@@ -1,0 +1,33 @@
+# Pause, stop, consent and resume
+
+Read [contract continuity](datalab-harness-rule-contracts.md) (read `references/rules/workflow/journey/datalab-harness-rule-contracts.md`), [production phases](datalab-harness-rule-production-contract.md) (read `references/rules/workflow/journey/datalab-harness-rule-production-contract.md`) and [datalab-harness-rule-completion](datalab-harness-rule-completion.md) (read `references/rules/workflow/journey/datalab-harness-rule-completion.md`). A selected old run is validated with its own archived schemas; continue only through a fresh current v5 run, verified external contracts and new gate. Preserve exact accepted source aspects and all unanswered IDs.
+
+The same rule applies when the selected source is already v5: record its real version/path/byte hash in resumedFrom, verify its own snapshot, then create the new linked run with current contracts. A matching version does not waive source verification or the fresh gate. Preserve accepted work and unfinished questions; do not omit the link or downgrade the source version to make validation pass.
+
+For interrupted selection/interviews follow [single intake](datalab-harness-rule-intake.md) (read `references/rules/workflow/journey/datalab-harness-rule-intake.md`): verify the selected external intake reference and scope, restore confirmed facts and stable unanswered question IDs, match the new answer and continue at resumeStage. Do not restart the full interview or accept unrelated text as consent. Before any production write run the fresh gate; an answered question is not a gate or paid approval.
+
+For a saved SmartEditor draft, follow the typed [SmartEditor checkpoint](datalab-harness-rule-smarteditor-checkpoint.md) (read `references/rules/workflow/journey/datalab-harness-rule-smarteditor-checkpoint.md`): surface=smarteditor/version=smarteditor-draft-v1 binds owned draftId, complete document pages and confirmed save/list receipts. Verify all evidence hashes and blog/browser bindings in a fresh linked run before opening; compare full content and acquire fresh targets afterwards. Never invent projectRef or photo persistence fields for a post.
+
+Read [datalab-harness-rule-progress](datalab-harness-rule-progress.md) (read `references/rules/workflow/journey/datalab-harness-rule-progress.md`), [recovery](../../../modules/datalab-harness-recovery.md) (read `references/modules/datalab-harness-recovery.md`) and [datalab-harness-rule-narration](../../media/datalab-harness-rule-narration.md) (read `references/rules/media/datalab-harness-rule-narration.md`). The journey pendingAction is local user-consent state, separate from a datalab confirmation ticket, automatic approval grant and host tool policy. None substitutes for another.
+
+Bind a pending action to actionId, exact payloadSha256, runId/blogId/native targetRevision, scriptSha256, provider, quoted count/cost/unit and known expiry (null means unknown, not unlimited). Record concrete consent evidence only after actual matching user approval; a timestamp/action id or schema-valid file is not proof. For paid narration retain the separately authorized completed audio instead of regenerating it.
+
+Transitions:
+
+- Same-action explicit approval: pending -> approved -> running -> done, at most once.
+- Unrelated question: answer it and keep pending; no execution.
+- Rejection: rejected; no execution or automatic re-proposal.
+- Duplicate yes after approved/running/done: observe the existing operation/job, never regenerate.
+- Different price/provider/count/script/target: old approval is inapplicable; resolve any in-flight outcome and create a new pending action with a new id. Existing explicit approval for the SAME unmodified action is not requested again.
+- Bare yes with no matching pending action: clarify the intended action; do not guess.
+- Restart: read/hash the exact checkpoint, verify identity/expiry/current terms and prior operation before continuing. Unknown expiry requires terms verification, not automatic purchase.
+
+Pause sets lifecycle=paused and a user-pause wait. Stop sets stopped and preserves every artifact/uncertain operation. Stop new native writes and paid generation promptly. Do not claim an active export was cancelled unless an actual discovered cancel tool confirmed it; observe the original job read-only and preserve its file if it finishes. An import/staging state-unknown is not a confirmed cancellation.
+
+For a saved photo/video checkpoint, save journey.nativeCheckpoint with surface, exact projectRef/documentHash/savedHash/persistedRevision, dirty=false, saving=false, observedAt and the raw observation's path/hash. Confirm savedHash equals documentHash using actual values; schema cannot compare those fields. saveState='saved' alone can describe an earlier save while the latest edit is dirty. Use bounded read-only project_get observations to confirm persistence, never re-save blindly or claim the current edit is saved from that label alone. An unsaved interruption still stops writes promptly: leave nativeCheckpoint null and record unsaved/uncertain state without replacing the tab.
+
+Checkpoint metadata locates a saved target; it is not permission to write. On resume verify evidence hash and current native identity after a fresh gate. If another owned saved project is current, use discovered project_open for the exact checkpoint project with a fresh intent against the current target; preserve both. A protected/unknown/dirty current project stops this switch. A hash mismatch requires read-only comparison, never replaying edits or silently accepting drift. Legacy checkpoints without this optional field remain historical: read explicitly selected evidence/checkpoint files, then create a verified checkpoint in the new linked run; do not rewrite the old journal.
+
+Resume retains accepted outputs and scope, rechecks profile drift and current native identity, and runs a fresh gate before writes. Historical preflight is historical; current failure is recorded in the fresh run, not by changing old evidence. Resolve unknown operations through their original status first. A stopped action is not restarted by an unrelated yes. No forced tab close, hidden reset, browser profile switch or permission-policy relaxation is part of recovery.
+
+Distinguish an observed process exit/controller handoff from a user's statement or consent. Record the actual host exit/result evidence; never label a parent-reported exit 'user confirmed'. Preserve immutable checkpoint/profile/journal hashes separately from host event logs that may still append a final event after a checkpoint. A changed transcript is not by itself a changed saved draft or profile; compare the actual protected dependencies and keep the log lifecycle explicit.

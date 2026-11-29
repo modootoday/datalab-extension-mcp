@@ -1,0 +1,46 @@
+{
+  "alignment": "left",
+  "sentenceBreaks": "paragraph",
+  "blankLinesBetweenBlocks": 1,
+  "headings": {
+    "enabled": true,
+    "kind": "sectionTitle",
+    "numbered": false
+  },
+  "dividers": {
+    "placement": "none",
+    "design": "default"
+  },
+  "images": {
+    "scope": "semantic-section",
+    "minPerSection": 0,
+    "placement": "interleaved",
+    "allowRepeated": false,
+    "acceptedKinds": [
+      "photo",
+      "video-frame",
+      "screenshot",
+      "diagram",
+      "illustration"
+    ]
+  },
+  "typography": {
+    "roles": {
+      "body": {
+        "font": "nanumgothic",
+        "size": 16,
+        "lineHeight": 1.8
+      },
+      "heading": {
+        "font": "nanumgothic",
+        "size": 19,
+        "lineHeight": 1.8
+      },
+      "quote": {
+        "font": "nanummyeongjo",
+        "size": 19,
+        "lineHeight": 1.8
+      }
+    }
+  }
+}

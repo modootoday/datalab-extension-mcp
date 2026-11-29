@@ -1,0 +1,211 @@
+{
+  "version": "preset-samples-v2",
+  "catalog": {
+    "version": "media-preset-catalog-v2",
+    "sha256": "07c280a60922ce4f24efa1967ab41b8af514173f320d8a146cb181184a01765a",
+    "families": [
+      {
+        "family": "carousel",
+        "version": "media-presets-v1",
+        "sha256": "ac5583068001890dce9d25e61f03fe33c061856039e0eb74926bb9350e5bce97"
+      },
+      {
+        "family": "short-video",
+        "version": "media-presets-v1",
+        "sha256": "80a4cb9c65d614f243614d2f77e569376e3746a6feef1a60bda9b4a6928b55bc"
+      }
+    ]
+  },
+  "status": "complete",
+  "items": [
+    {
+      "family": "carousel",
+      "presetId": "photo-hero",
+      "status": "validated",
+      "expectedSampleIds": ["carousel-photo-hero-1"],
+      "sampleIds": ["carousel-photo-hero-1"]
+    },
+    {
+      "family": "carousel",
+      "presetId": "editorial-frame",
+      "status": "validated",
+      "expectedSampleIds": ["carousel-editorial-frame-1"],
+      "sampleIds": ["carousel-editorial-frame-1"]
+    },
+    {
+      "family": "carousel",
+      "presetId": "detail-focus",
+      "status": "validated",
+      "expectedSampleIds": ["carousel-detail-focus-1"],
+      "sampleIds": ["carousel-detail-focus-1"]
+    },
+    {
+      "family": "carousel",
+      "presetId": "comparison-pair",
+      "status": "validated",
+      "expectedSampleIds": ["carousel-comparison-pair-1"],
+      "sampleIds": ["carousel-comparison-pair-1"]
+    },
+    {
+      "family": "carousel",
+      "presetId": "contact-sheet",
+      "status": "validated",
+      "expectedSampleIds": ["carousel-contact-sheet-1"],
+      "sampleIds": ["carousel-contact-sheet-1"]
+    },
+    {
+      "family": "carousel",
+      "presetId": "narrative-sequence",
+      "status": "validated",
+      "expectedSampleIds": [
+        "carousel-narrative-sequence-1",
+        "carousel-narrative-sequence-2"
+      ],
+      "sampleIds": [
+        "carousel-narrative-sequence-1",
+        "carousel-narrative-sequence-2"
+      ]
+    },
+    {
+      "family": "carousel",
+      "presetId": "people-story",
+      "status": "validated",
+      "expectedSampleIds": ["carousel-people-story-1"],
+      "sampleIds": ["carousel-people-story-1"]
+    },
+    {
+      "family": "carousel",
+      "presetId": "info-checkpoint",
+      "status": "validated",
+      "expectedSampleIds": ["carousel-info-checkpoint-1"],
+      "sampleIds": ["carousel-info-checkpoint-1"]
+    },
+    {
+      "family": "carousel",
+      "presetId": "spatial-locator",
+      "status": "validated",
+      "expectedSampleIds": ["carousel-spatial-locator-1"],
+      "sampleIds": ["carousel-spatial-locator-1"]
+    },
+    {
+      "family": "carousel",
+      "presetId": "panorama-swipe",
+      "status": "validated",
+      "expectedSampleIds": [
+        "carousel-panorama-swipe-1",
+        "carousel-panorama-swipe-2"
+      ],
+      "sampleIds": ["carousel-panorama-swipe-1", "carousel-panorama-swipe-2"]
+    },
+    {
+      "family": "carousel",
+      "presetId": "choice-key",
+      "status": "validated",
+      "expectedSampleIds": ["carousel-choice-key-1", "carousel-choice-key-2"],
+      "sampleIds": ["carousel-choice-key-1", "carousel-choice-key-2"]
+    },
+    {
+      "family": "carousel",
+      "presetId": "collection-index",
+      "status": "validated",
+      "expectedSampleIds": [
+        "carousel-collection-index-1",
+        "carousel-collection-index-2"
+      ],
+      "sampleIds": [
+        "carousel-collection-index-1",
+        "carousel-collection-index-2"
+      ]
+    },
+    {
+      "family": "short-video",
+      "presetId": "immersive-scene",
+      "status": "validated",
+      "expectedSampleIds": ["short-video-immersive-scene"],
+      "sampleIds": ["short-video-immersive-scene"]
+    },
+    {
+      "family": "short-video",
+      "presetId": "action-step",
+      "status": "validated",
+      "expectedSampleIds": ["short-video-action-step"],
+      "sampleIds": ["short-video-action-step"]
+    },
+    {
+      "family": "short-video",
+      "presetId": "detail-reveal",
+      "status": "validated",
+      "expectedSampleIds": ["short-video-detail-reveal"],
+      "sampleIds": ["short-video-detail-reveal"]
+    },
+    {
+      "family": "short-video",
+      "presetId": "presenter-context",
+      "status": "validated",
+      "expectedSampleIds": ["short-video-presenter-context"],
+      "sampleIds": ["short-video-presenter-context"]
+    },
+    {
+      "family": "short-video",
+      "presetId": "wide-context",
+      "status": "validated",
+      "expectedSampleIds": ["short-video-wide-context"],
+      "sampleIds": ["short-video-wide-context"]
+    },
+    {
+      "family": "short-video",
+      "presetId": "explain-cutaway",
+      "status": "validated",
+      "expectedSampleIds": ["short-video-explain-cutaway"],
+      "sampleIds": ["short-video-explain-cutaway"]
+    },
+    {
+      "family": "short-video",
+      "presetId": "archive-current",
+      "status": "validated",
+      "expectedSampleIds": ["short-video-archive-current"],
+      "sampleIds": ["short-video-archive-current"]
+    },
+    {
+      "family": "short-video",
+      "presetId": "recap-checkpoint",
+      "status": "validated",
+      "expectedSampleIds": ["short-video-recap-checkpoint"],
+      "sampleIds": ["short-video-recap-checkpoint"]
+    },
+    {
+      "family": "short-video",
+      "presetId": "route-waypoints",
+      "status": "validated",
+      "expectedSampleIds": ["short-video-route-waypoints"],
+      "sampleIds": ["short-video-route-waypoints"]
+    },
+    {
+      "family": "short-video",
+      "presetId": "reaction-countercut",
+      "status": "validated",
+      "expectedSampleIds": ["short-video-reaction-countercut"],
+      "sampleIds": ["short-video-reaction-countercut"]
+    },
+    {
+      "family": "short-video",
+      "presetId": "same-axis-comparison",
+      "status": "validated",
+      "expectedSampleIds": ["short-video-same-axis-comparison"],
+      "sampleIds": ["short-video-same-axis-comparison"]
+    }
+  ],
+  "assets": [],
+  "packs": [
+    {
+      "id": "carousel-r2",
+      "path": "packs/carousel-r2/manifest.json",
+      "sha256": "0d305d417c483e9fcfc6e86b0904036703bd96da48e36e1ff6546d222dce8f6a"
+    },
+    {
+      "id": "short-video-r2",
+      "path": "packs/short-video-r2/manifest.json",
+      "sha256": "e593ac451e06415625346baac9898a74b2a71729e3ef1f1048967c8619bb13a9"
+    }
+  ]
+}

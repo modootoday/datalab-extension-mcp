@@ -1,0 +1,64 @@
+{
+  "version": "media-preset-catalog-v2",
+  "families": {
+    "carousel": {
+      "path": "carousel.json",
+      "selectionUnit": "page",
+      "ids": [
+        "photo-hero",
+        "editorial-frame",
+        "detail-focus",
+        "comparison-pair",
+        "contact-sheet",
+        "narrative-sequence",
+        "people-story",
+        "info-checkpoint",
+        "spatial-locator",
+        "panorama-swipe",
+        "choice-key",
+        "collection-index"
+      ]
+    },
+    "short-video": {
+      "path": "short-video.json",
+      "selectionUnit": "scene",
+      "ids": [
+        "immersive-scene",
+        "action-step",
+        "detail-reveal",
+        "presenter-context",
+        "wide-context",
+        "explain-cutaway",
+        "archive-current",
+        "recap-checkpoint",
+        "route-waypoints",
+        "reaction-countercut",
+        "same-axis-comparison"
+      ]
+    }
+  },
+  "selection": {
+    "preferred": "Automatically choose each page/scene only from that output kind's nonempty verified preferred ID list; no rotation schedule and no silent expansion.",
+    "auto": "Automatically choose each page/scene from all entries of that output kind's current catalog.",
+    "explicitRunChoice": "A specific user choice for this run takes precedence with recorded scope; it does not silently change future profile preferences.",
+    "unknownId": "Diagnose an unknown or removed ID; never silently replace it with a generic template.",
+    "noSuitableCandidate": "Keep that page/scene blocked or revise and explain its source/capability conflict; ask only whether to amend the actual limiting preference when necessary.",
+    "ranking": "Actual semantic role, protected subject/information, source fidelity, rights, readability and current native capabilities first. Variation breaks ties; never randomize for variety.",
+    "canvas": "Choose the output canvas/aspect for the requested destination and source goals. Keep one compatible canvas within a carousel set/video project while composition can vary per page/scene.",
+    "timing": "Video holds follow observed action, approved narration and reading needs; no universal four-second scene grid. A still need not be given synthetic motion.",
+    "identity": "These are harness composition IDs, not native template IDs. Discover native templates/tools separately and record actual implementation.",
+    "staticAuthority": "Preset purpose, information hierarchy, source relationships, protected evidence, allowed variants and semantic acceptance; explicit user/brand and verified destination constraints remain binding.",
+    "dynamicGeometry": "Crop/anchor, position, size, margins, font size and wrapping follow actual source and text plus exported-pixel visual review. Demo coordinates/ratios are sample-specific evidence, never preset requirements. Revise and re-review changed geometry; persist it only with the run's source and artifact hashes.",
+    "dynamicVideo": "Source intervals, cuts/holds, transitions, caption timing and optional camera/PIP motion follow actual action, reading and approved speech. Inspect motion extrema and exported cut/caption/transition boundaries. Explicit delivery duration remains binding; sample durations and positions are not family defaults."
+  },
+  "promptFallback": "basic-prompts.json",
+  "marketingBase": "marketing-base.json",
+  "authority": "Model-authored reusable families from inspected public media, not copied publisher templates, a prevalence estimate or an engagement guarantee.",
+  "composition": {
+    "primary": "Select exactly one presetId for the page or scene from the effective selection pool. Show its purpose in Korean.",
+    "compositionRefs": "A preset may list ordered, unique family:id technique references to real catalog entries. A run may use the approved list or a subset. Resolve the catalog graph before selection; reject missing, repeated, self or cyclic references. Keep requested/canonical order for traceability.",
+    "overrides": "Within the bound destination and actual source, apply referenced techniques, then the primary preset's local variants, then an explicit compatible run/profile choice by its own scope. Record each adopted technique, overridden field, reason and source. Choose a single placement on collision; incompatible source relationships require an alternative candidate or an explicit unresolved conflict.",
+    "invariants": "Accumulate all applicable protected evidence, source fidelity, factual/chronological prerequisites, permissions, and acceptance checks. The representative ID, preferred pool, reviewed media bytes and rights do not transfer through a reference. A different outcome, evidence relationship or acceptance test can justify a new ID. A tint, topic, crop, font, CTA wording or platform badge alone belongs to a variant.",
+    "distribution": "The catalog has no count ceiling. Every ID has an independent sample status; only a reviewed matching ready asset is offered as a validated demonstration."
+  }
+}

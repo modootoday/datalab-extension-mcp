@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["version", "updatedAt", "blogs", "runs"],
+  "properties": {
+    "version": { "const": "workspace-index-v1" },
+    "updatedAt": { "type": "string", "minLength": 1 },
+    "blogs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["blogId", "label", "selection", "legacyProfile"],
+        "properties": {
+          "blogId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          },
+          "label": { "type": "string", "minLength": 1 },
+          "selection": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": ["path", "sha256"],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^:\\\\]+$"
+                  },
+                  "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+                },
+                "additionalProperties": false
+              },
+              { "type": "null" }
+            ]
+          },
+          "legacyProfile": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": ["path", "sha256"],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^:\\\\]+$"
+                  },
+                  "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+                },
+                "additionalProperties": false
+              },
+              { "type": "null" }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "runId",
+          "blogId",
+          "label",
+          "journal",
+          "updatedAt",
+          "lifecycle",
+          "summary"
+        ],
+        "properties": {
+          "runId": { "type": "string", "minLength": 1 },
+          "blogId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          },
+          "label": { "type": "string", "minLength": 1 },
+          "journal": {
+            "type": "object",
+            "required": ["path", "sha256"],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^:\\\\]+$"
+              },
+              "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+            },
+            "additionalProperties": false
+          },
+          "updatedAt": { "type": "string", "minLength": 1 },
+          "lifecycle": { "enum": ["active", "paused", "stopped", "completed"] },
+          "summary": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

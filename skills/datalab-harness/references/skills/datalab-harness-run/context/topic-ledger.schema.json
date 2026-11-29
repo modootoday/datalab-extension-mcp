@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["version", "platform", "blogId", "entries"],
+  "properties": {
+    "version": { "const": "blog-topics-v1" },
+    "platform": { "const": "naver-blog" },
+    "blogId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "topicKey",
+          "subject",
+          "runId",
+          "state",
+          "updatedAt",
+          "sourceRefs"
+        ],
+        "properties": {
+          "topicKey": { "type": "string", "minLength": 1 },
+          "subject": { "type": "string", "minLength": 1 },
+          "runId": { "type": "string", "minLength": 1 },
+          "state": {
+            "enum": [
+              "proposed",
+              "authored",
+              "saved",
+              "revise",
+              "completed",
+              "abandoned"
+            ]
+          },
+          "updatedAt": { "type": "string", "minLength": 1 },
+          "sourceRefs": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -39,3 +39,13 @@ export {
   catalogRemovalHint,
   type CatalogCommand,
 } from "./hosts/catalog.js";
+export {
+  MARKETPLACE_NAME,
+  MARKETPLACE_PLUGIN,
+  MARKETPLACE_PLUGIN_SPEC,
+  MARKETPLACE_REPO,
+  MARKETPLACE_URL,
+  marketplaceCommand,
+  marketplaceGuide,
+  type MarketplaceCommand,
+} from "./hosts/marketplace.js";

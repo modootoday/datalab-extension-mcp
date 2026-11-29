@@ -1,0 +1,367 @@
+{
+  "version": "media-presets-v1",
+  "outputKind": "carousel",
+  "selectionUnit": "page",
+  "presets": [
+    {
+      "id": "photo-hero",
+      "label": "사진 몰입형",
+      "description": "한 장의 사진에서 장소·행동·분위기가 바로 읽히게 합니다.",
+      "suitableWhen": ["One permitted image carries the scene."],
+      "avoidWhen": [
+        "Cropping or a title would hide a meaningful person, action or feature."
+      ],
+      "variants": [
+        "Full-bleed cover with a chosen anchor",
+        "Contain the entire image on a quiet field",
+        "No overlay, or a short line in actual negative space"
+      ],
+      "requirements": {
+        "sourceCount": { "min": 1, "max": 1 },
+        "protected": ["subject", "action", "people", "source meaning"]
+      },
+      "review": [
+        "Inspect all four exported edges; preserve source proportions.",
+        "Check any text against the actual background at delivery size."
+      ],
+      "referenceUrls": [
+        "https://www.instagram.com/visitseoul_official/p/DfOuLfsFEif/"
+      ]
+    },
+    {
+      "id": "editorial-frame",
+      "label": "여백 편집형",
+      "description": "사진의 전체 맥락과 짧은 해설을 분리해 읽습니다.",
+      "suitableWhen": ["A full view needs a note outside the picture."],
+      "avoidWhen": [
+        "A narrow column or long copy makes the evidence too small."
+      ],
+      "variants": [
+        "Image above its caption",
+        "Side note or offset frame",
+        "Swap sides if the subject needs room"
+      ],
+      "requirements": {
+        "sourceCount": { "min": 1, "max": 1 },
+        "protected": ["full context", "source aspect", "caption association"]
+      },
+      "review": [
+        "Read photo and note at phone size. Align to an image edge or a shared baseline.",
+        "Keep a visible gap and retain the source proportions."
+      ],
+      "referenceUrls": [
+        "https://www.instagram.com/ikeakr/p/De_KeaME7yg/",
+        "https://www.instagram.com/korea.travelholic/p/DfO4DFggdaa/"
+      ]
+    },
+    {
+      "id": "detail-focus",
+      "label": "디테일 확대형",
+      "description": "전체와 연결되는 질감·구조·기능을 가까이 보여줍니다.",
+      "suitableWhen": [
+        "Verified source pixels support a detail relevant to the claim."
+      ],
+      "avoidWhen": [
+        "Only a preview exists or enlargement would invent detail."
+      ],
+      "variants": [
+        "One close view",
+        "Overview and authorized crop",
+        "Small overview identifying the crop"
+      ],
+      "requirements": {
+        "sourceCount": { "min": 1, "max": 2 },
+        "protected": [
+          "crop provenance",
+          "actual resolution",
+          "claim/detail correspondence"
+        ]
+      },
+      "review": [
+        "Compare the export with the original feature at native resolution.",
+        "A callout must land on the feature. Record any enhanced derivative."
+      ],
+      "referenceUrls": [
+        "https://www.instagram.com/todayhouse/p/DfWKGCfk4G4/",
+        "https://www.instagram.com/nationalmuseumofkorea/p/Des7L5aCSxl/"
+      ]
+    },
+    {
+      "id": "comparison-pair",
+      "label": "비교 나란히형",
+      "description": "같은 기준으로 확인할 두 자료를 짝지어 보여줍니다.",
+      "suitableWhen": [
+        "Both sources share a stated axis; before/after needs a verified order."
+      ],
+      "avoidWhen": [
+        "Different viewpoints, scales or lighting would suggest a false comparison."
+      ],
+      "variants": [
+        "Aligned side-by-side",
+        "Stacked pair",
+        "Unequal boxes if the axis requires it"
+      ],
+      "requirements": {
+        "sourceCount": { "min": 2, "max": 2 },
+        "protected": ["axis", "labels and order", "viewpoint/scale caveat"]
+      },
+      "review": [
+        "Compare matched regions at delivery size. Disclose unequal conditions.",
+        "Check both labels and verify chronology before claiming improvement."
+      ],
+      "referenceUrls": [
+        "https://www.instagram.com/ikeakr/p/DfLm_DHk4qj/",
+        "https://science.nasa.gov/resource/before-and-after-a-little-dusting/"
+      ]
+    },
+    {
+      "id": "contact-sheet",
+      "label": "여러 사진 모아보기형",
+      "description": "한 페이지에서 서로 다른 대상이나 시점을 훑어봅니다.",
+      "suitableWhen": [
+        "Distinct sources contribute separate information at grid scale."
+      ],
+      "avoidWhen": [
+        "Duplicates add little or a decisive detail becomes too small."
+      ],
+      "variants": [
+        "Balanced grid",
+        "Dominant picture with supporting views",
+        "Use labels only where identification needs them"
+      ],
+      "requirements": {
+        "sourceCount": { "min": 2, "max": 4 },
+        "protected": [
+          "each source role",
+          "source order",
+          "label/image association"
+        ]
+      },
+      "review": [
+        "Check each crop and its label at actual size.",
+        "Use gutters and a common edge to distinguish neighbouring cells."
+      ],
+      "referenceUrls": [
+        "https://www.instagram.com/kto9suk9suk/p/De1FHimks3g/",
+        "https://www.instagram.com/itsnicethat/p/DfW_ILjl9Tb/"
+      ]
+    },
+    {
+      "id": "narrative-sequence",
+      "label": "장면 이어보기형",
+      "description": "장소·사건·행동의 맥락을 다음 장면으로 이어갑니다.",
+      "suitableWhen": [
+        "Actual sources establish a meaningful relationship and a role for this page."
+      ],
+      "avoidWhen": [
+        "The order implies an unsupported visit or chronology; filenames alone are insufficient."
+      ],
+      "variants": [
+        "Establishing view",
+        "Action followed by a detail",
+        "Quiet closing view"
+      ],
+      "requirements": {
+        "sourceCount": { "min": 1 },
+        "protected": ["verified order", "page role", "source correspondence"]
+      },
+      "review": [
+        "Read consecutive exports together. Each new view advances the account.",
+        "Allow copy density and viewpoint to vary without losing the subject."
+      ],
+      "referenceUrls": [
+        "https://www.instagram.com/getgraza/p/DNEKOQIx-Lc/",
+        "https://www.instagram.com/visitseoul_official/p/DfOuLfsFEif/"
+      ]
+    },
+    {
+      "id": "people-story",
+      "label": "인물·관계 중심형",
+      "description": "누가 누구와 무엇을 하는지 표정과 몸짓으로 읽힙니다.",
+      "suitableWhen": [
+        "A permitted portrait, gesture or interaction carries the story."
+      ],
+      "avoidWhen": [
+        "Identity, consent or rights are unresolved; cropping excludes a necessary person."
+      ],
+      "variants": [
+        "Contextual portrait",
+        "Pair or close gesture",
+        "Quote from a verified statement"
+      ],
+      "requirements": {
+        "sourceCount": { "min": 1 },
+        "protected": [
+          "face and gesture",
+          "relationship",
+          "privacy/rights",
+          "verified speech"
+        ]
+      },
+      "review": [
+        "Keep text clear of expressions and hands. Verify identity and any attributed words.",
+        "Check the profile rule for generated people before using such a source."
+      ],
+      "referenceUrls": [
+        "https://www.instagram.com/ponysmakeup/p/DfJzohOofOQ/",
+        "https://www.instagram.com/on/p/DfN06oTmRBg/"
+      ]
+    },
+    {
+      "id": "info-checkpoint",
+      "label": "핵심 정리형",
+      "description": "확인된 사실이나 행동 요령을 짧게 정리합니다.",
+      "suitableWhen": [
+        "A sourced summary, instruction or checklist belongs here."
+      ],
+      "avoidWhen": [
+        "Facts are pending or text would replace a required photographic/illustrative slot."
+      ],
+      "variants": [
+        "One key statement",
+        "Short grouped list",
+        "Verified detail alongside the text"
+      ],
+      "requirements": {
+        "sourceCount": { "min": 0 },
+        "protected": ["approved facts", "reading order", "required asset slots"]
+      },
+      "review": [
+        "Check wrapping and contrast on the exported page. Use measurable native type.",
+        "Check dates, quantities and qualifiers against their sources."
+      ],
+      "referenceUrls": [
+        "https://www.instagram.com/visitseoul_official/p/DfWjWj5jPo8/",
+        "https://www.instagram.com/tfactory_official/p/DfO75QHGJ_K/"
+      ]
+    },
+    {
+      "id": "spatial-locator",
+      "label": "공간 위치 표시형",
+      "description": "지도·평면도에서 해당 장소를 찾거나 실물에서 표시한 부분을 짚습니다.",
+      "suitableWhen": [
+        "A verified plan, map or object view identifies real targets by position."
+      ],
+      "avoidWhen": [
+        "The location is inferred or the key is unreadable at phone size."
+      ],
+      "variants": [
+        "Room photograph with a marked plan",
+        "Route map keyed to stop names",
+        "Single object tag anchored to the visible feature"
+      ],
+      "requirements": {
+        "sourceCount": { "min": 1 },
+        "protected": [
+          "base orientation",
+          "target coordinates relative to source",
+          "label-to-target mapping"
+        ]
+      },
+      "review": [
+        "After any crop, trace each marker to the same room, stop or feature.",
+        "Inspect the exported map and its legend separately; move or enlarge the inset if necessary."
+      ],
+      "referenceUrls": [
+        "https://www.instagram.com/busan_october_fsw2026/p/DfCBvgJki0F/",
+        "https://www.instagram.com/todayhouse/p/DfWgkf-lGSW/",
+        "https://www.instagram.com/todayhouse/p/DfWO7IuDdp0/"
+      ],
+      "compositionRefs": ["carousel:editorial-frame", "carousel:detail-focus"]
+    },
+    {
+      "id": "panorama-swipe",
+      "label": "연속 화면 넘김형",
+      "description": "한 원본의 이웃 영역을 넘겨 보며 전체 공간이나 작품을 읽습니다.",
+      "suitableWhen": [
+        "A wide source can be divided into at least two contiguous page crops."
+      ],
+      "avoidWhen": [
+        "Separate views lack a verified seam, or the crop splits essential text or a face."
+      ],
+      "variants": [
+        "Edge-to-edge contiguous panels",
+        "Common inset frame across panels",
+        "One uninterrupted band with a caption outside it"
+      ],
+      "requirements": {
+        "sourceCount": { "min": 1, "max": 1 },
+        "protected": [
+          "single master and crop bounds",
+          "constant scale/orientation",
+          "panel order and seam"
+        ]
+      },
+      "review": [
+        "Place adjacent exports edge to edge and trace a feature across the seam. Check for gaps, duplication or flipped order.",
+        "Inspect each page alone at phone size; keep subjects and text legible near the join."
+      ],
+      "referenceUrls": [
+        "https://www.instagram.com/nationalmuseumofkorea/p/DfTpNAhEqgl/"
+      ],
+      "compositionRefs": ["carousel:photo-hero"]
+    },
+    {
+      "id": "choice-key",
+      "label": "선택지 안내형",
+      "description": "독자가 번호·이름으로 원하는 선택지를 정확히 짚도록 구성합니다.",
+      "suitableWhen": ["An explicit question has distinct, verified options."],
+      "avoidWhen": [
+        "A preference would be implied without a question, or options cannot be distinguished."
+      ],
+      "variants": [
+        "Question and numbered objects",
+        "Question cover followed by labelled choices",
+        "Conditional page direction only with verified branch destinations"
+      ],
+      "requirements": {
+        "sourceCount": { "min": 0 },
+        "protected": [
+          "exact question",
+          "unique option IDs",
+          "option-to-label and any destination mapping"
+        ]
+      },
+      "review": [
+        "Ask a reader to identify one choice from the exported page using only its key.",
+        "Check page order and every stated branch after export; distinguish printed cues from interactive controls."
+      ],
+      "referenceUrls": ["https://www.instagram.com/ikeakr/p/DevjadOk9bZ/"],
+      "compositionRefs": ["carousel:contact-sheet"]
+    },
+    {
+      "id": "collection-index",
+      "label": "목록·항목 찾기형",
+      "description": "표지나 목차에서 본 항목을 다음 장의 이름·번호로 다시 찾습니다.",
+      "suitableWhen": [
+        "A collection or programme has multiple identifiable entries across pages."
+      ],
+      "avoidWhen": [
+        "Only one item exists, or a reader cannot link the index to its entry."
+      ],
+      "variants": [
+        "Index with numbered entries",
+        "Collection cover then named item pages",
+        "Group cover and item list under a stable section label"
+      ],
+      "requirements": {
+        "sourceCount": { "min": 0 },
+        "protected": [
+          "collection membership",
+          "stable item and section keys",
+          "credit/label association"
+        ]
+      },
+      "review": [
+        "Read the cover and follow at least two entries to their matching key; check for skipped or duplicated labels.",
+        "Keep identification in a consistent reading position while allowing item images to vary."
+      ],
+      "referenceUrls": [
+        "https://www.instagram.com/itsnicethat/p/DfUveHbDSDM/",
+        "https://www.instagram.com/parookaville/p/DfUnxfLIKJh/",
+        "https://www.instagram.com/ikeakr/p/De_KeaME7yg/"
+      ],
+      "compositionRefs": ["carousel:editorial-frame"]
+    }
+  ]
+}

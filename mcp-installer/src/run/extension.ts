@@ -106,10 +106,12 @@ async function installByCli(
   // Remove-then-add makes re-running the install an idempotent upsert, and
   // re-running it is the only recovery the docs offer. The remove outcome is
   // ignored on purpose. Legacy names go first, so one connector stays.
-  for (const name of LEGACY_SERVER_NAMES) {
-    await ctx.io.spawn(cli.bin, cli.buildRemoveArgs(name), { shell });
+  if (cli.buildRemoveArgs !== undefined) {
+    for (const name of LEGACY_SERVER_NAMES) {
+      await ctx.io.spawn(cli.bin, cli.buildRemoveArgs(name), { shell });
+    }
+    await ctx.io.spawn(cli.bin, cli.buildRemoveArgs(), { shell });
   }
-  await ctx.io.spawn(cli.bin, cli.buildRemoveArgs(), { shell });
   const result = await ctx.io.spawn(cli.bin, cli.buildAddArgs(ctx.opts), {
     shell,
   });
@@ -264,6 +266,15 @@ async function whereLines(io: Io, host: SnippetHost): Promise<string[]> {
 }
 
 async function removeByCli(io: Io, cli: CliHost): Promise<Outcome> {
+  if (cli.buildRemoveArgs === undefined) {
+    return {
+      row: {
+        status: "건너뜀",
+        label: UNINSTALL_ROW.extension,
+        detail: DETAIL.notRegistered,
+      },
+    };
+  }
   const shell = io.platform === "win32";
   let removed = false;
   for (const name of [SERVER_NAME, ...LEGACY_SERVER_NAMES]) {

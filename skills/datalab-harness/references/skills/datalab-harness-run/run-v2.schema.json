@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "version",
+    "requestedOutputs",
+    "state",
+    "inputs",
+    "operations",
+    "artifacts",
+    "reviews"
+  ],
+  "properties": {
+    "version": {
+      "const": "agent-native-v2"
+    },
+    "requestedOutputs": {
+      "type": "array",
+      "items": {
+        "enum": ["draft", "clean-master", "carousel", "short-video"]
+      }
+    },
+    "state": {
+      "enum": [
+        "pending",
+        "waiting",
+        "planned",
+        "authored",
+        "native-execution",
+        "measured-review",
+        "export-review",
+        "revise",
+        "uncertain",
+        "completed"
+      ]
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["operationId", "operationKind", "tool", "args", "status"],
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "operationKind": {
+            "enum": ["read", "mutation", "job-start", "artifact-save"]
+          },
+          "tool": {
+            "type": "string",
+            "minLength": 1
+          },
+          "args": {
+            "type": "object"
+          },
+          "status": {
+            "enum": [
+              "not-started",
+              "in-flight",
+              "confirmed",
+              "uncertain",
+              "rejected"
+            ]
+          },
+          "browser": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "type": "object",
+            "minProperties": 1
+          },
+          "intentFile": {
+            "type": "string",
+            "minLength": 1
+          },
+          "intentHash": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "operationKind": {
+                  "enum": ["mutation", "job-start", "artifact-save"]
+                }
+              },
+              "required": ["operationKind"]
+            },
+            "then": {
+              "required": ["browser", "target", "intentFile", "intentHash"],
+              "properties": {
+                "browser": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "target": {
+                  "type": "object",
+                  "minProperties": 1
+                },
+                "intentFile": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "intentHash": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "artifacts": {
+      "type": "array"
+    },
+    "reviews": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": true
+}

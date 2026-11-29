@@ -1,0 +1,289 @@
+{
+  "version": "media-presets-v1",
+  "outputKind": "short-video",
+  "selectionUnit": "scene",
+  "presets": [
+    {
+      "id": "immersive-scene",
+      "label": "현장 몰입형",
+      "description": "사람이 움직이는 방향, 물결이나 손끝의 변화를 같은 화면에서 따라간다.",
+      "suitableWhen": ["장소나 행동 자체가 내용을 전달할 때"],
+      "avoidWhen": ["세로로 자르면 시작이나 끝에서 피사체가 나갈 때"],
+      "variants": [
+        "피사체가 움직일 쪽을 열어 둔 전면 영상",
+        "글씨 없이 길게 볼 장면은 원본 호흡을 살린다."
+      ],
+      "requirements": {
+        "sourceCount": { "min": 1 },
+        "protected": ["구간 전체의 이동 범위", "현장·행동의 출처"]
+      },
+      "review": [
+        "시작·가장자리·끝을 확인한다. 원본 동작에 인위적인 줌을 겹치지 않는다."
+      ],
+      "referenceUrls": [
+        "https://www.youtube.com/shorts/WhAGcMUh4b8",
+        "https://m.naver.com/shorts/?seedMediaId=36F1D67CEF3C670D085F458F0D860F6C8825&serviceType=CLIP",
+        "https://svs.gsfc.nasa.gov/14422/"
+      ]
+    },
+    {
+      "id": "action-step",
+      "label": "동작·단계형",
+      "description": "손이 무엇을 어디에 대고 언제 떼는지 보여준 뒤 다음 단계를 붙인다.",
+      "suitableWhen": ["조작 전·접촉·완료를 확인할 수 있을 때"],
+      "avoidWhen": ["생략된 과정을 새로 만들어야 하거나 안전 절차가 잘릴 때"],
+      "variants": [
+        "작업대 전경 → 접촉점 → 바뀐 상태",
+        "결과를 먼저 맛보기로 보여준 뒤 실제 순서로 돌아간다."
+      ],
+      "requirements": {
+        "sourceCount": { "min": 1 },
+        "protected": ["손·도구 접점", "동작 순서와 완료 시점"]
+      },
+      "review": ["손이 아직 움직일 때 자막만 다음 단계로 넘어가는지 확인한다."],
+      "referenceUrls": [
+        "https://www.youtube.com/shorts/s2LNFCH5wMs",
+        "https://www.youtube.com/shorts/Mz2qecCs6BM",
+        "https://svs.gsfc.nasa.gov/14414/"
+      ],
+      "compositionRefs": ["short-video:detail-reveal"]
+    },
+    {
+      "id": "detail-reveal",
+      "label": "디테일 집중형",
+      "description": "전체에서 확인할 위치를 잡은 뒤 결, 단면, 눈금처럼 작은 차이를 크게 보여준다.",
+      "suitableWhen": ["원본 해상도로 실제 특징이 읽힐 때"],
+      "avoidWhen": ["확대하면 흐려지거나 일부만 보고 다른 의미를 낼 때"],
+      "variants": [
+        "물건 전체 → 같은 물건의 접사",
+        "정지 배경 사진만 원본 범위에서 카메라 이동. 영상 클립은 실재 움직임을 쓴다."
+      ],
+      "requirements": {
+        "sourceCount": { "min": 1 },
+        "protected": ["원래 해상도", "전체와 세부의 대응", "변하는 피사체 윤곽"]
+      },
+      "review": [
+        "인접 프레임에서 같은 특징을 확인한다. 확대본의 보간이나 생성 동작을 원본 정보로 쓰지 않는다."
+      ],
+      "referenceUrls": [
+        "https://www.youtube.com/shorts/AgUDtoqj1Fo",
+        "https://www.youtube.com/shorts/q52CHVxKzlk",
+        "https://svs.gsfc.nasa.gov/14525/"
+      ]
+    },
+    {
+      "id": "presenter-context",
+      "label": "설명자·자료형",
+      "description": "화자의 얼굴을 먼저 익히게 한 뒤, 설명 중인 물건이나 작업면으로 시선을 넘긴다.",
+      "suitableWhen": [
+        "동의받은 화자와 관련 자료가 있고 표정·설명이 해석을 도울 때"
+      ],
+      "avoidWhen": ["화자·발화의 사용 권리나 발언 내용이 확인되지 않을 때"],
+      "variants": [
+        "화자 → 실제 시연 → 화자",
+        "화자를 크게 두고 관련 사진 하나를 정사각 PiP에 배치. 넓은 도표는 비율 보존 이미지로 둔다."
+      ],
+      "requirements": {
+        "sourceCount": { "min": 1 },
+        "protected": ["얼굴·입", "발언 맥락", "자료 출처"]
+      },
+      "review": [
+        "자막·삽입 사진이 입이나 손을 가리지 않는지 본다. 인용과 음성은 원본·권리를 확인한다."
+      ],
+      "referenceUrls": [
+        "https://www.youtube.com/shorts/upGMC2r9BjU",
+        "https://www.youtube.com/shorts/GyhRv-RETL4",
+        "https://svs.gsfc.nasa.gov/14278/"
+      ]
+    },
+    {
+      "id": "wide-context",
+      "label": "가로 원본 보존형",
+      "description": "넓게 퍼진 사람, 표의 머리글, 기구 양 끝을 한 번에 볼 수 있게 원본 비율을 유지한다.",
+      "suitableWhen": ["가로 양끝 모두에 의미가 있고 축소해도 읽힐 때"],
+      "avoidWhen": ["작은 글씨가 깨지거나 세로 원본 자체로 충분할 때"],
+      "variants": [
+        "가로 원본은 contain, 제목은 노출된 여백에",
+        "전체 위치를 본 뒤 필요한 구역만 별도 접사"
+      ],
+      "requirements": {
+        "sourceCount": { "min": 1 },
+        "protected": ["가로세로 비율", "양끝 피사체", "기존 글자·단위"]
+      },
+      "review": [
+        "작은 화면에서 원본 글씨와 플랫폼 버튼을 함께 본다. 박스 크기는 장면마다 맞춘다."
+      ],
+      "referenceUrls": [
+        "https://www.youtube.com/shorts/GyhRv-RETL4",
+        "https://m.naver.com/shorts/?seedMediaId=2D27B2B481445B5F4C2AADF4F5BE26DB860E&serviceType=CLIP",
+        "https://svs.gsfc.nasa.gov/14194/"
+      ]
+    },
+    {
+      "id": "explain-cutaway",
+      "label": "원리·증거 교차형",
+      "description": "질문이나 설명 뒤에 실제 실험·화면을 붙여 어디를 보면 되는지 알려준다.",
+      "suitableWhen": [
+        "설명의 근거가 되는 사건이나 화면과 검증된 사실이 있을 때"
+      ],
+      "avoidWhen": ["도식이 가리키는 현상·수치의 출처가 불명확할 때"],
+      "variants": [
+        "질문 → 실험 화면 → 눈여겨볼 한 지점",
+        "화살표는 실제 위치를 확인할 수 있는 정지 구간에만 표시"
+      ],
+      "requirements": {
+        "sourceCount": { "min": 1 },
+        "protected": ["측정값·단위", "도식과 실물의 관계", "관찰·추론 구분"]
+      },
+      "review": [
+        "방향 표시가 움직임을 따라가야 한다면 실제 구간별 위치를 점검한다. 그림만으로 현장 결과를 확정하지 않는다."
+      ],
+      "referenceUrls": [
+        "https://www.youtube.com/shorts/npYCHbf423g",
+        "https://www.youtube.com/shorts/k5s1cMNTmGs",
+        "https://svs.gsfc.nasa.gov/14575/"
+      ],
+      "compositionRefs": ["short-video:detail-reveal"]
+    },
+    {
+      "id": "archive-current",
+      "label": "과거·현재 연결형",
+      "description": "지금 보고 있는 대상이 어느 시기의 기록인지 표시하며 두 시점을 잇는다.",
+      "suitableWhen": [
+        "날짜와 출처가 확인된 같은 대상 또는 관련 자료 두 개가 있을 때"
+      ],
+      "avoidWhen": [
+        "시점이 불명확하거나 다른 대상을 전후 결과처럼 보이게 할 때"
+      ],
+      "variants": [
+        "자료마다 연도와 출처를 따로 붙인 순차 컷",
+        "현재 화면 뒤에 날짜를 표시한 옛 사진 삽입"
+      ],
+      "requirements": {
+        "sourceCount": { "min": 2 },
+        "protected": ["연대", "출처", "같은 점과 달라진 조건"]
+      },
+      "review": [
+        "전환 중에도 연도·출처가 섞이지 않아야 한다. 두 시대의 차이로 원인·성과를 단정하지 않는다."
+      ],
+      "referenceUrls": ["https://svs.gsfc.nasa.gov/14278/"]
+    },
+    {
+      "id": "recap-checkpoint",
+      "label": "핵심 정리형",
+      "description": "앞서 보여준 근거에서 확인할 수 있는 결론이나 다음 행동 하나를 읽게 한다.",
+      "suitableWhen": [
+        "앞 장면의 결과를 정리하거나 독자가 기억할 한 가지가 있을 때"
+      ],
+      "avoidWhen": ["결론을 뒷받침할 화면이나 확인된 근거가 없을 때"],
+      "variants": [
+        "완성된 실제 모습에 한 줄 정리",
+        "문장만 남겨 읽을 시간 확보"
+      ],
+      "requirements": {
+        "sourceCount": { "min": 0 },
+        "protected": ["근거가 있는 결론", "읽는 순서", "다음 행동의 범위"]
+      },
+      "review": [
+        "글을 읽고 마지막 결과까지 볼 시간을 준다. 상세 내레이션 SRT는 실제 발화 기준으로 따로 맞춘다."
+      ],
+      "referenceUrls": [
+        "https://www.youtube.com/shorts/odgNxEAvdac",
+        "https://www.youtube.com/shorts/B_eykz_zG4U",
+        "https://svs.gsfc.nasa.gov/14414/"
+      ]
+    },
+    {
+      "id": "route-waypoints",
+      "label": "장소를 따라가는 코스형",
+      "description": "장소가 바뀌는 순간에 지명이나 현장 표식을 붙여 지나온 순서를 기억하게 한다.",
+      "suitableWhen": [
+        "서로 구별되는 두 지점 이상과 소개 순서를 확인할 수 있을 때"
+      ],
+      "avoidWhen": [
+        "같은 풍경만 반복되거나 실제 이동 시간·동선을 확인할 수 없는데 주장할 때"
+      ],
+      "variants": [
+        "간판·입구 → 그곳에서 할 일 → 다음 지점",
+        "실측 일정이 있으면 시각과 장소명을 한 줄씩 교체"
+      ],
+      "requirements": {
+        "sourceCount": { "min": 1 },
+        "protected": [
+          "지점별 단서",
+          "실제 방문과 제안 코스 구분",
+          "순서·시간의 근거"
+        ]
+      },
+      "review": [
+        "이름이 다음 장소까지 남는지 확인한다. 장소명은 간판 위를 피해 장면 글자로 배치한다."
+      ],
+      "referenceUrls": [
+        "https://www.youtube.com/shorts/pnTDFP5qXeI",
+        "https://www.tiktok.com/@byeonnoodle/video/7607261285100588296",
+        "https://www.tiktok.com/@lulu__mignon/video/7699836746401369351"
+      ],
+      "compositionRefs": ["short-video:immersive-scene"]
+    },
+    {
+      "id": "reaction-countercut",
+      "label": "행동과 상대 반응형",
+      "description": "같은 사건의 행동을 보여준 다음 상대가 보고 바뀌는 얼굴이나 몸짓으로 시선을 옮긴다.",
+      "suitableWhen": ["실제로 이어진 행동과 상대 반응을 원본에서 확인할 때"],
+      "avoidWhen": ["무관한 반응을 붙여 감정·대사·추천을 만들어야 할 때"],
+      "variants": [
+        "두 사람 전경 → 건넨 사람 → 받은 사람",
+        "연속 촬영에서 물건을 보고 상대 얼굴로 올려다보는 동작 유지"
+      ],
+      "requirements": {
+        "sourceCount": { "min": 1 },
+        "protected": [
+          "같은 사건의 순서",
+          "시선과 발화자",
+          "반응 직전·직후 표정"
+        ]
+      },
+      "review": [
+        "표정이 바뀌기 전에 자르지 않는다. 장면 분할 뒤 앞 장면에 남은 자막·목소리를 확인한다. 다음 발화는 해당 장면에 맞추고 눈·입을 비운다."
+      ],
+      "referenceUrls": [
+        "https://www.youtube.com/shorts/qtQPlaFSiOo",
+        "https://m.naver.com/shorts/?seedMediaId=C929FCE00633768C750B2DA30F8DB8211764&serviceType=CLIP",
+        "https://m.naver.com/shorts/?seedMediaId=80A24121C06F4BA85DB94304CA058CC3AD52&serviceType=CLIP"
+      ]
+    },
+    {
+      "id": "same-axis-comparison",
+      "label": "같은 기준으로 비교형",
+      "description": "같은 자세·기능·착장에서 딱 한 항목이 어떻게 다른지 두 상태를 맞춰 보여준다.",
+      "suitableWhen": ["같은 비교 기준과 두 상태의 증거가 있고 차이가 보일 때"],
+      "avoidWhen": [
+        "크기·각도·조건 차이가 효과처럼 보이거나 우열을 단정할 수 없을 때"
+      ],
+      "variants": [
+        "같은 높이의 A/B 순차 컷과 고정 라벨",
+        "검증된 두 사진 병치 또는 이미 비교가 들어간 원본 유지"
+      ],
+      "requirements": {
+        "sourceCount": { "min": 1 },
+        "protected": [
+          "비교 조건·배율",
+          "양쪽 접점과 라벨",
+          "차이를 판별할 시간"
+        ]
+      },
+      "review": [
+        "하단 계정명에 A/B나 발이 가리지 않는지 본다. 별도 동영상 두 개는 순차 컷으로 구성하고 독립 동시 재생은 별도 지원을 확인한다."
+      ],
+      "referenceUrls": [
+        "https://www.youtube.com/shorts/ApemZ2Wno7k",
+        "https://www.youtube.com/shorts/_at0nBrJBSg",
+        "https://www.tiktok.com/@linda.szaa/video/7700238869685357846"
+      ],
+      "compositionRefs": [
+        "carousel:comparison-pair",
+        "short-video:wide-context"
+      ]
+    }
+  ]
+}

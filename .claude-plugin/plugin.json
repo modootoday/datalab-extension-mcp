@@ -1,7 +1,7 @@
 {
   "name": "datalab-extension-mcp",
   "displayName": "DataLab Tools",
-  "version": "1.18.7",
+  "version": "1.18.8",
   "description": "Use the DataLab Tools browser extension from an AI app, inside your own browser session.",
   "homepage": "https://github.com/modootoday/datalab-extension-mcp#readme",
   "repository": "https://github.com/modootoday/datalab-extension-mcp",
@@ -12,12 +12,13 @@
     "chrome-extension",
     "naver"
   ],
+  "skills": "./skills/",
   "mcpServers": {
     "datalab-extension-mcp": {
       "command": "npx",
       "args": [
         "-y",
-        "@modootoday/datalab-extension-mcp@1.18.7"
+        "@modootoday/datalab-extension-mcp@1.18.8"
       ]
     }
   }
