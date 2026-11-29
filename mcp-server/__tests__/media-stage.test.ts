@@ -443,17 +443,20 @@ describe("받는 동안", () => {
     expect(await readdir(join(root, "blob"))).toEqual([]);
   });
 
-  it("디스크에 쓰지 못하면 데몬이 죽지 않고 실패로 답한다", async () => {
-    const begun = await stage.begin({ ...JOB, declaredBytes: 0 });
-    if (begun.state !== "OPEN") throw new Error("not open");
-    await mkdir(join(root, "blob"), { recursive: true });
-    await chmod(join(root, "blob"), 0o500);
-    try {
-      expect(
-        await stage.receiveUpload(begun.uploadToken, Readable.from([BYTES])),
-      ).toEqual({ ok: false, reason: "write_failed" });
-    } finally {
-      await chmod(join(root, "blob"), 0o700);
-    }
-  });
+  it.skipIf(process.platform === "win32" || process.getuid?.() === 0)(
+    "디스크에 쓰지 못하면 데몬이 죽지 않고 실패로 답한다",
+    async () => {
+      const begun = await stage.begin({ ...JOB, declaredBytes: 0 });
+      if (begun.state !== "OPEN") throw new Error("not open");
+      await mkdir(join(root, "blob"), { recursive: true });
+      await chmod(join(root, "blob"), 0o500);
+      try {
+        expect(
+          await stage.receiveUpload(begun.uploadToken, Readable.from([BYTES])),
+        ).toEqual({ ok: false, reason: "write_failed" });
+      } finally {
+        await chmod(join(root, "blob"), 0o700);
+      }
+    },
+  );
 });

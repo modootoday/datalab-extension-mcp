@@ -112,7 +112,7 @@ export function buildEntryForHost(
   platform: string,
 ): FileServerEntry {
   if (host.entryKind === "url") {
-    return buildUrlEntry(opts);
+    return buildUrlEntry(opts, host.displayName);
   }
   return buildFileEntry(opts, platform);
 }

@@ -45,8 +45,6 @@ export interface HttpBridgeOptions {
    * alongside the environment token.
    */
   verifyTakeover?: (presented: string) => boolean;
-  /** Accepts the single pairing file's key on the /mcp/authority probe only. */
-  verifyLegacyKey?: (presented: string) => boolean;
   /**
    * Where staged binaries land. Absent means the daemon accepts no uploads —
    * the endpoint 404s rather than inventing a root, so a build that never wired

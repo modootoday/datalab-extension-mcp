@@ -178,8 +178,13 @@ export const POST_TIMEOUT_MS = REQUEST_DEADLINE_MS + 15_000;
  * Sending it is what makes deciding possible later: until every adapter does,
  * a gate would lock out the ones that never update.
  */
-function credentialHeader(): Record<string, string> {
-  const token = localRootToken();
+function credentialHeader(
+  readTakeover?: () => string | null,
+): Record<string, string> {
+  const token =
+    readTakeover !== undefined
+      ? (readTakeover() ?? undefined)
+      : localRootToken();
   return token ? { authorization: `Bearer ${token}` } : {};
 }
 
@@ -222,6 +227,7 @@ async function postMcp(
   method: string,
   params?: Record<string, unknown>,
   appName?: string,
+  readTakeover?: () => string | null,
 ): Promise<JsonRpcResponse> {
   nextRpcId += 1;
   const payload: Record<string, unknown> = {
@@ -238,7 +244,7 @@ async function postMcp(
     headers: {
       "content-type": "application/json",
       accept: "application/json",
-      ...credentialHeader(),
+      ...credentialHeader(readTakeover),
       [CLIENT_ID_HEADER]: CLIENT_ID,
       ...appHeader(appName),
     },
@@ -547,6 +553,8 @@ export interface AdapterServerDeps {
   ready?: Promise<void>;
   /** Refuses a port another OS account holds. Absent, every call is sent. */
   guard?: ListenerGuard;
+  /** Reads the running daemon's takeover secret. Injected in tests for hermetic home dirs. */
+  readTakeover?: () => string | null;
 }
 
 /**
@@ -622,6 +630,7 @@ export function createAdapterServer(deps: AdapterServerDeps = {}): Server {
         "tools/list",
         undefined,
         hostApp(),
+        deps.readTakeover,
       );
     } catch (first) {
       deps.guard?.forget();
@@ -637,6 +646,7 @@ export function createAdapterServer(deps: AdapterServerDeps = {}): Server {
           port: deps.port,
           log,
           selfVersion: deps.version,
+          readTakeover: deps.readTakeover,
         });
         await deps.guard?.verify();
         resp = await postMcp(
@@ -645,6 +655,7 @@ export function createAdapterServer(deps: AdapterServerDeps = {}): Server {
           "tools/list",
           undefined,
           hostApp(),
+          deps.readTakeover,
         );
       } catch (second) {
         // The façade rather than a throw. These names are how anything is
@@ -701,6 +712,7 @@ export function createAdapterServer(deps: AdapterServerDeps = {}): Server {
         "tools/call",
         { name, arguments: args ?? {} },
         hostApp(),
+        deps.readTakeover,
       );
     } catch (first) {
       // The daemon idle-exits by design, and a host that spent longer than
@@ -731,6 +743,7 @@ export function createAdapterServer(deps: AdapterServerDeps = {}): Server {
       port: deps.port,
       log,
       selfVersion: deps.version,
+      readTakeover: deps.readTakeover,
     });
     await deps.guard?.verify();
     return postMcp(
@@ -739,6 +752,7 @@ export function createAdapterServer(deps: AdapterServerDeps = {}): Server {
       "tools/call",
       { name, arguments: args ?? {} },
       hostApp(),
+      deps.readTakeover,
     );
   }
 

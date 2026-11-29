@@ -156,7 +156,10 @@ describe("file entry", () => {
       { ...OPTS, port: "9001" },
       "darwin",
     );
-    expect(entry).toEqual({ url: "http://127.0.0.1:9001/mcp" });
+    expect(entry).toEqual({
+      url: "http://127.0.0.1:9001/mcp",
+      headers: { "x-datalab-mcp-app": "Cursor" },
+    });
   });
 
   it("Claude Desktop still gets the stdio adapter command, never a url", () => {

@@ -82,6 +82,7 @@ export interface StdioFileEntry {
 /** A host connects to the daemon's HTTP endpoint directly (no adapter). */
 export interface UrlFileEntry {
   url: string;
+  headers?: Record<string, string>;
 }
 
 export type FileServerEntry = StdioFileEntry | UrlFileEntry;
@@ -96,8 +97,15 @@ export function daemonMcpUrl(opts: ServerEntryOptions): string {
   return `http://127.0.0.1:${port}/mcp`;
 }
 
-export function buildUrlEntry(opts: ServerEntryOptions): UrlFileEntry {
-  return { url: daemonMcpUrl(opts) };
+export function buildUrlEntry(
+  opts: ServerEntryOptions,
+  appName?: string,
+): UrlFileEntry {
+  const entry: UrlFileEntry = { url: daemonMcpUrl(opts) };
+  if (appName !== undefined && appName !== "") {
+    entry.headers = { "x-datalab-mcp-app": appName };
+  }
+  return entry;
 }
 
 /**

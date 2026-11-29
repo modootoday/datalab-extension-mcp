@@ -25,7 +25,6 @@ import {
   createAppBook,
   createPairingDesk,
   pairingRoot,
-  readPairingRecord,
 } from "./pairing/index.js";
 import { writeTakeoverSecret } from "./takeover.js";
 import { bindAsLock } from "./singleton.js";
@@ -165,14 +164,6 @@ export function runDaemon(
       takeoverSecret !== null &&
       presented.length === takeoverSecret.length &&
       timingSafeEqual(Buffer.from(presented), Buffer.from(takeoverSecret)),
-    verifyLegacyKey: (presented) => {
-      const legacy = readPairingRecord(deps.home);
-      return (
-        legacy !== null &&
-        presented.length === legacy.token.length &&
-        timingSafeEqual(Buffer.from(presented), Buffer.from(legacy.token))
-      );
-    },
     onShutdown: () => {
       // The sweeper is unref'd and the exit ends the process, so nothing needs
       // cleaning up here beyond closing the server.

@@ -92,16 +92,19 @@ describe("the Claude Code home config", () => {
     expect(harness.writes).toEqual([]);
   });
 
-  it("leaves the config private on disk", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "home-config-"));
-    try {
-      const file = join(dir, ".claude.json");
-      writeFileSync(file, original, { mode: 0o600 });
-      const outcome = await upsertServerKey(createNodeIo(), file, entry);
-      expect(outcome.ok).toBe(true);
-      expect(statSync(file).mode & 0o777).toBe(0o600);
-    } finally {
-      rmSync(dir, { recursive: true, force: true });
-    }
-  });
+  it.skipIf(process.platform === "win32")(
+    "leaves the config private on disk",
+    async () => {
+      const dir = mkdtempSync(join(tmpdir(), "home-config-"));
+      try {
+        const file = join(dir, ".claude.json");
+        writeFileSync(file, original, { mode: 0o600 });
+        const outcome = await upsertServerKey(createNodeIo(), file, entry);
+        expect(outcome.ok).toBe(true);
+        expect(statSync(file).mode & 0o777).toBe(0o600);
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    },
+  );
 });

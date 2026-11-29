@@ -7,7 +7,10 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { runDaemon } from "../src/daemon.js";
 import { logDir } from "../src/log-file.js";
+import { writeApprovedApps } from "../src/pairing/index.js";
 import { REQUIRED_BROWSER_CAPABILITIES } from "@modootoday/datalab-extension-app-mcp-core";
+
+const TEST_APP = "TestApp";
 
 /**
  * Booting the daemon writes to a directory. Left unnamed that is the
@@ -74,13 +77,20 @@ afterEach(async () => {
 describe("데몬이 자기 상태를 두는 곳", () => {
   it("준 홈 아래에만 쓴다", async () => {
     home = await mkdtemp(join(tmpdir(), "daemon-home-"));
+    writeApprovedApps(
+      [{ name: TEST_APP, approvedAt: new Date(0).toISOString() }],
+      home,
+    );
     running = await start(ENV, { home });
 
     // The root is chosen lazily, so booting alone proves nothing about it.
     // Only a real write says which directory the daemon actually picked.
     const res = await fetch(`http://127.0.0.1:${ENV.DATALAB_MCP_PORT}/mcp`, {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: {
+        "content-type": "application/json",
+        "x-datalab-mcp-app": TEST_APP,
+      },
       body: JSON.stringify({
         jsonrpc: "2.0",
         id: 1,
@@ -179,6 +189,10 @@ describe("프로필마다 자기 키로 붙는가", () => {
   const boot = async (): Promise<void> => {
     home = await mkdtemp(join(tmpdir(), "daemon-attach-"));
     await mkdir(join(home, ".datalab-mcp"), { recursive: true });
+    writeApprovedApps(
+      [{ name: TEST_APP, approvedAt: new Date(0).toISOString() }],
+      home,
+    );
     running = await start(ATTACH_ENV, {
       home,
       // The HTTP client holds a stream until something is written to it, so at
@@ -205,7 +219,10 @@ describe("프로필마다 자기 키로 붙는가", () => {
       `http://127.0.0.1:${ATTACH_ENV.DATALAB_MCP_PORT}/mcp`,
       {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: {
+          "content-type": "application/json",
+          "x-datalab-mcp-app": TEST_APP,
+        },
         body: JSON.stringify({
           jsonrpc: "2.0",
           id: 9,

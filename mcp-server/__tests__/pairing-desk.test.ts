@@ -242,10 +242,15 @@ describe("the per-app hold", () => {
     expect(held?.body).toContain("refused");
   });
 
-  it("does not hold listing, nor a call that names no app", () => {
+  it("holds tools/call without an app name header, while keeping listing and embedder mode open", () => {
     const list = { jsonrpc: "2.0", id: 1, method: "tools/list" };
     expect(gateMcpApp(apps, "Claude Desktop", list, undefined)).toBeNull();
-    expect(gateMcpApp(apps, undefined, call, undefined)).toBeNull();
+    expect(gateMcpApp(apps, undefined, list, undefined)).toBeNull();
+    const missing = gateMcpApp(apps, undefined, call, undefined);
+    expect(missing?.body).toContain("x-datalab-mcp-app");
+    const blank = gateMcpApp(apps, "   ", call, undefined);
+    expect(blank?.body).toContain("x-datalab-mcp-app");
     expect(gateMcpApp(undefined, "Claude Desktop", call, undefined)).toBeNull();
+    expect(gateMcpApp(undefined, undefined, call, undefined)).toBeNull();
   });
 });

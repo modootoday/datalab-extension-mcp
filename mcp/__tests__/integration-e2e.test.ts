@@ -6,7 +6,7 @@
  * here — the multi-host properties the daemon exists to hold, proven end to end
  * rather than per module.
  */
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
@@ -91,6 +91,16 @@ async function start(idleMs?: number, version?: string): Promise<Started> {
   // write whatever that machine happens to be holding.
   const home = await mkdtemp(join(tmpdir(), "mcp-e2e-home-"));
   cleanups.push(() => rm(home, { recursive: true, force: true }));
+  await mkdir(join(home, ".datalab-mcp"), { recursive: true });
+  await writeFile(
+    join(home, ".datalab-mcp", "apps.json"),
+    JSON.stringify({
+      apps: [
+        { name: "TestHost", approvedAt: new Date(0).toISOString() },
+        { name: "Cursor", approvedAt: new Date(0).toISOString() },
+      ],
+    }),
+  );
   const running = runDaemon(
     {
       DATALAB_MCP_EXTENSION_ID: EXT_ID,
@@ -234,14 +244,22 @@ async function attachPanel(
 type Handler = (req: unknown, extra: unknown) => Promise<unknown>;
 
 /** A distinct MCP host: its own real adapter server bound to the daemon's port. */
-function makeHost(port: number): {
+function makeHost(
+  daemon: Pick<Started, "port" | "home">,
+  appName = "TestHost",
+): {
   list: () => Promise<{ tools: Array<{ name: string }> }>;
   call: (
     name: string,
     args: Record<string, unknown>,
   ) => Promise<{ content: Array<{ text: string }>; isError?: boolean }>;
 } {
-  const server = createAdapterServer({ host: "127.0.0.1", port });
+  const server = createAdapterServer({
+    host: "127.0.0.1",
+    port: daemon.port,
+    readTakeover: () => readTakeoverSecret(daemon.home),
+  });
+  server.getClientVersion = () => ({ name: appName, version: "1.0.0" });
   const handlers = (
     server as unknown as { _requestHandlers: Map<string, Handler> }
   )._requestHandlers;
@@ -263,11 +281,10 @@ describe("whole-stack mock e2e: hosts ↔ adapters ↔ one daemon ↔ fake panel
     "routes list + call from several hosts through one daemon to the panel",
     async () => {
       const daemon = await start();
-      const { port } = daemon;
       const detach = await attachPanel(daemon);
 
-      const hostA = makeHost(port);
-      const hostB = makeHost(port);
+      const hostA = makeHost(daemon);
+      const hostB = makeHost(daemon);
 
       // Both hosts see the panel's catalog: the daemon serves one list.
       const listA = (await hostA.list()).tools.map((t) => t.name);
@@ -298,14 +315,13 @@ describe("whole-stack mock e2e: hosts ↔ adapters ↔ one daemon ↔ fake panel
     "keeps per-call correlation clean under concurrency across hosts",
     async () => {
       const daemon = await start();
-      const { port } = daemon;
       const detach = await attachPanel(daemon);
 
       const N = 12;
       // A fresh host per call, so a crossing would be across adapters too.
       const results = await Promise.all(
         Array.from({ length: N }, (_, i) =>
-          makeHost(port).call("keyword_trend", { seq: i }),
+          makeHost(daemon).call("keyword_trend", { seq: i }),
         ),
       );
       for (let i = 0; i < N; i += 1) {
@@ -340,10 +356,10 @@ describe("whole-stack mock e2e: hosts ↔ adapters ↔ one daemon ↔ fake panel
   it(
     "surfaces the panel-closed guidance as an agent-actionable isError result when no panel is attached",
     async () => {
-      const { port } = await start();
+      const daemon = await start();
       // With no panel attached, a call must resolve with an isError tool
       // result the model reads and acts on, not reject as a protocol error.
-      const host = makeHost(port);
+      const host = makeHost(daemon);
       const result = await host.call("keyword_trend", {});
       expect(result.isError).toBe(true);
       expect(result.content[0].text).toContain(
@@ -360,10 +376,17 @@ describe("whole-stack mock e2e: hosts ↔ adapters ↔ one daemon ↔ fake panel
       const { base } = daemon;
       const detach = await attachPanel(daemon);
 
-      const post = (accept: string): Promise<Response> =>
+      const post = (
+        accept: string,
+        appHeader: string | null = "Cursor",
+      ): Promise<Response> =>
         fetch(`${base}/mcp`, {
           method: "POST",
-          headers: { "content-type": "application/json", accept },
+          headers: {
+            "content-type": "application/json",
+            accept,
+            ...(appHeader === null ? {} : { "x-datalab-mcp-app": appHeader }),
+          },
           body: JSON.stringify({
             jsonrpc: "2.0",
             id: 7,
@@ -371,6 +394,14 @@ describe("whole-stack mock e2e: hosts ↔ adapters ↔ one daemon ↔ fake panel
             params: { name: "keyword_trend", arguments: { direct: true } },
           }),
         });
+
+      // Missing app header is refused in 1.19.0 pairing mode.
+      const unnamedRes = await post("application/json", null);
+      const unnamedBody = (await unnamedRes.json()) as {
+        error?: { code?: number; message?: string };
+      };
+      expect(unnamedBody.error?.code).toBe(-32001);
+      expect(unnamedBody.error?.message).toContain("x-datalab-mcp-app");
 
       // Plain JSON negotiation.
       const jsonRes = await post("application/json");

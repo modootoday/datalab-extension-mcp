@@ -222,9 +222,19 @@ export function createHttpBridge(opts: HttpBridgeOptions): HttpBridge {
       // Any traffic here is activity — reset the idle debounce so a burst of
       // adapters starting at once never trips an idle-exit mid-call.
       lifecycle?.bump?.();
-      mcpObservation.noteCredential(
-        bearerToken(req.headers.authorization) !== null,
-      );
+      const presented = bearerToken(req.headers.authorization);
+      // Reject stale or legacy profile keys presented as a bearer credential;
+      // only the takeover secret or an embedder authority token is accepted.
+      if (
+        presented !== null &&
+        !opts.bridge.verifyAuthority(presented) &&
+        !(opts.verifyTakeover?.(presented) ?? false)
+      ) {
+        req.resume();
+        json(res, 403, { error: "unauthorized" });
+        return;
+      }
+      mcpObservation.noteCredential(presented !== null);
       mcpObservation.noteClient(
         headerValue(req.headers["x-datalab-mcp-client"]),
         Date.now(),
@@ -284,13 +294,11 @@ export function createHttpBridge(opts: HttpBridgeOptions): HttpBridge {
         .then((body) => {
           const token = (body as { token?: unknown } | null)?.token;
           const presented = typeof token === "string" ? token : "";
-          // An adapter at 1.18.3 or older probes with the single pairing file's
-          // key; refusing it would make that adapter retire a newer daemon. The
-          // probe answers only yes or no and stops nothing.
+          // Only the takeover secret or an embedder authority token passes;
+          // legacy pairing.json profile keys are refused as of 1.19.0.
           if (
             !opts.bridge.verifyAuthority(presented) &&
-            !(opts.verifyTakeover?.(presented) ?? false) &&
-            !(opts.verifyLegacyKey?.(presented) ?? false)
+            !(opts.verifyTakeover?.(presented) ?? false)
           ) {
             json(res, 403, { error: "authority_mismatch" });
             return;
